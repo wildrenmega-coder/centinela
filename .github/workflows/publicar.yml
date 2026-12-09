@@ -1,0 +1,34 @@
+name: Publicar la página
+
+# Sube el contenido de la rama gh-pages a GitHub Pages cada vez que cambia.
+# Los datos en vivo no pasan por aquí: la página los lee de la rama "estado".
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quitar lo que no es página
+        run: rm -rf .git .github
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
