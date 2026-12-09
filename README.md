@@ -17,6 +17,8 @@ Todo corre gratis en GitHub, sin servidores propios:
 
 El estado (rayos de las últimas horas, predicciones pendientes, filas para reentrenar y el modelo vigente) vive en la rama `estado`, que se reescribe en cada corrida.
 
+La página se publica desde la rama `gh-pages` (su propio flujo, `publicar.yml`, la sube a GitHub Pages en cada cambio). Para publicar un cambio de la página, copia `index.html`, `app.js`, `data/`, `img/` e `ir/` a esa rama.
+
 Comprobado contra la primera corrida en vivo (9 dic 2026, 12:30 a 1:30 p. m.): las señales recalculadas dan el mismo semáforo en las 382 subestaciones y la misma verificación (41 casos con rayo; alerta roja 32 aciertos, 14 falsas alarmas, 9 fallas).
 
 ## Activarlo en un repositorio nuevo

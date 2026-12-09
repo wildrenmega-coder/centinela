@@ -72,32 +72,3 @@ jobs:
           git push --quiet --force origin nuevo:estado
 
 
-  # Publica la página en GitHub Pages cuando cambia el código (o a mano desde Actions).
-  # Los datos en vivo no necesitan esto: la página los lee de la rama "estado".
-  pagina:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    needs: vivo
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Armar la página con la copia más reciente de los datos
-        run: |
-          git clone --quiet --depth 1 --branch estado "https://github.com/${{ github.repository }}.git" estado || true
-          mkdir -p _site
-          cp -r index.html app.js data img ir _site/
-          cp estado/vivo/*.json _site/data/vivo/ 2>/dev/null || true
-          cp estado/vivo/nubes.png _site/data/vivo/ 2>/dev/null || true
-          touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deploy
-        uses: actions/deploy-pages@v4
