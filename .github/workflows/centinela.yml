@@ -1,0 +1,86 @@
+name: Centinela en vivo
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # cada 10 minutos
+    - cron: "47 7 * * *"     # 2:47 a. m. de Colombia: reentrenamiento diario
+  workflow_dispatch:
+    inputs:
+      reentrenar:
+        description: "Reentrenar el modelo en esta corrida"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# una sola corrida a la vez: todas leen y escriben la rama "estado"
+concurrency:
+  group: centinela-estado
+  cancel-in-progress: false
+
+jobs:
+  vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+      GIT_AUTHOR_NAME: centinela-bot
+      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: centinela-bot
+      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Traer el estado de la corrida anterior
+        run: |
+          if git ls-remote --exit-code --heads "$REPO_URL" estado > /dev/null; then
+            git clone --quiet --depth 1 --branch estado "$REPO_URL" estado
+          else
+            echo "Primera corrida: estado nuevo"
+            mkdir -p estado/vivo
+            cp data/vivo/historial.json data/vivo/alertas.json data/vivo/verificacion.json estado/vivo/
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Reentrenar (una vez al día)
+        if: github.event.schedule == '47 7 * * *' || inputs.reentrenar
+        run: python scripts/reentrenar.py --estado estado
+
+      - name: Calcular el riesgo con el satélite
+        run: python scripts/tiempo_real.py --sitio . --estado estado
+
+      # Las ramas "estado" y "gh-pages" guardan un solo commit que se reemplaza en cada corrida,
+      # así el repositorio no crece. Solo se suben los archivos que cambiaron.
+      - name: Guardar el estado en la rama "estado"
+        run: |
+          cd estado
+          [ -d .git ] || { git init --quiet -b estado; git remote add origin "$REPO_URL"; }
+          git checkout --quiet --orphan nuevo
+          git add -A
+          git commit --quiet -m "Estado $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet --force origin nuevo:estado
+
+      - name: Publicar la página en la rama "gh-pages"
+        run: |
+          mkdir -p _site
+          cp -r index.html app.js data img ir _site/
+          cp estado/vivo/*.json _site/data/vivo/
+          if [ -f estado/vivo/nubes.png ]; then cp estado/vivo/nubes.png _site/data/vivo/; fi
+          touch _site/.nojekyll
+          cd _site
+          git init --quiet -b gh-pages
+          git remote add origin "$REPO_URL"
+          git fetch --quiet --depth 1 origin gh-pages || true
+          git add -A
+          git commit --quiet -m "Página $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet --force origin gh-pages

@@ -1,0 +1,35 @@
+# Centinela del rayo
+
+Alerta temprana de rayos para las 382 subestaciones de alta tensión de Colombia, con el satélite GOES-19 y un modelo de árboles potenciados. Prototipo académico de Ingeniería Eléctrica, Universidad de Pamplona (2026). No es un sistema oficial de ningún operador de red.
+
+En vivo: https://wildrenmega-coder.github.io/centinela/
+
+## Cómo funciona en tiempo real
+
+Todo corre gratis en GitHub, sin servidores propios:
+
+| Cada | Qué hace | Archivo |
+|---|---|---|
+| 10 minutos | Baja los rayos nuevos del GLM, la imagen de nubes y los índices de estabilidad del GOES-19 (públicos en AWS), calcula las 34 señales de cada subestación y aplica el modelo | `scripts/tiempo_real.py` |
+| 10 minutos | Media hora después de cada predicción anota si de verdad cayó un rayo a menos de 15 km | `scripts/tiempo_real.py` |
+| Día (2:47 a. m.) | Agrega 10 árboles con los días en vivo y los deja solo si aprueban el examen con el último día | `scripts/reentrenar.py` |
+| Corrida | Publica la página en la rama `gh-pages` (GitHub Pages); la página se refresca sola cada minuto | `.github/workflows/centinela.yml` |
+
+El estado (rayos de las últimas horas, predicciones pendientes, filas para reentrenar y el modelo vigente) vive en la rama `estado`, que se reescribe en cada corrida.
+
+Comprobado contra la primera corrida en vivo (9 dic 2026, 12:30 a 1:30 p. m.): las señales recalculadas dan el mismo semáforo en las 382 subestaciones y la misma verificación (41 casos con rayo; alerta roja 32 aciertos, 14 falsas alarmas, 9 fallas).
+
+## Activarlo en un repositorio nuevo
+
+1. El repositorio debe ser público (GitHub Pages y los minutos de Actions son gratis en repositorios públicos).
+2. **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` / `(root)`.**
+3. **Actions → Centinela en vivo → Run workflow** para la primera corrida (después corre sola cada 10 minutos).
+
+## Archivos
+
+- `index.html`, `app.js`, `data/`, `img/`, `ir/`: la página.
+- `scripts/goes.py`: lectura del GLM, la banda 13 del ABI y los índices de estabilidad.
+- `scripts/rasgos.py`: las 34 señales, igual que en el entrenamiento.
+- `scripts/modelo.py`: recorre los árboles de `data/modelo.json`.
+
+Datos: NOAA GOES-19 (registry.opendata.aws/noaa-goes), OpenStreetMap, Natural Earth.
