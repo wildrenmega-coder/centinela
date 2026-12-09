@@ -1,0 +1,48 @@
+name: Reloj (cada 10 minutos)
+
+# El programador de GitHub ("schedule") a veces se atrasa mucho o tarda en arrancar.
+# Este reloj lanza "Centinela en vivo" cada 10 minutos (a los :01:30, :11:30, ...),
+# y antes de llegar al límite de 6 horas de un trabajo deja lanzado al siguiente reloj.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/reloj.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */3 * * *"   # por si el reloj se detuvo: lo vuelve a arrancar
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: reloj
+  cancel-in-progress: false
+
+jobs:
+  reloj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Lanzar la corrida en vivo cada 10 minutos
+        run: |
+          fin=$(( $(date +%s) + 5*3600 + 30*60 ))
+          while [ "$(date +%s)" -lt "$fin" ]; do
+            ahora=$(date +%s)
+            sig=$(( ahora / 600 * 600 + 90 )); [ "$sig" -le "$ahora" ] && sig=$(( sig + 600 ))
+            sleep $(( sig - ahora ))
+            hm=$(date -u +%H%M)
+            if [ "$hm" \> "0744" ] && [ "$hm" \< "0756" ]; then
+              gh workflow run centinela.yml --ref main -f reentrenar=true || true
+            else
+              gh workflow run centinela.yml --ref main || true
+            fi
+            echo "$(date -u +%H:%M:%S) corrida lanzada"
+          done
+
+      - name: Dejar lanzado el siguiente reloj
+        if: success() || failure()
+        run: gh workflow run reloj.yml --ref main
