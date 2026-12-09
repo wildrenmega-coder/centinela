@@ -171,7 +171,13 @@ function subsLayer(M, onClick, rad = 0) {
 // Cuando el repositorio esté en GitHub Pages, aquí va su dirección para enlazar la versión que se actualiza sola.
 const LIVE_URL = "https://wildrenmega-coder.github.io/centinela/";
 const V = { a: null, hist: [], logs: [], ver: {}, retr: [], frames: [], ir: null, sel: null };
-const getJv = n => fetch(`data/vivo/${n}.json?v=${Date.now()}`, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(n + " " + r.status); return r.json(); }).catch(() => getJ(`data/vivo/${n}.json`));
+// Los datos en vivo salen de la rama "estado" del repositorio, que GitHub Actions actualiza cada 10 minutos.
+const LIVE_RAW = "https://raw.githubusercontent.com/wildrenmega-coder/centinela/estado/vivo/";
+const okJ = (r, n) => { if (!r.ok) throw new Error(n + " " + r.status); return r.json(); };
+const getJv = n => fetch(`${LIVE_RAW}${n}.json`, { cache: "no-store" }).then(r => okJ(r, n))
+  .then(j => { if (n === "ahora" && j && j.ir) j.ir.src = `${LIVE_RAW}nubes.png?v=${j.ir.scan}`; return j; })
+  .catch(() => fetch(`data/vivo/${n}.json?v=${Date.now()}`, { cache: "no-store" }).then(r => okJ(r, n)))
+  .catch(() => getJ(`data/vivo/${n}.json`));
 async function loadLive() {
   const a = await getJv("ahora"); if (V.a && a.generado === V.a.generado) return false;
   const [h, l, v, r] = await Promise.all(["historial", "alertas", "verificacion", "reentrenos"].map(n => getJv(n).catch(() => null)));

@@ -13,7 +13,7 @@ Todo corre gratis en GitHub, sin servidores propios:
 | 10 minutos | Baja los rayos nuevos del GLM, la imagen de nubes y los índices de estabilidad del GOES-19 (públicos en AWS), calcula las 34 señales de cada subestación y aplica el modelo | `scripts/tiempo_real.py` |
 | 10 minutos | Media hora después de cada predicción anota si de verdad cayó un rayo a menos de 15 km | `scripts/tiempo_real.py` |
 | Día (2:47 a. m.) | Agrega 10 árboles con los días en vivo y los deja solo si aprueban el examen con el último día | `scripts/reentrenar.py` |
-| Corrida | Publica la página en la rama `gh-pages` (GitHub Pages); la página se refresca sola cada minuto | `.github/workflows/centinela.yml` |
+| Corrida | Guarda los datos en la rama `estado`; la página (GitHub Pages, rama `gh-pages`) los lee de ahí y se refresca sola cada minuto | `.github/workflows/centinela.yml` |
 
 El estado (rayos de las últimas horas, predicciones pendientes, filas para reentrenar y el modelo vigente) vive en la rama `estado`, que se reescribe en cada corrida.
 

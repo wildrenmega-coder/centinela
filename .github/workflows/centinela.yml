@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 # una sola corrida a la vez: todas leen y escriben la rama "estado"
 concurrency:
@@ -70,7 +71,10 @@ jobs:
           git commit --quiet -m "Estado $(date -u +%Y-%m-%dT%H:%MZ)"
           git push --quiet --force origin nuevo:estado
 
+      # La página lee los datos en vivo directo de la rama "estado"; la rama gh-pages solo
+      # se vuelve a publicar cuando cambia el código de la página (push a main).
       - name: Publicar la página en la rama "gh-pages"
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: |
           mkdir -p _site
           cp -r index.html app.js data img ir _site/
@@ -84,3 +88,10 @@ jobs:
           git add -A
           git commit --quiet -m "Página $(date -u +%Y-%m-%dT%H:%MZ)"
           git push --quiet --force origin gh-pages
+
+      - name: Pedir a GitHub Pages que publique la versión nueva
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
