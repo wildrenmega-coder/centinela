@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Centinela del rayo (Copy)</title>
+<meta name="claude:search" content="Plataforma web de alerta temprana con inteligencia artificial que usa el satélite GOES-19 para avisar cuándo un rayo puede afectar subestaciones eléctricas de toda Colombia. Tiene página de inicio, panel de control con barra lateral, mapa interactivo con capas, repetición de tormentas reales, tabla de subestaciones, entrega de alertas por canales, entrenamiento del modelo paso a paso con código, simulador y asistente conversacional. Estilo oscuro de plataforma para desarrolladores con acento verde y controles de vidrio translúcido, parecido a un panel de base de datos en la nube o a un mapa de navegación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: plataforma técnica y tranquila, como la documentación de un servicio en la nube: frases cortas, datos primero.
+   IDEA: un panel de plataforma para desarrolladores (estilo Supabase) cuyo producto es una red de alerta; el mapa nacional es la pieza central.
+   PICTURE: mapa de Colombia estilo Google Maps con la densidad de rayos de 99 días y 382 subestaciones; controles de vidrio flotando encima.
+   COLOUR and TYPE: grafito #121212 domina, superficies #1c1c1c, verde #3ecf8e como acento único de marca; riesgo ámbar y rojo solo con texto. Figtree para todo, JetBrains Mono para código.
+   LAYOUT: inicio tipo landing centrada; panel con barra lateral de vidrio y contenido en paneles con borde de 1 px; en celular, barra de pestañas abajo. */
+:root{color-scheme:dark;--bg:#121212;--bg1:#171717;--s1:#1c1c1c;--s2:#232323;--s3:#2a2a2a;--b1:#2e2e2e;--b2:#3e3e3e;--t1:#ededed;--t2:#a1a1a1;--t3:#7a7a7a;--g:#3ecf8e;--g2:#00623a;--amb:#f5a524;--red:#f76b6b;--r:10px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t1);font:15px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.08;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,72px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:19px;letter-spacing:-.01em}h4{font-size:15px;font-weight:600;letter-spacing:0}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--g);text-decoration:none}a:hover{text-decoration:underline}
+.t2{color:var(--t2)}.t3{color:var(--t3)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.mono{font-family:"JetBrains Mono",monospace}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.45)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110% 60% at 15% 0%,rgba(255,255,255,.12),transparent 60%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(30,30,30,.96)}}
+@media (prefers-reduced-transparency:reduce){.glass{background:rgba(28,28,28,.98);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:8px;border:1px solid var(--b2);background:var(--s2);cursor:pointer;font-weight:500;color:var(--t1);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--s3);text-decoration:none}.btn.pri{background:var(--g2);border-color:rgba(62,207,142,.55);color:#fafafa}.btn.pri:hover{background:#007a48}
+.btn.lg{min-height:46px;padding:10px 22px;font-size:16px}.btn:disabled{opacity:.5;cursor:default}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--b1);background:var(--s1);font-size:13px;color:var(--t2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= INICIO (landing) ================= -->
+<style>
+#landing{display:none}#landing.on{display:block}
+.lnav{position:fixed;z-index:60;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 24px));display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;border-radius:16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px;color:var(--t1);letter-spacing:-.01em;white-space:nowrap}.logo:hover{text-decoration:none}
+.logo svg{width:24px;height:24px;flex:none}
+.lnav .links{display:flex;gap:2px;margin-left:18px}.lnav .links a{color:var(--t2);padding:8px 12px;border-radius:8px;font-size:14.5px;white-space:nowrap}.lnav .links a:hover{color:var(--t1);background:rgba(255,255,255,.06);text-decoration:none}
+.lnav .right{margin-left:auto;display:flex;gap:8px}
+@media(max-width:860px){.lnav .links{display:none}.lnav .right .btn:not(.pri){display:none}}
+.hero2{position:relative;padding:150px max(5vw,18px) 40px;text-align:center;overflow:hidden}
+.hero2::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 0%,rgba(62,207,142,.16),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;mask-image:linear-gradient(#000 40%,transparent);-webkit-mask-image:linear-gradient(#000 40%,transparent);pointer-events:none}
+.hero2>*{position:relative}.hero2 h1 span{color:var(--g)}.hero2 p{margin:18px auto 0;font-size:clamp(16px,1.6vw,19px);color:var(--t2);max-width:640px}
+.hero2 .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;font-size:13.5px;color:var(--t1);margin-bottom:22px}
+.badge b{background:var(--g2);color:#d7ffe9;font-weight:600;border-radius:999px;padding:1px 8px;font-size:12px}
+.shot{position:relative;max-width:1180px;margin:46px auto 0;border-radius:14px;border:1px solid var(--b2);background:var(--s1);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03)}
+.shot .bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-bottom:1px solid var(--b1);font-size:13px;color:var(--t2)}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:var(--s3)}
+.shot .map{height:clamp(360px,52vw,560px);background:#e9e9e6}
+.shot .float{position:absolute;z-index:500;left:16px;bottom:16px;padding:12px 16px;border-radius:14px;font-size:14px;max-width:calc(100% - 32px);color:#111}
+.shot .float.dark{color:var(--t1)}
+.sect{padding:clamp(56px,8vw,110px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}
+.sect .head{max-width:700px;margin-bottom:36px}.sect .head p{color:var(--t2);font-size:17px}
+.srcs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;color:var(--t3);font-weight:600;font-size:17px;letter-spacing:-.01em;padding:8px 18px 0}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.bento .card{padding:22px;overflow:hidden;position:relative;min-height:230px}
+.bento .card p{color:var(--t2);margin:0}.bento .w3{grid-column:span 3}.bento .w2{grid-column:span 2}.bento .w4{grid-column:span 4}
+@media(max-width:900px){.bento{grid-template-columns:1fr}.bento .w3,.bento .w2,.bento .w4{grid-column:auto}}
+.ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--b1);margin-bottom:14px}.ico svg{width:18px;height:18px;color:var(--g)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:var(--r);overflow:hidden}
+.stats>div{background:var(--bg);padding:26px 22px}.stats .v{font-size:clamp(32px,4vw,48px);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stats .v small{font-size:.45em;color:var(--t2);margin-left:4px}
+.stats p{color:var(--t2);margin:6px 0 0;font-size:14.5px}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}}@media(max-width:480px){.stats{grid-template-columns:1fr}}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}@media(max-width:900px){.case{grid-template-columns:1fr}}
+.cta{text-align:center;border-top:1px solid var(--b1)}
+.lfoot{border-top:1px solid var(--b1);padding:40px max(5vw,18px) 110px;color:var(--t3);font-size:14px}
+.lfoot .cols{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:24px;max-width:1180px;margin:0 auto}.lfoot h4{color:var(--t1)}.lfoot a{display:block;color:var(--t2);padding:3px 0}
+@media(max-width:700px){.lfoot .cols{grid-template-columns:1fr 1fr}}
+.msgprev{background:#0b141a;border-radius:12px;padding:12px;font-size:13.5px;color:#e9edef;line-height:1.45}
+.msgprev .b{background:#1f2c33;border-radius:10px;padding:10px 12px;max-width:94%}.msgprev .h{color:#f5a524;font-weight:600}
+</style>
+<div id="landing">
+ <nav class="lnav glass" aria-label="Principal">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.4h6L9.8 22l9.7-12.2h-6.1z" fill="#3ecf8e"/></svg>Centinela</a>
+  <div class="links"><a href="#mapa">Mapa</a><a href="#tormentas">Tormentas</a><a href="#alertas">Alertas</a><a href="#entrenamiento">Entrenamiento</a><a href="#proyecto">Proyecto</a></div>
+  <div class="right"><a class="btn" href="#entrenamiento">Ver el código</a><a class="btn pri" href="#vivo">Ver en vivo</a></div>
+ </nav>
+ <header class="hero2">
+  <a class="badge glass" href="#vivo"><b><span class="dot live" style="background:#d7ffe9"></span>En vivo</b> <span id="liveBadge">Riesgo de rayos en las subestaciones, ahora mismo</span></a>
+  <h1>Ve venir el rayo<br><span>antes del apagón</span></h1>
+  <p>Centinela vigila las 382 subestaciones de alta tensión de Colombia con el satélite GOES-19 y una inteligencia artificial que calcula, cada 10 minutos, qué subestación puede recibir un rayo en la próxima media hora.</p>
+  <div class="acts"><a class="btn pri lg" href="#vivo">Ver en vivo</a><a class="btn lg" href="#entrenamiento">Cómo se entrenó</a></div>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">Centinela / Colombia / Mapa de rayos, 1 sep – 8 dic 2026</span></div>
+   <div class="map" id="heroMap" aria-label="Mapa de Colombia con la densidad de rayos de 99 días y las subestaciones"></div>
+   <div class="float glass" id="heroFloat"><b id="hfT">Cargando el mapa…</b><div id="hfS" style="font-size:13px"></div></div></div>
+ </header>
+ <div class="srcs" aria-label="Fuentes de datos"><span>NOAA GOES-19</span><span>GLM rayos</span><span>ABI nubes</span><span>OpenStreetMap</span><span>Natural Earth</span><span>Claude</span></div>
+
+ <section class="sect"><div class="wrap">
+  <div class="head"><h2>Todo lo que necesita un centro de control</h2><p>Del satélite al mensaje en el celular del técnico, en un solo lugar.</p></div>
+  <div class="bento">
+   <a class="card w4" href="#mapa" style="color:inherit;text-decoration:none;padding-bottom:140px"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Mapa nacional</h3><p>Rayos, nubes y 382 subestaciones en un mapa que se mueve y se acerca como los de navegación.</p><div id="bentoMap" style="position:absolute;inset:auto 0 0 0;height:120px;opacity:.9"></div></a>
+   <div class="card w2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><h3>Satélite cada 20 segundos</h3><p>El sensor de rayos GLM y el generador de imágenes ABI del GOES-19, públicos y gratuitos.</p></div>
+   <div class="card w2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div><h3>IA probada</h3><p id="bIA">Entrenada con 99 días de tormentas y probada con días que nunca vio.</p></div>
+   <div class="card w2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Alertas que llegan</h3><p style="margin-bottom:12px">Mensaje al técnico, aviso al centro de control y datos para los sistemas.</p><div class="msgprev"><div class="b"><span class="h">Alerta roja · Belén</span><br>Rayo probable a menos de 15 km en 30 min. Prepare transferencia de carga.</div></div></div>
+   <div class="card w2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Código abierto paso a paso</h3><p>Cada paso del entrenamiento con su código en Python, desde la descarga hasta el modelo en el navegador.</p></div>
+   <div class="card w3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Simulador</h3><p>Arrastra una tormenta por cualquier parte del país y mira cómo responde el modelo real.</p></div>
+   <div class="card w3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 3"/></svg></div><h3>Asistente con Claude</h3><p>Pregunta qué pasó en una tormenta o pide un aviso para los usuarios; consulta los datos antes de responder.</p></div>
+  </div>
+ </div></section>
+
+ <section class="sect" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Probado con días que no vio</h2><p id="lPer">Validación cruzada por bloques de tiempo con 99 días de datos.</p></div>
+  <div class="stats"><div><div class="v" id="s1">—</div><p>de los momentos en que cayó un rayo a menos de 15 km de una subestación ya tenían alerta roja.</p></div><div><div class="v" id="s2">—</div><p id="s2t">de las tormentas nuevas tuvieron alerta amarilla antes del primer rayo.</p></div><div><div class="v" id="s3">—</div><p id="s3t">de las alertas rojas fueron falsas alarmas.</p></div><div><div class="v" id="s4">—</div><p>rayos del satélite analizados sobre Colombia.</p></div></div>
+ </div></section>
+
+ <section class="sect" style="padding-top:0"><div class="wrap case">
+  <div><h2>23 de noviembre de 2026, 3:53 p. m.</h2>
+   <p class="t2">Una descarga atmosférica dañó un equipo de protección del transformador principal de la subestación Belén, en Cúcuta. Buena parte del área metropolitana se quedó sin luz; CENS recuperó cerca de la mitad del servicio a las 4:29 p. m. y todo a las 11:10 p. m.</p>
+   <p class="t2" id="caseTxt">El satélite vio los primeros rayos a unos 7 km de Belén entre las 3:22 y las 3:25 p. m.</p>
+   <p class="t3" style="font-size:13.5px">Fuentes del corte: <a href="https://laopinion.co/cucuta/que-paso-con-el-servicio-de-energia-en-cucuta-y-el-area-metropolitana-cens-explico-las">La Opinión</a> y <a href="https://www.semana.com/nacion/cucuta/articulo/dos-apagones-sacudieron-a-cucuta-en-menos-de-siete-horas-fallo-la-luz-y-hubo-problemas-con-la-senal-telefonica/202624/">Semana</a>.</p>
+   <a class="btn pri" href="#tormentas">Repetir la tormenta</a></div>
+  <div class="card" style="padding:18px"><h4>Riesgo calculado para Belén, próximos 30 minutos</h4><div class="fig" style="min-height:260px"><svg id="caseChart" role="img" aria-label="Riesgo calculado para Belén el 23 de noviembre entre el mediodía y las 6 p. m., con los rayos cercanos y la hora de la falla"></svg></div>
+   <div class="legend"><span><i style="background:var(--g)"></i>Riesgo</span><span><i style="background:#fff"></i>Rayos a menos de 15 km</span><span><i style="background:var(--red)"></i>Falla</span></div></div>
+ </div></section>
+
+ <section class="sect cta"><div class="wrap"><h2>Explora el panel</h2><p class="t2" style="margin:0 auto 24px">Mapa, tormentas, alertas, entrenamiento y asistente.</p><a class="btn pri lg" href="#panel">Abrir el panel</a></div></section>
+ <footer class="lfoot"><div class="cols">
+  <div><a class="logo" href="#inicio" style="margin-bottom:10px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.4h6L9.8 22l9.7-12.2h-6.1z" fill="#3ecf8e"/></svg>Centinela</a><p>Prototipo académico de estudiantes de Ingeniería Eléctrica de la Universidad de Pamplona para una competencia de inteligencia artificial, 2026. No es un sistema oficial de ningún operador de red.</p></div>
+  <div><h4>Panel</h4><a href="#panel">Resumen</a><a href="#mapa">Mapa</a><a href="#tormentas">Tormentas</a><a href="#subestaciones">Subestaciones</a></div>
+  <div><h4>Inteligencia</h4><a href="#entrenamiento">Entrenamiento</a><a href="#modelo">Modelo</a><a href="#simulador">Simulador</a><a href="#asistente">Asistente</a></div>
+  <div><h4>Datos</h4><a href="https://registry.opendata.aws/noaa-goes/">NOAA GOES en AWS</a><a href="https://www.openstreetmap.org/">OpenStreetMap</a><a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="#proyecto">Proyecto</a></div>
+ </div></footer>
+</div>
+
+<!-- ================= APP (panel) ================= -->
+<style>
+#app{display:none}#app.on{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh;background:var(--bg1)}
+#app::before{content:"";position:fixed;inset:0;background:radial-gradient(40% 35% at 0% 0%,rgba(62,207,142,.09),transparent 70%);pointer-events:none}
+.side{position:sticky;top:0;height:100vh;z-index:40;padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-radius:0;border-width:0 1px 0 0;overflow-y:auto}
+.side .logo{padding:8px 10px 14px}
+.side .grp{font-size:12px;color:var(--t3);padding:14px 12px 4px;font-weight:500}
+.side a.it{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;color:var(--t2);font-size:14px;min-height:36px}
+.side a.it svg{width:17px;height:17px;flex:none}
+.side a.it:hover{background:rgba(255,255,255,.06);color:var(--t1);text-decoration:none}
+.side a.it[aria-current=page]{background:rgba(255,255,255,.09);color:var(--t1)}.side a.it[aria-current=page] svg{color:var(--g)}
+.side .foot{margin-top:auto;padding:12px;font-size:12.5px;color:var(--t3)}
+.main{min-width:0;position:relative}
+.top{position:sticky;top:0;z-index:30;height:52px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--b1);background:rgba(23,23,23,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);white-space:nowrap;overflow:hidden}.crumb b{color:var(--t1);font-weight:500}.crumb i{color:var(--t3);font-style:normal}
+.top .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.page{display:none;padding:28px clamp(16px,3vw,36px) 60px;max-width:1320px}.page.on{display:block}
+.page.full{max-width:none;padding:0}
+.ph h2{font-size:26px;margin-bottom:6px}.ph{margin-bottom:22px}.ph p{color:var(--t2);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}.kpi{padding:16px 18px}.kpi .l{font-size:13.5px;color:var(--t2)}.kpi .v{font-size:30px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}.kpi .d{font-size:13px;color:var(--t3)}
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.pn{padding:16px 18px}.pn>h4{display:flex;align-items:center;gap:8px;margin-bottom:12px}.pn>h4 .pill{margin-left:auto;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--b1);text-align:left;vertical-align:middle}
+th{font-weight:500;color:var(--t2);font-size:13px;background:var(--s1)}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.blist .row{display:grid;grid-template-columns:minmax(90px,180px) minmax(0,1fr) 64px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.blist .tr{height:8px;border-radius:4px;background:var(--s3);overflow:hidden}.blist .fl{height:100%;background:var(--g);border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--t2);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.logs{font-family:"JetBrains Mono",monospace;font-size:12.5px}.logs td{padding:6px 10px;white-space:nowrap}
+.lvl{display:inline-flex;align-items:center;gap:6px;font-weight:600}.lvl.r{color:var(--red)}.lvl.a{color:var(--amb)}.lvl.v{color:var(--g)}
+.tabbar{display:none}
+@media(max-width:900px){#app.on{grid-template-columns:1fr}.side{display:none}
+ .tabbar{position:fixed;z-index:70;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;width:calc(100% - 20px);max-width:520px}
+ .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;border-radius:999px;color:var(--t1);font-size:11.5px;font-weight:500;background:none;border:0;min-height:50px;cursor:pointer;text-decoration:none}
+ .tabbar svg{width:21px;height:21px}.tabbar [aria-current=page]{background:rgba(255,255,255,.13)}.tabbar [aria-current=page] svg{color:var(--g)}
+ .page{padding-bottom:110px}}
+.tabbar.glass,.sheet.glass{background:linear-gradient(180deg,rgba(44,44,44,.8),rgba(22,22,22,.74))}
+@media(max-width:700px){.top .right{display:none}.crumb span:not(:last-child),.crumb i{display:none}.crumb span:nth-last-child(2){display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--b1)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--t2);white-space:normal}.stack td:empty{display:none}}
+.sheet{position:fixed;inset:auto 10px 90px 10px;z-index:80;border-radius:24px;padding:8px;max-width:520px;margin:0 auto;display:none}.sheet.open{display:block}
+.sheet a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:14px;color:var(--t1);font-weight:500}.sheet a:hover{background:rgba(255,255,255,.08);text-decoration:none}
+.sheet svg{width:18px;height:18px;color:var(--g)}
+</style>
+<div id="app">
+ <aside class="side glass" aria-label="Panel">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.4h6L9.8 22l9.7-12.2h-6.1z" fill="#3ecf8e"/></svg>Centinela</a>
+  <div class="grp">Monitoreo</div>
+  <a class="it" href="#vivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>En vivo<span class="ldot" aria-hidden="true"></span></a>
+  <a class="it" href="#panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Resumen</a>
+  <a class="it" href="#mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
+  <a class="it" href="#tormentas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 5 14h6l-2 8 9-12h-6z"/></svg>Tormentas</a>
+  <a class="it" href="#subestaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Subestaciones</a>
+  <div class="grp">Alertas</div>
+  <a class="it" href="#alertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Entrega de alertas</a>
+  <div class="grp">Inteligencia</div>
+  <a class="it" href="#entrenamiento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>Entrenamiento</a>
+  <a class="it" href="#modelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>Modelo y pruebas</a>
+  <a class="it" href="#simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Simulador</a>
+  <a class="it" href="#asistente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Asistente</a>
+  <div class="grp">Proyecto</div>
+  <a class="it" href="#proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Acerca y fuentes</a>
+  <div class="foot">Entrenado con datos del 1 de septiembre al 8 de diciembre de 2026. En vivo y aprendiendo desde el 9 de diciembre.</div>
+ </aside>
+ <div class="main">
+  <div class="top"><div class="crumb"><span>Centinela</span><i>/</i><span>Colombia</span><i>/</i><b id="crumb">Resumen</b></div>
+   <div class="right"><a class="pill" href="#vivo" id="topPill"><span class="dot live" style="background:var(--g)"></span><span id="topSt">382 subestaciones</span></a></div></div>
+
+  <!-- EN VIVO -->
+  <style>
+  .ldot{width:7px;height:7px;border-radius:50%;background:var(--g);margin-left:auto;box-shadow:0 0 0 0 rgba(62,207,142,.6);animation:pulso 2s infinite}
+  .dot.live{animation:pulso 2s infinite}
+  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 7px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+  @media(prefers-reduced-motion:reduce){.ldot,.dot.live{animation:none}}
+  .vst{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--t2);font-size:14.5px}
+  .vst .pill.ok{color:#bff5dc;border-color:rgba(62,207,142,.45);background:rgba(62,207,142,.08)}
+  .vst .pill.old{color:#ffd9a0;border-color:rgba(245,165,36,.45);background:rgba(245,165,36,.08)}
+  .vstage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px}@media(max-width:1100px){.vstage{grid-template-columns:1fr}}
+  .vmap{position:relative;height:clamp(440px,66vh,720px);border-radius:12px;overflow:hidden;border:1px solid var(--b1)}
+  .vmap .lf{position:absolute;inset:0}
+  .vside{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .vside .card{padding:14px 16px}
+  .vlist{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+  .vlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 4px;border-bottom:1px solid var(--b1);cursor:pointer;font-size:14px}
+  .vlist li:hover{background:rgba(255,255,255,.03)}.vlist .z{font-size:12.5px;color:var(--t2)}
+  .vempty{color:var(--t2);font-size:14px;padding:10px 2px}
+  .vleg{left:12px;bottom:12px;border-radius:14px;padding:10px 14px;font-size:13px;display:flex;flex-direction:column;gap:5px}
+  .vleg .ir{height:8px;width:170px;border-radius:4px;background:linear-gradient(90deg,rgba(130,150,165,.45),#d6e1e9,#78d2ff,#9b7aff,#ff80cd,#ffecf6)}
+  .vtime{right:12px;top:12px;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600}
+  .vinfo{left:12px;top:12px;width:min(300px,calc(100% - 24px));border-radius:16px;padding:14px 16px;display:none}.vinfo.open{display:block}
+  .vinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:14px}.vinfo dt{color:var(--t2)}.vinfo dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  .big{font-size:34px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .retr{list-style:none;margin:0;padding:0}.retr li{padding:10px 0;border-bottom:1px solid var(--b1);font-size:14px}.retr li:last-child{border-bottom:0}
+  .retr .h{display:flex;justify-content:space-between;gap:10px;font-weight:600}.retr p{margin:4px 0 0;color:var(--t2);font-size:13.5px}
+  @media(max-width:700px){.vleg .ir,.vleg .irl,.vleg>div:nth-child(2){display:none}.vleg{padding:8px 12px}}
+  .badge b{display:inline-flex;align-items:center;gap:6px}
+  .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}.tag.si{background:rgba(62,207,142,.14);color:#8ff0c4}.tag.no{background:rgba(255,255,255,.07);color:var(--t2)}
+  .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+  .flow div{border:1px solid var(--b1);border-radius:10px;padding:12px;background:var(--bg1)}.flow b{display:block;font-weight:600;margin-bottom:4px}.flow span{color:var(--t2);font-size:13.5px}
+  </style>
+  <section class="page" data-page="vivo">
+   <div class="ph"><h2>En vivo</h2><div class="vst"><span class="pill ok" id="vPill"><span class="dot live" style="background:var(--g)"></span><span id="vPillT">Conectando con el satélite…</span></span><span id="vSt"></span></div></div>
+   <div class="kpis">
+    <div class="card kpi"><div class="l">En alerta roja</div><div class="v" id="vk1" style="color:var(--red)">—</div><div class="d">Rayo probable a menos de 15 km en 30 min</div></div>
+    <div class="card kpi"><div class="l">En alerta amarilla</div><div class="v" id="vk2" style="color:var(--amb)">—</div><div class="d">Tormenta acercándose</div></div>
+    <div class="card kpi"><div class="l">Rayos en la última hora</div><div class="v" id="vk3">—</div><div class="d">Colombia y alrededores, GOES-19 GLM</div></div>
+    <div class="card kpi"><div class="l">Modelo en uso</div><div class="v" id="vk4">—</div><div class="d" id="vk4d">Sigue aprendiendo cada día</div></div>
+   </div>
+   <div class="vstage">
+    <div class="vmap" id="vWrap"><div class="lf" id="vMap" aria-label="Mapa en vivo de Colombia con nubes, rayos de la última hora y subestaciones en alerta"></div>
+     <div class="mctl vtime glass" id="vTime">—</div>
+     <div class="mctl vleg glass"><b>Última hora</b><div><span class="dot" style="background:#ffd600"></span> Rayo (más brillante, más reciente)</div><div class="ir"></div><div class="t2 irl" style="display:flex;justify-content:space-between;width:170px"><span>Nube baja</span><span>Tope muy frío</span></div>
+      <div><span class="dot" style="background:var(--red)"></span> Rojo <span class="dot" style="background:var(--amb);margin-left:8px"></span> Amarillo <span class="dot" style="background:var(--g);margin-left:8px"></span> Normal</div></div>
+     <div class="mctl vinfo glass" id="vInfo" aria-live="polite"></div>
+    </div>
+    <div class="vside">
+     <div class="card"><h4 style="margin:0 0 6px">Subestaciones en alerta ahora</h4><ul class="vlist" id="vList" role="listbox" aria-label="Subestaciones en alerta"></ul></div>
+     <div class="card"><h4 style="margin:0 0 6px">Así le ha ido hoy</h4><p class="t2" style="font-size:13.5px;margin:0 0 8px">Cada predicción se compara con lo que vio el satélite 30 minutos después.</p><div id="vHoy" class="t2" style="font-size:14px">Todavía no hay predicciones con respuesta.</div></div>
+    </div>
+   </div>
+   <div class="card pn" style="margin-top:14px"><h4>Alertas en las últimas 24 horas <span class="pill">cada 10 min</span></h4><div class="fig" style="min-height:200px"><svg id="vHist" role="img" aria-label="Subestaciones en alerta roja y amarilla cada 10 minutos en las últimas 24 horas"></svg></div></div>
+   <div class="grid2">
+    <div class="card pn"><h4>Cómo le ha ido en vivo, por día</h4><div class="scroll"><table id="vVer"><thead><tr><th>Día</th><th class="r">Casos con rayo</th><th class="r">Detecta</th><th class="r">Falsas alarmas</th><th class="r">Acierto (CSI)</th></tr></thead><tbody></tbody></table></div><p class="t3" style="font-size:13px;margin:8px 0 0">Alerta roja. En la validación con 99 días el acierto fue 0,55.</p></div>
+    <div class="card pn"><h4>Entrenamiento continuo</h4><p class="t2" style="font-size:13.5px;margin:0 0 6px">Una vez al día el modelo estudia los datos nuevos y presenta un examen con el último día. Solo se queda si no sale peor.</p><ul class="retr" id="vRetr"></ul></div>
+   </div>
+   <div class="card pn" style="margin-top:14px"><h4>Últimas alertas en vivo <span class="pill">Registro</span></h4><div class="scroll"><table class="logs" id="vLogs"><thead><tr><th>Hora (Colombia)</th><th>Nivel</th><th>Subestación</th><th>Departamento</th><th class="r">Riesgo</th><th class="r">Rayos &lt;20 km</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <!-- RESUMEN -->
+  <section class="page" data-page="panel">
+   <div class="ph"><h2>Resumen</h2><p>Lo que vio el satélite y lo que dijo la IA sobre la red de alta tensión de Colombia en los 99 días de entrenamiento.</p></div>
+   <a class="card pn" href="#vivo" id="pLive" style="display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--t1);text-decoration:none"><span class="dot live" style="background:var(--g)"></span><span id="pLiveT">Ver el riesgo en vivo</span><span class="t2" style="margin-left:auto">Abrir</span></a>
+   <div class="kpis">
+    <div class="card kpi"><div class="l">Subestaciones vigiladas</div><div class="v" id="k1">—</div><div class="d">De 110 kV o más, según OpenStreetMap</div></div>
+    <div class="card kpi"><div class="l">Rayos analizados</div><div class="v" id="k2">—</div><div class="d">GOES-19 GLM sobre Colombia</div></div>
+    <div class="card kpi"><div class="l">Alertas rojas emitidas</div><div class="v" id="k3">—</div><div class="d" id="k3d">En 99 días</div></div>
+    <div class="card kpi"><div class="l">Días con rayos cerca</div><div class="v" id="k4">—</div><div class="d">A menos de 15 km de alguna subestación</div></div>
+   </div>
+   <div class="card pn"><h4>Rayos por día sobre Colombia <span class="pill">GOES-19 GLM</span></h4><div class="fig" style="min-height:220px"><svg id="dayChart" role="img" aria-label="Rayos por día sobre Colombia entre septiembre y diciembre de 2026"></svg></div></div>
+   <div class="grid2">
+    <div class="card pn"><h4>Departamentos con más alertas rojas</h4><div class="blist" id="deptList"></div></div>
+    <div class="card pn"><h4>Subestaciones con más rayos cerca</h4><div class="scroll"><table id="topSubs"><thead><tr><th>Subestación</th><th>Departamento</th><th class="r">Días</th><th class="r">Rayos &lt;15 km</th></tr></thead><tbody></tbody></table></div></div>
+   </div>
+   <div class="card pn" style="margin-top:14px"><h4>Últimas alertas <span class="pill">Registro</span></h4><div class="scroll"><table class="logs" id="lastLogs"><thead><tr><th>Hora (Colombia)</th><th>Nivel</th><th>Subestación</th><th>Departamento</th><th class="r">Riesgo</th><th class="r">Rayos &lt;15 km</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <!-- MAPA -->
+  <style>
+  .mapwrap{position:relative;height:calc(100vh - 52px);min-height:520px}
+  .mapwrap .lf{position:absolute;inset:0}
+  .mctl{position:absolute;z-index:500}
+  .msearch{left:14px;top:14px;width:min(360px,calc(100% - 28px));border-radius:14px;padding:4px}
+  .msearch input{width:100%;border:0;background:none;padding:11px 12px 11px 38px;font-size:15.5px;outline:none;color:var(--t1)}
+  .msearch svg{position:absolute;left:14px;top:15px;width:18px;height:18px;color:var(--t2)}
+  .mres{max-height:260px;overflow:auto;padding:4px}.mres button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer;min-height:40px}
+  .mres button:hover{background:rgba(255,255,255,.08)}.mres small{color:var(--t2)}
+  .mlayers{right:14px;top:14px;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:2px;min-width:180px}
+  .mlayers label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;cursor:pointer;font-size:14px;min-height:36px}.mlayers label:hover{background:rgba(255,255,255,.06)}
+  .mlayers input{accent-color:#3ecf8e;width:16px;height:16px}
+  .seg{display:flex;padding:3px;border-radius:10px;background:rgba(0,0,0,.25);gap:2px;margin-bottom:4px}.seg button{flex:1;border:0;background:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:500;min-height:32px}
+  .seg button[aria-pressed=true]{background:rgba(255,255,255,.16)}
+  .mzoom{right:14px;bottom:24px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden}.mzoom button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:22px;display:grid;place-items:center}.mzoom button+button{border-top:1px solid rgba(255,255,255,.12)}
+  .mleg{left:14px;bottom:24px;border-radius:14px;padding:10px 14px;font-size:13px;max-width:calc(100% - 100px)}
+  .mleg .ramp{height:8px;width:180px;max-width:100%;border-radius:4px;background:linear-gradient(90deg,rgba(255,235,59,.25),#ffd54f,#ff9800,#f4511e,#b71c1c);margin:6px 0 2px}
+  .minfo{left:14px;top:80px;width:min(320px,calc(100% - 28px));border-radius:16px;padding:14px 16px;display:none}.minfo.open{display:block}
+  .minfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:14px}.minfo dt{color:var(--t2)}.minfo dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  .xbtn{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);cursor:pointer;font-size:18px}
+  .leaflet-container{background:#aadaff;font-family:Figtree,sans-serif}
+  .dia .mctl.glass,.dia .player.glass,.dia .hint.glass{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.7));color:#1f1f1f;border-color:rgba(0,0,0,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(0,0,0,.18)}
+  .dia .mctl input::placeholder{color:#5f6368}.dia .mctl .t2,.dia .msearch svg,.dia .mres small{color:#5f6368}.dia .seg{background:rgba(0,0,0,.06)}.dia .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .dia .xbtn{background:rgba(0,0,0,.06)}.dia .mlayers label:hover,.dia .mres button:hover{background:rgba(0,0,0,.05)}
+  .lbl{font-weight:600;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
+  .night .lbl{text-shadow:0 0 3px #17263c,0 0 3px #17263c,0 0 4px #17263c}
+  @media(max-width:900px){.mapwrap{height:calc(100vh - 52px)}.mlayers{top:72px}.mzoom{bottom:100px}.mleg{bottom:100px}.minfo{top:auto;bottom:96px}}
+  </style>
+  <section class="page full" data-page="mapa">
+   <div class="mapwrap"><div class="lf" id="natMap" aria-label="Mapa interactivo de Colombia"></div>
+    <div class="mctl msearch glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="mq" placeholder="Buscar subestación o departamento" aria-label="Buscar subestación o departamento" autocomplete="off"><div class="mres" id="mres"></div></div>
+    <div class="mctl mlayers glass" role="group" aria-label="Capas">
+     <div class="seg" role="group" aria-label="Estilo del mapa"><button data-s="dia" aria-pressed="true">Mapa</button><button data-s="noche" aria-pressed="false">Noche</button></div>
+     <label><input type="checkbox" id="lyDens" checked>Rayos en 99 días</label>
+     <label><input type="checkbox" id="lySubs" checked>Subestaciones</label>
+     <label><input type="checkbox" id="lyVias" checked>Vías principales</label>
+    </div>
+    <div class="mctl mzoom glass"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button></div>
+    <div class="mctl mleg glass"><b>Rayos del 1 sep al 8 dic</b><div class="ramp"></div><div style="display:flex;justify-content:space-between" class="t2"><span>Pocos</span><span>Muchos</span></div><div style="margin-top:6px"><span class="dot" style="background:#3ecf8e;border:2px solid #fff"></span> Subestación</div></div>
+    <div class="mctl minfo glass" id="minfo" aria-live="polite"></div>
+   </div>
+  </section>
+
+  <!-- TORMENTAS -->
+  <style>
+  .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:14px}
+  .evs button{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--b1);background:var(--s1);cursor:pointer;min-height:44px}
+  .evs button[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset}
+  .evs b{display:block;font-weight:600}.evs small{color:var(--t2);font-size:13px}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}@media(max-width:1100px){.stage{grid-template-columns:1fr}}
+  .evmap{position:relative;height:clamp(420px,64vh,700px);border-radius:12px;overflow:hidden;border:1px solid var(--b1)}
+  .evmap .lf{position:absolute;inset:0}
+  .player{position:absolute;z-index:600;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px}
+  .player input{flex:1;accent-color:#3ecf8e;min-height:40px}.player .time{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:80px;text-align:right}
+  .ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;flex:none;background:var(--g2);color:#fff}.ibtn svg{width:18px;height:18px}
+  .rk{list-style:none;margin:0;padding:0}.rk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 4px;border-bottom:1px solid var(--b1);cursor:pointer;font-size:14px}
+  .rk li[aria-selected=true]{background:rgba(62,207,142,.07);border-radius:8px}.rk .z{font-size:12.5px;color:var(--t2)}
+  .alog{list-style:none;margin:0;padding:0;font-size:13.5px;max-height:190px;overflow:auto}.alog li{padding:4px 0;color:var(--t2)}.alog b{color:var(--t1);margin-right:6px;font-variant-numeric:tabular-nums}
+  .aiout{white-space:pre-wrap;font-size:14.5px;line-height:1.55;margin-top:10px}
+  </style>
+  <section class="page" data-page="tormentas">
+   <div class="ph"><h2>Tormentas</h2><p>Repite tormentas reales: los puntos amarillos son los rayos de los últimos 30 minutos, las nubes vienen del infrarrojo del satélite y el color de cada subestación es el riesgo que calculó la IA en ese momento.</p></div>
+   <div class="evs" id="evs" role="group" aria-label="Tormentas disponibles"></div>
+   <div class="stage">
+    <div><div class="evmap"><div class="lf" id="evMap"></div>
+      <div class="player glass"><button class="ibtn" id="evPlay" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button><input type="range" id="evRange" min="0" max="1" value="0" aria-label="Hora de la tormenta"><span class="time" id="evTime">—</span></div></div>
+     <div class="card pn" style="margin-top:14px"><h4 id="evChartT">Riesgo en el tiempo</h4><div class="fig" style="min-height:220px"><svg id="evChart" role="img" aria-label="Riesgo de la subestación seleccionada durante la tormenta"></svg></div>
+      <div class="legend"><span><i style="background:var(--g)"></i>Riesgo</span><span><i style="background:#fff"></i>Rayos a menos de 15 km</span><span><i style="background:rgba(255,255,255,.3)"></i>Umbral de alerta roja</span></div></div>
+     <p class="t3" id="evNote" style="font-size:13.5px;margin-top:10px"></p></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+     <div class="card pn"><h4>Ahora</h4><ul class="rk" id="rk" role="listbox" aria-label="Subestaciones con más riesgo"></ul></div>
+     <div class="card pn"><h4>Alertas emitidas</h4><ul class="alog" id="alog"></ul></div>
+     <div class="card pn"><h4>Recomendación de la IA</h4><p class="t2" style="font-size:13.5px;margin:0 0 10px">Claude lee el semáforo de este minuto y propone acciones al centro de control.</p><button class="btn pri" id="askNow">Pedir recomendación</button><div class="aiout" id="aiNow" aria-live="polite"></div></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- SUBESTACIONES -->
+  <style>
+  .tbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+  .inp{min-height:38px;padding:7px 12px;border-radius:8px;border:1px solid var(--b2);background:var(--s1);color:var(--t1);font-size:14.5px}
+  .grid{max-height:calc(100vh - 230px);overflow:auto;border:1px solid var(--b1);border-radius:10px}
+  .grid table{font-size:13.5px}.grid thead th{position:sticky;top:0;z-index:1;cursor:pointer;white-space:nowrap}.grid td{white-space:nowrap}
+  .grid tbody tr{cursor:pointer}.grid tbody tr[aria-selected=true]{background:rgba(62,207,142,.08)}
+  .drawer{margin-top:14px}
+  @media(max-width:600px){.grid{max-height:none}}
+  </style>
+  <section class="page" data-page="subestaciones">
+   <div class="ph"><h2>Subestaciones</h2><p>Las 382 subestaciones de 110 kV o más con nombre en OpenStreetMap, con los rayos que cayeron a menos de 15 km entre el 1 de septiembre y el 8 de diciembre de 2026.</p></div>
+   <div class="tbar"><input class="inp" id="sq" placeholder="Buscar por nombre" aria-label="Buscar subestación" style="flex:1;min-width:180px;max-width:320px"><select class="inp" id="sdep" aria-label="Departamento"><option value="">Todos los departamentos</option></select><span class="pill" id="scount"></span></div>
+   <div class="grid"><table id="stab"><thead><tr><th data-k="name">Subestación</th><th data-k="depto">Departamento</th><th data-k="kvmax" class="r">Tensión</th><th data-k="operador">Operador</th><th data-k="dias" class="r">Días con rayos</th><th data-k="rayos" class="r">Rayos &lt;15 km</th><th data-k="rojas" class="r">Alertas rojas</th><th data-k="hora" class="r">Hora pico</th></tr></thead><tbody></tbody></table></div>
+   <div class="card pn drawer"><h4 id="sdT">Rayos por día</h4><div class="fig" style="min-height:200px"><svg id="sdC" role="img" aria-label="Rayos por día cerca de la subestación seleccionada"></svg></div></div>
+   <p class="t3" style="font-size:13.5px">Ubicaciones y nombres de OpenStreetMap; pueden tener errores y no reemplazan la información de los operadores de red.</p>
+  </section>
+
+  <!-- ALERTAS -->
+  <style>
+  .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+  .flow>div{padding:14px;border-radius:10px;background:var(--s1);border:1px solid var(--b1);position:relative}
+  .flow>div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g2);color:#d7ffe9;font-size:13px;font-weight:600;margin-bottom:8px}
+  .flow p{margin:0;font-size:13.5px;color:var(--t2)}
+  @media(max-width:1000px){.flow{grid-template-columns:1fr 1fr}}@media(max-width:520px){.flow{grid-template-columns:1fr}}
+  .try{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:14px;margin-top:14px}@media(max-width:1100px){.try{grid-template-columns:1fr}}
+  .form label{display:block;font-size:13.5px;color:var(--t2);margin:12px 0 5px}.form .inp{width:100%}
+  .phone{width:280px;max-width:100%;margin:0 auto;border-radius:38px;padding:12px;background:#0a0a0a;border:1px solid var(--b2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .phone .scr{border-radius:28px;background:#0b141a;min-height:460px;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+  .phone .stat{display:flex;justify-content:space-between;font-size:12px;color:#ccc;padding:0 8px 8px}
+  .phone .ch{font-size:13px;font-weight:600;color:#e9edef;padding:0 6px 6px;border-bottom:1px solid #1f2c33}
+  .bub{background:#1f2c33;color:#e9edef;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;max-width:96%}
+  .bub .tm{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:4px}
+  pre.code{margin:0;padding:14px 16px;background:#141414;border:1px solid var(--b1);border-radius:10px;overflow:auto;font:12.5px/1.6 "JetBrains Mono",monospace;color:#d4d4d4;max-height:420px}
+  .codebox{position:relative}.codebox .cp{position:absolute;right:8px;top:8px;min-height:30px;padding:4px 10px;font-size:12.5px;z-index:2}
+  .tok-k{color:#3ecf8e}.tok-s{color:#f0b37e}.tok-c{color:#6a737d;font-style:italic}.tok-n{color:#b392f0}.tok-f{color:#79b8ff}
+  </style>
+  <section class="page" data-page="alertas">
+   <div class="ph"><h2>Entrega de alertas</h2><p>Cómo le llega la alerta a cada persona y a cada sistema, y cómo se ve el mensaje. En este prototipo los mensajes se muestran aquí y no se envían.</p></div>
+   <div class="flow">
+    <div><h4>El satélite detecta</h4><p>GOES-19 publica rayos cada 20 segundos y nubes cada 10 minutos.</p></div>
+    <div><h4>Centinela calcula</h4><p>Cada 10 minutos, el riesgo de rayo a menos de 15 km en 30 minutos para cada subestación.</p></div>
+    <div><h4>Las reglas deciden</h4><p>Amarillo o rojo, quién debe saberlo y si ya se avisó hace poco, para no repetir mensajes.</p></div>
+    <div><h4>Los canales entregan</h4><p>Panel con sonido, notificación en la app, mensaje de texto, correo y conexión con otros sistemas.</p></div>
+    <div><h4>Alguien confirma</h4><p>El operador marca la alerta como recibida; si nadie responde en 5 minutos, se escala al jefe de turno.</p></div>
+   </div>
+   <div class="card pn" style="margin-top:14px"><h4>Quién recibe qué</h4><div class="scroll"><table class="stack"><thead><tr><th>Destinatario</th><th>Qué recibe</th><th>Canal</th><th>Cuándo</th></tr></thead><tbody>
+    <tr><td>Centro de control del operador de red</td><td>Todas las alertas de su zona, con mapa y semáforo</td><td>Panel con sonido y la app</td><td>Amarillo y rojo</td></tr>
+    <tr><td>Operador de la subestación</td><td>Su subestación: riesgo, rayos cercanos y qué preparar</td><td>Notificación en la app y mensaje de texto</td><td>Amarillo y rojo</td></tr>
+    <tr><td>Cuadrillas de mantenimiento</td><td>Zona en riesgo y orden de suspender trabajos a la intemperie</td><td>Mensaje de texto o de chat</td><td>Rojo</td></tr>
+    <tr><td>Usuarios del servicio</td><td>Aviso de posible interrupción y recomendaciones</td><td>Redes sociales y app del operador</td><td>Rojo sostenido, si el operador lo aprueba</td></tr>
+    <tr><td>Otros sistemas (control y gestión de cortes)</td><td>Datos de la alerta en formato JSON</td><td>Conexión web (webhook)</td><td>Cada cambio de nivel</td></tr>
+   </tbody></table></div></div>
+   <div class="try">
+    <div class="card pn form"><h4>Probar una alerta</h4>
+     <label for="aSub">Subestación</label><select class="inp" id="aSub"></select>
+     <label for="aLvl">Nivel</label><select class="inp" id="aLvl"><option value="rojo">Rojo: rayo probable en 30 minutos</option><option value="amarillo">Amarillo: prepararse</option><option value="fin">Fin de la alerta</option></select>
+     <label for="aWho">Para</label><select class="inp" id="aWho"><option value="op">Operador de la subestación</option><option value="cuad">Cuadrilla de mantenimiento</option><option value="cc">Centro de control</option><option value="usr">Usuarios del servicio</option></select>
+     <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" id="aAI">Redactar con IA</button><button class="btn" id="aCopy">Copiar mensaje</button></div>
+     <p class="t3" id="aNote" style="font-size:13px;margin-top:10px">El texto base sale de una plantilla; con IA, Claude lo adapta a quien lo recibe.</p></div>
+    <div><div class="phone"><div class="scr"><div class="stat"><span>3:30</span><span>Centinela</span></div><div class="ch">Alertas Centinela</div><div class="bub" id="aMsg"></div></div></div></div>
+    <div class="card pn"><h4>Para otros sistemas (webhook)</h4><div class="codebox"><button class="btn cp" data-copy="aJson">Copiar</button><pre class="code" id="aJson"></pre></div></div>
+   </div>
+   <div class="card pn" style="margin-top:14px"><h4>Registro de alertas <span class="pill" id="logCount"></span></h4>
+    <div class="tbar"><select class="inp" id="lLvl" aria-label="Nivel"><option value="">Todos los niveles</option><option value="rojo">Rojo</option><option value="amarillo">Amarillo</option></select><select class="inp" id="lDep" aria-label="Departamento"><option value="">Todos los departamentos</option></select></div>
+    <div class="scroll" style="max-height:420px;overflow:auto"><table class="logs" id="logTab"><thead><tr><th>Hora (Colombia)</th><th>Nivel</th><th>Subestación</th><th>Departamento</th><th class="r">Riesgo</th><th class="r">Rayos &lt;15 km</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <!-- ENTRENAMIENTO -->
+  <style>
+  .steps2{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}@media(max-width:1000px){.steps2{grid-template-columns:1fr}.toc{display:none}}
+  .toc{position:sticky;top:72px;align-self:start;font-size:14px}.toc a{display:block;padding:6px 10px;border-left:2px solid var(--b1);color:var(--t2)}.toc a:hover{color:var(--t1);text-decoration:none;border-color:var(--g)}
+  .step{padding:0 0 34px;margin-bottom:34px;border-bottom:1px solid var(--b1)}.step:last-child{border:0}
+  .step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--g2);color:#d7ffe9;font-weight:600;margin-right:10px;font-size:14px}
+  .step h3{display:flex;align-items:center;font-size:21px}.step p{color:var(--t2)}
+  .res{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(62,207,142,.06);border:1px solid rgba(62,207,142,.25);font-size:14px}
+  </style>
+  <section class="page" data-page="entrenamiento">
+   <div class="ph"><h2>Entrenamiento de la IA, paso a paso</h2><p>Cada paso con lo que hace, el código en Python que usamos (resumido) y lo que salió. Todo corre con datos públicos y librerías gratuitas.</p></div>
+   <div class="steps2"><nav class="toc" id="toc" aria-label="Pasos"></nav><div id="stepsBox"></div></div>
+  </section>
+
+  <!-- MODELO -->
+  <section class="page" data-page="modelo">
+   <div class="ph"><h2>Modelo y pruebas</h2><p id="mPer">Resultados con días que el modelo no vio al entrenar.</p></div>
+   <div class="card pn"><h4>Comparación con reglas simples</h4><div class="scroll"><table id="cmp"><thead><tr><th>Método</th><th class="r">Detecta</th><th class="r">Falsas alarmas</th><th class="r">Acierto (CSI)</th><th class="r">Avisa el primer rayo</th><th class="r">Anticipación</th></tr></thead><tbody></tbody></table></div>
+    <p class="t3" style="font-size:13px;margin:10px 0 0">Detecta: de los momentos con rayo a menos de 15 km en los 30 minutos siguientes, cuántos tenían alerta. Falsas alarmas: de las alertas, cuántas no tuvieron rayo. Acierto (CSI): aciertos sobre aciertos más fallas más falsas alarmas. Avisa el primer rayo: tormentas que llegan después de una hora sin rayos cerca y que tenían alerta antes del primer rayo; la anticipación es la mediana.</p></div>
+   <div class="grid2">
+    <div class="card pn"><h4>Qué datos pesan más</h4><p class="t2" style="font-size:13.5px;margin:0 0 6px">Cuánto empeora el modelo si se revuelve cada grupo de datos (relativo al más importante).</p><div class="blist" id="imp"></div></div>
+    <div class="card pn"><h4>Acierto en cada bloque de prueba</h4><div class="blist" id="folds"></div><p class="t3" style="font-size:13px;margin:8px 0 0">Si el acierto fuera muy distinto entre bloques, el modelo dependería de la temporada.</p></div>
+   </div>
+   <div class="card pn" style="margin-top:14px"><h4>Entrenamiento continuo <span class="pill">en vivo</span></h4>
+    <p class="t2" style="margin:0">El modelo no se queda quieto. Cada 10 minutos guarda lo que predijo; media hora después anota si de verdad cayó el rayo. Una vez al día:</p>
+    <div class="flow"><div><b>1. Estudia</b><span>Hasta 14 días en vivo con respuesta, partiendo de lo que ya predice el modelo vigente: solo aprende a corregir sus errores.</span></div><div><b>2. Agrega árboles</b><span>Suma 10 árboles que corrigen sus errores recientes (hasta un máximo de 450).</span></div><div><b>3. Presenta examen</b><span>El último día completo, que no usó para estudiar. El modelo vigente presenta el mismo examen.</span></div><div><b>4. Se queda si no empeora</b><span>Acierto (CSI) igual o mayor y AUC sin bajar. Si no, se descarta y sigue el vigente.</span></div></div>
+    <ul class="retr" id="mRetr" style="margin-top:12px"></ul></div>
+   <div class="card pn" style="margin-top:14px"><h4>Lo que todavía no sabe</h4><ul class="t2" style="margin:0;padding-left:20px">
+    <li>Predice rayos cerca de la subestación, no la falla. Para predecir fallas necesita el historial de eventos de cada operador de red.</li>
+    <li>El sensor de rayos del satélite no ve todos: en sus pruebas detectó entre 75 % y 83 % de los destellos y su error típico de ubicación es de unos 3,7 km (<a href="https://noaasis.noaa.gov/pdf/ps-pvr/goes19/GLM/Provisional/GOES-19_GLM_Provisional_ReadMe.pdf">NOAA</a>).</li>
+    <li>Cuando la tormenta ya está encima, el modelo y la regla de 20 km aciertan parecido; la IA aporta sobre todo en avisar antes del primer rayo y con menos falsas alarmas.</li>
+    <li>Son 99 días de una sola temporada; con un año completo debería mejorar.</li></ul></div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <style>.sim{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}@media(max-width:1100px){.sim{grid-template-columns:1fr}}
+  .ctl label{display:block;font-size:14px;margin-top:12px}.ctl output{float:right;color:var(--g);font-variant-numeric:tabular-nums;font-weight:600}.ctl input{width:100%;accent-color:#3ecf8e;min-height:36px}
+  .hint{position:absolute;z-index:600;left:12px;top:12px;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600}</style>
+  <section class="page" data-page="simulador">
+   <div class="ph"><h2>Simulador</h2><p>Arrastra la tormenta a cualquier parte del país y cambia su fuerza. El mismo modelo entrenado corre aquí, en el navegador, con rayos y nubes de mentira que fabrican los controles.</p></div>
+   <div class="sim"><div><div class="evmap"><div class="lf" id="simMap"></div><div class="hint glass">Arrastra el círculo blanco</div></div>
+     <div class="card pn" style="margin-top:14px"><h4>Riesgo en 30 minutos, subestaciones más cercanas</h4><div class="blist" id="simBars"></div></div></div>
+    <div class="card pn ctl"><h4>La tormenta</h4>
+     <label for="sR">Rayos por minuto <output id="oR"></output></label><input type="range" id="sR" min="0" max="20" step="1" value="6">
+     <label for="sV">Velocidad <output id="oV"></output></label><input type="range" id="sV" min="0" max="40" step="2" value="16">
+     <label for="sH">Viene desde <output id="oH"></output></label><input type="range" id="sH" min="0" max="345" step="15" value="270">
+     <label for="sT">Tope de nube más frío <output id="oT"></output></label><input type="range" id="sT" min="-80" max="-20" step="2" value="-66">
+     <label for="sC">Inestabilidad del aire (CAPE) <output id="oC"></output></label><input type="range" id="sC" min="0" max="3000" step="100" value="1200">
+     <label for="sHr">Hora del día <output id="oHr"></output></label><input type="range" id="sHr" min="0" max="23" step="1" value="15"></div></div>
+  </section>
+
+  <!-- ASISTENTE -->
+  <style>.chat{max-width:860px}.msgs{display:flex;flex-direction:column;gap:12px;margin:16px 0 120px}
+  .msg{max-width:88%;padding:12px 16px;border-radius:14px;white-space:pre-wrap;line-height:1.55}.msg.u{align-self:flex-end;background:#26332d;border:1px solid rgba(62,207,142,.3)}.msg.a{align-self:flex-start;background:var(--s1);border:1px solid var(--b1)}.msg.note{align-self:center;color:var(--t2);font-size:14px;text-align:center}
+  .sugs{display:flex;flex-wrap:wrap;gap:8px}.sugs button{padding:8px 14px;border-radius:999px;border:1px solid var(--b2);background:var(--s1);cursor:pointer;min-height:40px;text-align:left;font-size:14px}
+  .composer{position:fixed;z-index:50;left:calc(232px + (100% - 232px)/2);transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(820px,calc(100% - 232px - 32px));display:flex;gap:8px;align-items:flex-end;padding:6px 6px 6px 16px;border-radius:18px}
+  .composer textarea{flex:1;background:none;border:0;resize:none;max-height:140px;padding:10px 0;outline:none;font-size:16px}
+  @media(max-width:900px){.composer{left:50%;width:calc(100% - 20px);bottom:calc(84px + env(safe-area-inset-bottom))}}</style>
+  <section class="page" data-page="asistente"><div class="chat">
+   <div class="ph"><h2>Asistente</h2><p>Pregúntale por una tormenta, una subestación o los resultados del modelo. Consulta los datos del panel antes de responder.</p></div>
+   <div class="sugs" id="sugs"><button>¿Qué subestaciones están en riesgo ahora mismo?</button><button>¿Qué pasó en Belén el 23 de noviembre entre las 3 y las 4 p. m.?</button><button>¿Qué departamentos tuvieron más alertas rojas?</button><button>¿Qué tan confiable es el modelo comparado con la regla de 20 km?</button><button>Redacta un aviso corto para usuarios si una subestación de Antioquia está en rojo</button></div>
+   <div class="msgs" id="msgs" aria-live="polite"></div></div>
+   <form class="composer glass" id="cform" hidden><label for="cin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mensaje para el asistente</label><textarea id="cin" rows="1" placeholder="Escribe tu pregunta"></textarea><button class="btn pri" id="csend" type="submit">Enviar</button></form>
+  </section>
+
+  <!-- PROYECTO -->
+  <section class="page" data-page="proyecto"><div style="max-width:820px">
+   <div class="ph"><h2>Acerca y fuentes</h2><p>Centinela es un prototipo de estudiantes de Ingeniería Eléctrica de la Universidad de Pamplona para una competencia de inteligencia artificial. No es un sistema oficial de ningún operador de red.</p></div>
+   <div class="card pn"><h4>Por qué los rayos</h4><p class="t2">En Norte de Santander los rayos causan cerca del 70 % de las fallas de los circuitos aéreos de distribución, según una tesis de maestría de la Universidad Nacional (<a href="https://repositorio.unal.edu.co/handle/unal/56682">Jiménez, 2016</a>). En 2025 los colombianos pasaron en promedio 21 horas sin luz, según datos de XM publicados por <a href="https://www.eltiempo.com/economia/sectores/cuanto-tiempo-pasan-los-colombianos-sin-luz-al-ano-el-ranking-de-las-empresas-con-mas-cortes-de-energia-3561936">El Tiempo</a>. Avisar antes deja tiempo para mover cuadrillas y preparar maniobras, que es lo que acorta los cortes.</p></div>
+   <div class="card pn" style="margin-top:14px"><h4>Satélites y productos que usa</h4><div class="scroll"><table class="stack"><thead><tr><th>Satélite e instrumento</th><th>Qué mide</th><th>Cada cuánto</th><th>Uso en Centinela</th></tr></thead><tbody id="satTab"></tbody></table></div>
+    <p class="t3" style="font-size:13.5px;margin:10px 0 0" id="satNote"></p></div>
+   <div class="card pn" style="margin-top:14px"><h4>Cómo funciona en tiempo real</h4><p class="t2" style="margin:0 0 4px">Todo corre gratis en GitHub, sin servidores propios:</p>
+    <div class="flow"><div><b>Cada 10 minutos</b><span>Una tarea automática de GitHub Actions baja los rayos nuevos del GOES-19 y la imagen de nubes más reciente.</span></div><div><b>Calcula el riesgo</b><span>Mide las 34 señales de las 382 subestaciones, igual que en el entrenamiento, y aplica el modelo vigente.</span></div><div><b>Publica</b><span>Actualiza esta página en GitHub Pages; la página se refresca sola cada minuto.</span></div><div><b>Cada día</b><span>Otra tarea reentrena el modelo con los datos nuevos que ya tienen respuesta.</span></div></div>
+    <p class="t3" style="font-size:13.5px;margin:10px 0 0" id="repoNote">GitHub a veces retrasa las tareas programadas unos minutos cuando hay mucha demanda. Código y tareas automáticas: <a href="https://github.com/wildrenmega-coder/centinela">github.com/wildrenmega-coder/centinela</a>.</p></div>
+   <div class="card pn" style="margin-top:14px"><h4>Qué falta para usarlo en serio</h4><ul class="t2" style="margin:0;padding-left:20px"><li>El historial de fallas y maniobras de los operadores de red, para predecir cortes y no solo rayos.</li><li>Enviar los mensajes por SMS o WhatsApp a los operadores; hoy la página muestra las alertas pero no las envía.</li><li>Ubicaciones oficiales de subestaciones y trazados de circuitos.</li></ul></div>
+  </div></section>
+ </div>
+ <nav class="tabbar glass" aria-label="Panel">
+  <a href="#vivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>En vivo</a>
+  <a href="#mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
+  <a href="#tormentas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 5 14h6l-2 8 9-12h-6z"/></svg>Tormentas</a>
+  <a href="#alertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alertas</a>
+  <button id="mas" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Más</button>
+ </nav>
+ <div class="sheet glass" id="sheet">
+  <a href="#panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Resumen</a>
+  <a href="#subestaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Subestaciones</a>
+  <a href="#entrenamiento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>Entrenamiento</a>
+  <a href="#modelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>Modelo y pruebas</a>
+  <a href="#simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Simulador</a>
+  <a href="#asistente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Asistente</a>
+  <a href="#proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Acerca y fuentes</a>
+  <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Página de inicio</a>
+ </div>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
