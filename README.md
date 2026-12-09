@@ -23,7 +23,8 @@ Comprobado contra la primera corrida en vivo (9 dic 2026, 12:30 a 1:30 p. m.): l
 
 1. El repositorio debe ser público (GitHub Pages y los minutos de Actions son gratis en repositorios públicos).
 2. **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` / `(root)`.**
-3. **Actions → Centinela en vivo → Run workflow** para la primera corrida (después corre sola cada 10 minutos).
+3. La rama principal (Settings → General → Default branch) debe ser `main`: las tareas programadas solo corren desde ahí.
+4. **Actions → Centinela en vivo → Run workflow** para la primera corrida (después corre sola cada 10 minutos).
 
 ## Archivos
 
