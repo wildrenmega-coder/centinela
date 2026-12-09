@@ -13,7 +13,7 @@ Todo corre gratis en GitHub, sin servidores propios:
 | 10 minutos | Baja los rayos nuevos del GLM, la imagen de nubes y los índices de estabilidad del GOES-19 (públicos en AWS), calcula las 34 señales de cada subestación y aplica el modelo | `scripts/tiempo_real.py` |
 | 10 minutos | Media hora después de cada predicción anota si de verdad cayó un rayo a menos de 15 km | `scripts/tiempo_real.py` |
 | Día (2:47 a. m.) | Agrega 10 árboles con los días en vivo y los deja solo si aprueban el examen con el último día | `scripts/reentrenar.py` |
-| Corrida | Guarda los datos en la rama `estado`; la página (GitHub Pages, rama `gh-pages`) los lee de ahí y se refresca sola cada minuto | `.github/workflows/centinela.yml` |
+| Corrida | Guarda los datos en la rama `estado`; la página (GitHub Pages) los lee de ahí y se refresca sola cada minuto | `.github/workflows/centinela.yml` |
 
 El estado (rayos de las últimas horas, predicciones pendientes, filas para reentrenar y el modelo vigente) vive en la rama `estado`, que se reescribe en cada corrida.
 
@@ -22,7 +22,7 @@ Comprobado contra la primera corrida en vivo (9 dic 2026, 12:30 a 1:30 p. m.): l
 ## Activarlo en un repositorio nuevo
 
 1. El repositorio debe ser público (GitHub Pages y los minutos de Actions son gratis en repositorios públicos).
-2. **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` / `(root)`.**
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. La rama principal (Settings → General → Default branch) debe ser `main`: las tareas programadas solo corren desde ahí.
 4. **Actions → Centinela en vivo → Run workflow** para la primera corrida (después corre sola cada 10 minutos).
 
