@@ -611,46 +611,61 @@ async function regDias() {
   const vivo = await fetch(`${LIVE_RAW}registro/dias.json?v=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const pr = await getJ("data/prueba/resumen.json").catch(() => null);
   const dias = [...Object.keys(vivo).sort().reverse().map(d => ({ d, f: "vivo" })), ...(pr ? pr.por_dia.map(x => x.fecha).filter(d => !vivo[d]).sort().reverse().map(d => ({ d, f: "prueba" })) : [])];
-  const cambio = dias.length !== REG.dias.length, sel = REG.dias[+$("#rDia").value];
+  const cambio = dias.length !== REG.dias.length, selv = $("#rDia").value, sel = REG.dias[+selv];
   REG.dias = dias;
   if (cambio) {
-    $("#rDia").innerHTML = dias.map((x, i) => `<option value="${i}">${esc(fecha(Date.parse(x.d + "T17:00:00Z") / 1000))} ${x.d.slice(0, 4)} · ${x.f === "vivo" ? "en vivo" : "prueba"}</option>`).join("") || "<option>Esperando la primera revisión…</option>";
-    const k = sel ? dias.findIndex(x => x.d === sel.d) : 0; $("#rDia").value = String(Math.max(0, k));
+    $("#rDia").innerHTML = dias.length ? `<option value="todo">Todo el historial (${dias.length} días)</option>` + dias.map((x, i) => `<option value="${i}">${esc(fecha(Date.parse(x.d + "T17:00:00Z") / 1000))} ${x.d.slice(0, 4)} · ${x.f === "vivo" ? "en vivo" : "prueba"}</option>`).join("") : "<option>Esperando la primera revisión…</option>";
+    const k = selv === "todo" ? "todo" : sel ? String(Math.max(0, dias.findIndex(x => x.d === sel.d))) : "0"; $("#rDia").value = dias.length ? k : "";
     $("#regCount").textContent = `${dias.length} días`;
   }
   return cambio;
 }
+const PASO = 300;
 async function regInit() {
   if (REG.ini) return; REG.ini = true;
   await regDias();
-  const go = () => { REG.n = 150; regLoad(); };
-  $("#rDia").onchange = go; ["#rLvl", "#rRes"].forEach(id => $(id).onchange = () => { REG.n = 150; regDraw(); }); $("#rQ").oninput = () => { REG.n = 150; regDraw(); };
-  $("#rMas").onclick = () => { REG.n += 150; regDraw(); };
-  $("#rTab").onclick = e => { const b = e.target.closest("[data-wxr]"); if (b) { const r = REG.vis[+b.dataset.wxr]; climaHora(D.subs[r[1]], r); } };
+  $("#rDia").onchange = () => regLoad(); ["#rLvl", "#rRes"].forEach(id => $(id).onchange = () => regDraw()); $("#rQ").oninput = () => regDraw();
+  $("#rMas").onclick = () => regMas(1000); $("#rTodo").onclick = () => regMas(1e9);
+  $("#rTab").onclick = e => { const b = e.target.closest("[data-wxr]"); if (b) { const r = REG.R[+b.dataset.wxr]; climaHora(D.subs[r[1]], r); } };
+  // al bajar con el dedo se van cargando más filas solas
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && REG.R && REG.shown < REG.R.length) regMas(PASO); }, { rootMargin: "600px" }).observe($("#rMuestra"));
   regLoad();
   // se actualiza solo: días nuevos y resultados nuevos cada 2 minutos
-  setInterval(async () => { const c = await regDias(); const x = REG.dias[+$("#rDia").value]; if (c || x?.f === "vivo") regLoad(true); }, 120000);
+  setInterval(async () => { const c = await regDias(); const v = $("#rDia").value, x = REG.dias[+v]; if (c && v === "todo") regLoad(true); else if (x?.f === "vivo") regLoad(true); }, 120000);
 }
+const regDia = async x => x.f === "vivo"
+  ? fetch(`${LIVE_RAW}registro/${x.d}.json?v=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then(r => r.json()).catch(() => [])
+  : once("pm" + x.d.slice(0, 7), () => getJ(`data/prueba/${x.d.slice(0, 7)}.json`)).then(m => (m[x.d] || []).map(([t, si, l, p, y, dk]) => [t, si, l, p, null, y, dk])).catch(() => []);
 async function regLoad(quiet) {
-  const x = REG.dias[+$("#rDia").value]; if (!x) { $("#rTab tbody").innerHTML = '<tr><td colspan="7" class="t2">Todavía no hay predicciones guardadas. Se llena solo en la próxima actualización (cada 10 minutos).</td></tr>'; $("#rMas").hidden = true; return; }
-  if (!quiet) $("#rTab tbody").innerHTML = '<tr><td colspan="7" class="t2">Cargando…</td></tr>';
-  try {
-    if (x.f === "vivo") REG.rows = await fetch(`${LIVE_RAW}registro/${x.d}.json?v=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then(r => r.json());
-    else { const m = await once("pm" + x.d.slice(0, 7), () => getJ(`data/prueba/${x.d.slice(0, 7)}.json`)); REG.rows = (m[x.d] || []).map(([t, si, l, p, y, dk]) => [t, si, l, p, null, y, dk]); }
-  } catch { REG.rows = []; }
-  regDraw();
+  const v = $("#rDia").value, x = REG.dias[+v];
+  if (v !== "todo" && !x) { $("#rTab tbody").innerHTML = '<tr><td colspan="7" class="t2">Todavía no hay predicciones guardadas. Se llena solo en la próxima actualización (cada 10 minutos).</td></tr>'; $("#rMas").hidden = $("#rTodo").hidden = true; return; }
+  if (!quiet) { $("#rTab tbody").innerHTML = `<tr><td colspan="7" class="t2">Cargando${v === "todo" ? " todo el historial (puede tardar unos segundos)" : ""}…</td></tr>`; $("#rMuestra").textContent = ""; }
+  REG.rows = v === "todo" ? (await Promise.all(REG.dias.map(regDia))).flat() : await regDia(x);
+  regDraw(quiet);
 }
-function regDraw() {
+function regFila(r, k) {
+  const [t, si_, lv, p, , res, dk] = r, s = D.subs[si_];
+  const tag = lv === 2 ? lvlTag(1) : lv === 1 ? lvlTag(2) : '<span class="lvl" style="color:var(--t2)">Sin alerta</span>';
+  const out = res === 1 ? `<span class="rz si">✓ Sí, a ${String(dk).replace(".", ",")} km</span>` : res === 0 ? `<span class="rz no">✗ No${dk != null ? ` (el más cerca a ${String(dk).replace(".", ",")} km)` : ""}</span>` : `<span class="rz pd">Pendiente (${esc(hhmm(t + 1800))})</span>`;
+  return `<tr><td>${esc(fecha(t))} ${esc(hhmm(t))}</td><td>${tag}</td><td>${esc(s.name)}</td><td>${esc(s.depto)}</td><td class="r">${pct(p / 1000)}</td><td>${out}</td><td><span style="display:inline-flex;gap:4px"><button class="btn mini" data-wxr="${k}">Clima</button><a class="btn mini" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a></span></td></tr>`;
+}
+function regDraw(keep) {
   const l = $("#rLvl").value, rs = $("#rRes").value, q = norm($("#rQ").value.trim());
-  const R = REG.rows.filter(r => (l === "" ? r[2] > 0 : r[2] === +l) && (rs === "" || r[5] === +rs) && (!q || norm(D.subs[r[1]].name).includes(q))).sort((a, b) => b[0] - a[0] || b[3] - a[3]);
+  REG.R = REG.rows.filter(r => (l === "" ? r[2] > 0 : r[2] === +l) && (rs === "" || r[5] === +rs) && (!q || norm(D.subs[r[1]].name).includes(q))).sort((a, b) => b[0] - a[0] || b[3] - a[3]);
   const al = REG.rows.filter(r => r[2] === 2), si = al.filter(r => r[5] === 1).length, no = al.filter(r => r[5] === 0).length, pe = al.filter(r => r[5] === -1).length, fa = REG.rows.filter(r => r[2] === 0).length;
-  $("#rSum").innerHTML = al.length ? `Alertas rojas del día: <b>${nf(al.length)}</b>. Cayó el rayo en <b style="color:var(--g)">${nf(si)}</b>${si + no ? ` (${pct(si / (si + no))})` : ""}, no cayó en <b>${nf(no)}</b>${pe ? `, faltan por revisar ${nf(pe)}` : ""}. Rayos sin alerta (fallas): ${nf(fa)}.` : "Sin alertas rojas este día.";
-  REG.vis = R.slice(0, REG.n);
-  $("#rTab tbody").innerHTML = REG.vis.map((r, k) => { const [t, si_, lv, p, , res, dk] = r, s = D.subs[si_];
-    const tag = lv === 2 ? lvlTag(1) : lv === 1 ? lvlTag(2) : '<span class="lvl" style="color:var(--t2)">Sin alerta</span>';
-    const out = res === 1 ? `<span class="rz si">✓ Sí, a ${String(dk).replace(".", ",")} km</span>` : res === 0 ? `<span class="rz no">✗ No${dk != null ? ` (el más cerca a ${String(dk).replace(".", ",")} km)` : ""}</span>` : `<span class="rz pd">Pendiente (${esc(hhmm(t + 1800))})</span>`;
-    return `<tr><td>${esc(hhmm(t))}</td><td>${tag}</td><td>${esc(s.name)}</td><td>${esc(s.depto)}</td><td class="r">${pct(p / 1000)}</td><td>${out}</td><td style="display:flex;gap:4px"><button class="btn mini" data-wxr="${k}">Clima</button><a class="btn mini" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a></td></tr>`; }).join("") || '<tr><td colspan="7" class="t2">Nada con estos filtros.</td></tr>';
-  $("#rMas").hidden = R.length <= REG.n;
+  $("#rSum").innerHTML = al.length ? `Alertas rojas: <b>${nf(al.length)}</b>. Cayó el rayo en <b style="color:var(--g)">${nf(si)}</b>${si + no ? ` (${pct(si / (si + no))})` : ""}, no cayó en <b>${nf(no)}</b>${pe ? `, faltan por revisar ${nf(pe)}` : ""}. Rayos sin alerta (fallas): ${nf(fa)}.` : "Sin alertas rojas.";
+  const n = keep ? Math.max(PASO, REG.shown || 0) : PASO;
+  REG.shown = 0; $("#rTab tbody").innerHTML = REG.R.length ? "" : '<tr><td colspan="7" class="t2">Nada con estos filtros.</td></tr>';
+  regMas(n);
+}
+function regMas(k) {
+  const a = REG.shown, b = Math.min(REG.R.length, a + k);
+  if (b > a) { let html = ""; for (let i = a; i < b; i++) html += regFila(REG.R[i], i); $("#rTab tbody").insertAdjacentHTML("beforeend", html); }
+  REG.shown = b;
+  const resta = REG.R.length - b;
+  $("#rMas").hidden = $("#rTodo").hidden = resta <= 0;
+  $("#rMas").textContent = `Ver ${nf(Math.min(1000, resta))} más`; $("#rTodo").textContent = `Ver todo (${nf(REG.R.length)})`;
+  $("#rMuestra").textContent = REG.R.length ? `Mostrando ${nf(b)} de ${nf(REG.R.length)}` : "";
 }
 
 // ---------------- prueba de 5 meses ----------------
