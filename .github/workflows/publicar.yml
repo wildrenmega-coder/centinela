@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: https://wildrenmega-coder.github.io/centinela/
     steps:
       - uses: actions/checkout@v6
       - name: Quitar lo que no es página
@@ -30,5 +30,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .
+      # GitHub a veces tarda en ver el paquete recién subido: si falla, espera y lo intenta otra vez
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 90
+      - if: steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v5
