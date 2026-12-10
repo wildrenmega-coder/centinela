@@ -574,6 +574,7 @@ function noticias(s, t) {
   if (t) { const d = diaDe(t); q += ` after:${masDias(d, -1)} before:${masDias(d, 2)}`; }
   return `https://news.google.com/search?q=${encodeURIComponent(q)}&hl=es-419&gl=CO&ceid=CO:es-419`;
 }
+const rayosMapa = s => `https://www.lightningmaps.org/?lang=es#m=oss;t=3;s=0;o=0;b=;ts=0;y=${s.lat.toFixed(4)};x=${s.lon.toFixed(4)};z=10;d=2;dl=2;dc=0;`;
 const verLinks = (s, t) => { const o = operDe(s); return `<a class="btn${t ? " mini" : ""}" href="https://www.lightningmaps.org/?lang=es#m=oss;t=3;s=0;o=0;b=;ts=0;y=${s.lat.toFixed(3)};x=${s.lon.toFixed(3)};z=10;d=2;dl=2;dc=0;" target="_blank" rel="noopener" title="Rayos de la red de sensores Blitzortung, independiente del satélite">Mapa de rayos</a><a class="btn${t ? " mini" : ""}" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a><a class="btn${t ? " mini" : ""}" href="${o[2]}" target="_blank" rel="noopener" title="Sitio oficial del operador de red">${esc(o[1])}</a>`; };
 const WMO = { 0: "Despejado", 1: "Mayormente despejado", 2: "Parcialmente nublado", 3: "Nublado", 45: "Niebla", 48: "Niebla", 51: "Llovizna ligera", 53: "Llovizna", 55: "Llovizna fuerte", 61: "Lluvia ligera", 63: "Lluvia moderada", 65: "Lluvia fuerte", 80: "Chubascos ligeros", 81: "Chubascos moderados", 82: "Chubascos fuertes", 95: "Tormenta eléctrica", 96: "Tormenta eléctrica con granizo", 99: "Tormenta eléctrica con granizo" };
 const wmo = c => WMO[c] ?? (c == null ? "sin dato" : "código " + c);
@@ -647,7 +648,7 @@ function regFila(r, k) {
   const [t, si_, lv, p, , res, dk] = r, s = D.subs[si_];
   const tag = lv === 2 ? lvlTag(1) : lv === 1 ? lvlTag(2) : '<span class="lvl" style="color:var(--t2)">Sin alerta</span>';
   const out = res === 1 ? `<span class="rz si">✓ Sí, a ${String(dk).replace(".", ",")} km</span>` : res === 0 ? `<span class="rz no">✗ No${dk != null ? ` (el más cerca a ${String(dk).replace(".", ",")} km)` : ""}</span>` : `<span class="rz pd">Pendiente (${esc(hhmm(t + 1800))})</span>`;
-  return `<tr><td>${esc(fecha(t))} ${esc(hhmm(t))}</td><td>${tag}</td><td>${esc(s.name)}</td><td>${esc(s.depto)}</td><td class="r">${pct(p / 1000)}</td><td>${out}</td><td><span style="display:inline-flex;gap:4px"><button class="btn mini" data-wxr="${k}">Clima</button><a class="btn mini" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a></span></td></tr>`;
+  return `<tr><td>${esc(fecha(t))} ${esc(hhmm(t))}</td><td>${tag}</td><td>${esc(s.name)}</td><td>${esc(s.depto)}</td><td class="r">${pct(p / 1000)}</td><td>${out}</td><td><span style="display:inline-flex;gap:4px"><button class="btn mini" data-wxr="${k}">Clima</button><a class="btn mini" href="${rayosMapa(s)}" target="_blank" rel="noopener">Rayos</a><a class="btn mini" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a></span></td></tr>`;
 }
 function regDraw(keep) {
   const l = $("#rLvl").value, rs = $("#rRes").value, q = norm($("#rQ").value.trim());
