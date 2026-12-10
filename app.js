@@ -607,24 +607,35 @@ async function climaHora(s, row) {
 
 // ---------------- historial de predicciones ----------------
 const REG = { dias: [], rows: [], n: 150, ini: false };
+async function regDias() {
+  const vivo = await fetch(`${LIVE_RAW}registro/dias.json?v=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const pr = await getJ("data/prueba/resumen.json").catch(() => null);
+  const dias = [...Object.keys(vivo).sort().reverse().map(d => ({ d, f: "vivo" })), ...(pr ? pr.por_dia.map(x => x.fecha).filter(d => !vivo[d]).sort().reverse().map(d => ({ d, f: "prueba" })) : [])];
+  const cambio = dias.length !== REG.dias.length, sel = REG.dias[+$("#rDia").value];
+  REG.dias = dias;
+  if (cambio) {
+    $("#rDia").innerHTML = dias.map((x, i) => `<option value="${i}">${esc(fecha(Date.parse(x.d + "T17:00:00Z") / 1000))} ${x.d.slice(0, 4)} · ${x.f === "vivo" ? "en vivo" : "prueba"}</option>`).join("") || "<option>Esperando la primera revisión…</option>";
+    const k = sel ? dias.findIndex(x => x.d === sel.d) : 0; $("#rDia").value = String(Math.max(0, k));
+    $("#regCount").textContent = `${dias.length} días`;
+  }
+  return cambio;
+}
 async function regInit() {
   if (REG.ini) return; REG.ini = true;
-  const vivo = await fetch(`${LIVE_RAW}registro/dias.json`, { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  const pr = await once("prueba", () => getJ("data/prueba/resumen.json")).catch(() => null);
-  REG.dias = [...Object.keys(vivo).sort().reverse().map(d => ({ d, f: "vivo" })), ...(pr ? pr.por_dia.map(x => x.fecha).filter(d => !vivo[d]).sort().reverse().map(d => ({ d, f: "prueba" })) : [])];
-  $("#rDia").innerHTML = REG.dias.map((x, i) => `<option value="${i}">${esc(fecha(Date.parse(x.d + "T17:00:00Z") / 1000))} ${x.d.slice(0, 4)} · ${x.f === "vivo" ? "en vivo" : "prueba"}</option>`).join("") || "<option>Sin días todavía</option>";
-  $("#regCount").textContent = `${REG.dias.length} días`;
+  await regDias();
   const go = () => { REG.n = 150; regLoad(); };
   $("#rDia").onchange = go; ["#rLvl", "#rRes"].forEach(id => $(id).onchange = () => { REG.n = 150; regDraw(); }); $("#rQ").oninput = () => { REG.n = 150; regDraw(); };
   $("#rMas").onclick = () => { REG.n += 150; regDraw(); };
   $("#rTab").onclick = e => { const b = e.target.closest("[data-wxr]"); if (b) { const r = REG.vis[+b.dataset.wxr]; climaHora(D.subs[r[1]], r); } };
-  regLoad(); setInterval(() => { if (REG.dias[+$("#rDia").value]?.f === "vivo" && $("#rDia").value === "0") regLoad(true); }, 120000);
+  regLoad();
+  // se actualiza solo: días nuevos y resultados nuevos cada 2 minutos
+  setInterval(async () => { const c = await regDias(); const x = REG.dias[+$("#rDia").value]; if (c || x?.f === "vivo") regLoad(true); }, 120000);
 }
 async function regLoad(quiet) {
-  const x = REG.dias[+$("#rDia").value]; if (!x) { $("#rTab tbody").innerHTML = '<tr><td colspan="7" class="t2">Todavía no hay predicciones guardadas.</td></tr>'; return; }
+  const x = REG.dias[+$("#rDia").value]; if (!x) { $("#rTab tbody").innerHTML = '<tr><td colspan="7" class="t2">Todavía no hay predicciones guardadas. Se llena solo en la próxima actualización (cada 10 minutos).</td></tr>'; $("#rMas").hidden = true; return; }
   if (!quiet) $("#rTab tbody").innerHTML = '<tr><td colspan="7" class="t2">Cargando…</td></tr>';
   try {
-    if (x.f === "vivo") REG.rows = await fetch(`${LIVE_RAW}registro/${x.d}.json`, { cache: "no-store" }).then(r => r.json());
+    if (x.f === "vivo") REG.rows = await fetch(`${LIVE_RAW}registro/${x.d}.json?v=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then(r => r.json());
     else { const m = await once("pm" + x.d.slice(0, 7), () => getJ(`data/prueba/${x.d.slice(0, 7)}.json`)); REG.rows = (m[x.d] || []).map(([t, si, l, p, y, dk]) => [t, si, l, p, null, y, dk]); }
   } catch { REG.rows = []; }
   regDraw();
