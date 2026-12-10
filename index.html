@@ -276,8 +276,8 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
     <p class="t2" style="font-size:13.5px;margin:0 0 10px">Todo lo que predijo queda guardado. Media hora después el sistema revisa solo, con el satélite, si de verdad cayó un rayo a menos de 15 km y lo anota. Los días marcados "prueba" son de la prueba de 5 meses: predicciones hechas por modelos que no conocían ese día.</p>
     <div class="tbar"><select class="inp" id="rDia" aria-label="Día"></select><select class="inp" id="rLvl" aria-label="Nivel"><option value="">Rojo y amarillo</option><option value="2">Solo rojo</option><option value="1">Solo amarillo</option><option value="0">Cayó sin alerta</option></select><select class="inp" id="rRes" aria-label="Resultado"><option value="">Todos los resultados</option><option value="1">Sí cayó</option><option value="0">No cayó</option><option value="-1">Pendiente</option></select><input class="inp" id="rQ" placeholder="Subestación" aria-label="Buscar subestación" style="max-width:200px"></div>
     <div id="rSum" class="t2" style="font-size:14px;margin:0 0 8px"></div>
-    <div class="scroll" style="max-height:600px;overflow:auto"><table class="logs" id="rTab"><thead><tr><th>Hora (Colombia)</th><th>Nivel</th><th>Subestación</th><th>Departamento</th><th class="r">Riesgo</th><th>¿Cayó el rayo?</th><th>Verificar</th></tr></thead><tbody></tbody></table></div>
-    <button class="btn" id="rMas" style="margin-top:10px" hidden>Ver más</button></div>
+    <div class="scroll"><table class="logs stack" id="rTab"><thead><tr><th>Hora (Colombia)</th><th>Nivel</th><th>Subestación</th><th>Departamento</th><th class="r">Riesgo</th><th>¿Cayó el rayo?</th><th>Verificar</th></tr></thead><tbody></tbody></table></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px"><button class="btn" id="rMas" hidden>Ver más</button><button class="btn" id="rTodo" hidden>Ver todo</button><span class="t2" id="rMuestra" style="font-size:13.5px"></span></div></div>
   </section>
 
   <!-- RESUMEN -->
