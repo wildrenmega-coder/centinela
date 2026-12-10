@@ -574,11 +574,11 @@ function noticias(s, t) {
   if (t) { const d = diaDe(t); q += ` after:${masDias(d, -1)} before:${masDias(d, 2)}`; }
   return `https://news.google.com/search?q=${encodeURIComponent(q)}&hl=es-419&gl=CO&ceid=CO:es-419`;
 }
-const verLinks = (s, t) => { const o = operDe(s); return `<a class="btn${t ? " mini" : ""}" href="https://www.windy.com/?${s.lat.toFixed(3)},${s.lon.toFixed(3)},10" target="_blank" rel="noopener">Radar y satélite</a><a class="btn${t ? " mini" : ""}" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a><a class="btn${t ? " mini" : ""}" href="${o[2]}" target="_blank" rel="noopener" title="Sitio oficial del operador de red">${esc(o[1])}</a>`; };
+const verLinks = (s, t) => { const o = operDe(s); return `<a class="btn${t ? " mini" : ""}" href="https://www.lightningmaps.org/?lang=es#m=oss;t=3;s=0;o=0;b=;ts=0;y=${s.lat.toFixed(3)};x=${s.lon.toFixed(3)};z=10;d=2;dl=2;dc=0;" target="_blank" rel="noopener" title="Rayos de la red de sensores Blitzortung, independiente del satélite">Mapa de rayos</a><a class="btn${t ? " mini" : ""}" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a><a class="btn${t ? " mini" : ""}" href="${o[2]}" target="_blank" rel="noopener" title="Sitio oficial del operador de red">${esc(o[1])}</a>`; };
 const WMO = { 0: "Despejado", 1: "Mayormente despejado", 2: "Parcialmente nublado", 3: "Nublado", 45: "Niebla", 48: "Niebla", 51: "Llovizna ligera", 53: "Llovizna", 55: "Llovizna fuerte", 61: "Lluvia ligera", 63: "Lluvia moderada", 65: "Lluvia fuerte", 80: "Chubascos ligeros", 81: "Chubascos moderados", 82: "Chubascos fuertes", 95: "Tormenta eléctrica", 96: "Tormenta eléctrica con granizo", 99: "Tormenta eléctrica con granizo" };
 const wmo = c => WMO[c] ?? (c == null ? "sin dato" : "código " + c);
 const mm = v => v == null ? "sin dato" : String(Math.round(v * 10) / 10).replace(".", ",") + " mm";
-const FUENTE_WX = 'Estado del tiempo: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, estimado con modelos meteorológicos y observaciones para ese punto (no es una estación dentro de la subestación). Rayos: observación directa del satélite GOES-19 (NOAA). Pronóstico oficial: <a href="https://www.ideam.gov.co" target="_blank" rel="noopener">IDEAM</a>.';
+const FUENTE_WX = 'Estado del tiempo: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, estimado con modelos meteorológicos y observaciones para ese punto (no es una estación dentro de la subestación). Rayos: observación directa del satélite GOES-19 (NOAA). Para ver los rayos con otra fuente: "Mapa de rayos" (red Blitzortung).';
 async function climaAhora(s, x, out) {
   out.innerHTML = "Consultando el clima…";
   try {
@@ -587,7 +587,7 @@ async function climaAhora(s, x, out) {
     out.innerHTML = `<b>${esc(wmo(c.weather_code))}</b> · ${String(c.temperature_2m).replace(".", ",")} °C · lluvia ${mm(c.precipitation)} · nubes ${c.cloud_cover} % <span class="t3">(${esc(c.time.slice(11, 16))})</span><br>
       Satélite: ${x.n ? `${x.n} rayos a menos de 20 km en los últimos 30 min; el más cercano a ${x.d.toFixed(1).replace(".", ",")} km.` : x.d < 200 ? `ningún rayo a menos de 20 km en 30 min; el más cercano a ${x.d.toFixed(1).replace(".", ",")} km.` : "ningún rayo a menos de 80 km en los últimos 30 min."}
       <div class="src">${FUENTE_WX}</div>`;
-  } catch { out.innerHTML = `No se pudo consultar el clima ahora. <a href="https://www.windy.com/?${s.lat},${s.lon},10" target="_blank" rel="noopener">Ver en Windy</a>`; }
+  } catch { out.innerHTML = `No se pudo consultar el clima ahora. <a href="https://www.lightningmaps.org/?lang=es#m=oss;t=3;s=0;o=0;b=;ts=0;y=${s.lat};x=${s.lon};z=10;d=2;dl=2;dc=0;" target="_blank" rel="noopener">Ver mapa de rayos</a>`; }
 }
 async function climaHora(s, row) {
   const [t, , , , , res, dk] = row, d = diaDe(t), h = loc(t).getUTCHours(), pop = $("#wxPop");
