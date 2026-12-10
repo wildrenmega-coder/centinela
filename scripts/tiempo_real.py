@@ -72,6 +72,21 @@ def main():
         shutil.copy(os.path.join(args.sitio, "data/modelo.json"), ruta_modelo)
     M = modelo.cargar(ruta_modelo)
     meta = leer(os.path.join(E, "meta.json"), {})
+    base = modelo.cargar(os.path.join(args.sitio, "data/modelo.json"))
+    if int(base.get("version", 1)) > int(meta.get("modelo_base", 1)):
+        # llegó un modelo nuevo entrenado con más historial (scripts/prueba.py): se pone en uso
+        shutil.copy(os.path.join(args.sitio, "data/modelo.json"), ruta_modelo)
+        M = base
+        bm = base.get("meta", {})
+        meta["modelo_base"] = int(base["version"])
+        meta["modelo"] = {"version": int(base["version"]), "arboles": len(base["trees"]), "datos": bm.get("datos", "")}
+        rr = leer(os.path.join(V, "reentrenos.json"), [])
+        rr.append({"fecha": datetime.now(COL).strftime("%Y-%m-%dT12:00:00Z"), "version": int(base["version"]), "aceptado": True, "candidato": True,
+                   "arboles": len(base["trees"]), "motivo": f"Modelo nuevo entrenado con {bm.get('dias', '?')} días ({bm.get('datos', '')}). "
+                   f"En la prueba día a día sin ver el futuro su acierto (CSI) fue {str(bm.get('csi_prueba', '?')).replace('.', ',')}, "
+                   f"contra {str(bm.get('csi_regla', '?')).replace('.', ',')} de la regla de 20 km."})
+        escribir(os.path.join(V, "reentrenos.json"), rr)
+        print("Modelo nuevo en uso: versión", base["version"])
     info_modelo = meta.get("modelo", {"version": M.get("version", 1), "arboles": len(M["trees"]),
                                       "datos": "2026-09-01 a 2026-12-08"})
 
@@ -136,6 +151,14 @@ def main():
         x = cache_d[k]
         return (np.array(x["v"], float), x["scan"]) if x else (None, None)
 
+    regs = {}
+
+    def registro(dia):
+        """Registro permanente del día: [t, subestación, nivel, riesgo x1000, rayos <20 km, resultado (-1 pendiente, 0 no, 1 sí), km del rayo]."""
+        if dia not in regs:
+            regs[dia] = leer(os.path.join(V, "registro", f"{dia}.json"), [])
+        return regs[dia]
+
     ruta_p = os.path.join(E, "pendientes.npz")
     pend = dict(np.load(ruta_p)) if os.path.exists(ruta_p) else {}
     hist = leer(os.path.join(V, "historial.json"), [])
@@ -156,6 +179,9 @@ def main():
         hist = [h for h in hist if h[0] != t] + [[t, int((lvl == 2).sum()), int((lvl == 1).sum()), n10, round(float(p.max()), 3)]]
         for i in np.nonzero(lvl)[0]:
             alertas.append([t, int(i), int(lvl[i]), int(round(p[i] * 1000)), int(n20[i])])
+        reg = registro(dia_col(t))
+        reg[:] = [r for r in reg if r[0] != t]
+        reg += [[t, int(i), int(lvl[i]), int(round(p[i] * 1000)), int(n20[i]), -1, None] for i in np.nonzero(lvl)[0]]
         fuentes = {"glm": int(glm_hasta), "nubes": sn, "estabilidad": sd}
         print(f"{datetime.fromtimestamp(t, COL):%d/%m %H:%M}: {int((lvl == 2).sum())} en rojo, {int((lvl == 1).sum())} en amarillo")
         ahora_json = {"t": t, "subs": [[int(round(p[i] * 1000)), int(lvl[i]), int(n20[i]), round(float(dmin[i]), 1)] for i in range(len(p))]}
@@ -171,8 +197,16 @@ def main():
         X, p = pend.pop(k), pend.pop(f"p_{tp_}")
         if tp_ < ahora - VENTANA_RAYOS + 1800:   # demasiado viejo, ya no hay rayos para responder
             continue
-        y = rasgos.etiqueta(S, tp_, R)
+        da = rasgos.respuesta(S, tp_, R)
+        y = (da < 15).astype(int)
         dia = dia_col(tp_)
+        reg = registro(dia)
+        n20 = {r[1]: r[4] for r in reg if r[0] == tp_}
+        reg[:] = [r for r in reg if r[0] != tp_]
+        nv = np.where(p >= ROJO, 2, np.where(p >= AMARILLO, 1, 0))
+        # alertas con su resultado, y los rayos que cayeron sin alerta (fallas)
+        reg += [[tp_, int(i), int(nv[i]), int(round(float(p[i]) * 1000)), int(n20.get(int(i), 0)), int(y[i]),
+                 round(float(da[i]), 1) if da[i] < 80 else None] for i in np.nonzero((nv > 0) | (y == 1))[0]]
         v = ver.setdefault(dia, {"filas": 0, "positivas": 0, "rojo": [0, 0, 0], "amarillo": [0, 0, 0]})
         v["filas"] += len(y)
         v["positivas"] += int(y.sum())
@@ -230,7 +264,18 @@ def main():
         orden = ["t", "generado", "datos_hasta", "modelo", "umbrales", "fuentes", "subs", "n_rayos_hora", "rayos", "ir"]
         escribir(os.path.join(V, "ahora.json"), {k: ahora_json[k] for k in orden})
         meta["t"] = t
-    hist = [h for h in hist if h[0] > ahora - 7 * 86400]
+    # registro permanente (no se borra) e índice de días
+    indice = leer(os.path.join(V, "registro", "dias.json"), {})
+    for dia, reg in regs.items():
+        reg.sort(key=lambda r: (r[0], -r[3]))
+        escribir(os.path.join(V, "registro", f"{dia}.json"), reg)
+        c = lambda f: sum(1 for r in reg if f(r))  # noqa: E731
+        indice[dia] = {"rojas": c(lambda r: r[2] == 2), "amarillas": c(lambda r: r[2] == 1),
+                       "rojas_si": c(lambda r: r[2] == 2 and r[5] == 1), "rojas_no": c(lambda r: r[2] == 2 and r[5] == 0),
+                       "fallas": c(lambda r: r[2] == 0), "pendientes": c(lambda r: r[5] == -1)}
+    if regs:
+        escribir(os.path.join(V, "registro", "dias.json"), indice)
+    hist = [h for h in hist if h[0] > ahora - 30 * 86400]
     alertas = [a for a in alertas if a[0] > ahora - 2 * 86400]
     escribir(os.path.join(V, "historial.json"), hist)
     escribir(os.path.join(V, "alertas.json"), alertas)

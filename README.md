@@ -29,6 +29,10 @@ Comprobado contra la primera corrida en vivo (9 dic 2026, 12:30 a 1:30 p. m.): l
 3. La rama principal (Settings → General → Default branch) debe ser `main`: las tareas programadas solo corren desde ahí.
 4. **Actions → Centinela en vivo → Run workflow** para la primera corrida (después corre sola cada 10 minutos).
 
+## Prueba de 5 meses y modelo nuevo
+
+`historico.yml` calcula en paralelo las señales de cada día desde el 1 de junio de 2026, prueba el modelo semana por semana sin ver el futuro (`scripts/prueba.py`) y entrena un modelo con todo el historial. Si la prueba sale bien, el modelo nuevo se pone en uso solo. Los resultados quedan en la página (Modelo y pruebas, e Historial de predicciones).
+
 ## Archivos
 
 - `index.html`, `app.js`, `data/`, `img/`, `ir/`: la página.

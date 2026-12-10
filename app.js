@@ -209,7 +209,7 @@ async function initVivo() {
   vM.col = s => LV[liveSub(D.subs.indexOf(s)).lvl].c;
   vM.rad = s => { const l = liveSub(D.subs.indexOf(s)).lvl; return l === 2 ? 7 : l === 1 ? 5.5 : 3.5; };
   vWx = new WxLayer().addTo(vM.map); vSL = subsLayer(vM, s => vShow(s));
-  $("#vList").onclick = e => { const li = e.target.closest("li"); if (!li) return; const s = D.byId[li.dataset.id]; vM.map.flyTo([s.lat, s.lon], 8.5, { duration: RM ? 0 : .8 }); vShow(s); };
+  $("#vList").onclick = e => { const li = e.target.closest("li"); if (!li) return; const s = D.byId[li.dataset.id]; vM.map.flyTo([s.lat, s.lon], 10, { duration: RM ? 0 : .8 }); vShow(s); };
   $("#vList").onkeydown = e => { if (e.key === "Enter") e.target.closest("li")?.click(); };
   paintVivo();
 }
@@ -240,7 +240,7 @@ function paintVivo() {
   retrList($("#vRetr"), 4);
   // alertas nuevas (cuando una subestación sube de nivel)
   const prev = {}, nuevas = []; for (const e of V.logs) { const k = e[1], pv = prev[k]; if (!pv || pv[0] < e[0] - 600 || pv[1] < e[2]) nuevas.push(e); prev[k] = [e[0], e[2]]; }
-  $("#vLogs tbody").innerHTML = nuevas.length ? nuevas.slice(-30).reverse().map(([t, si, l, p, n]) => logRow([t, si, l === 2 ? 1 : 2, p, n])).join("") : '<tr><td colspan="6" class="t2">Sin alertas todavía.</td></tr>';
+  regInit();
 }
 function retrList(el, n) {
   if (!el) return; const R = (V.retr || []).slice().reverse().slice(0, n);
@@ -251,10 +251,16 @@ function vShow(s, keep) {
   const el = $("#vInfo"), i = D.subs.indexOf(s), x = liveSub(i), lv = LV[x.lvl]; V.sel = s.id; el.classList.add("open");
   el.innerHTML = `<button class="xbtn" aria-label="Cerrar">×</button><h4 style="margin:0 36px 2px 0">${esc(s.name)}</h4><div class="t2" style="font-size:13.5px">${esc(s.depto)} · ${esc(s.kv)}${s.operador ? " · " + esc(s.operador) : ""}</div>
    <dl><dt>Semáforo</dt><dd style="color:${lv.c};font-weight:600">${lv.t}</dd><dt>Riesgo en 30 min</dt><dd>${pct(x.p)}</dd><dt>Rayos a &lt;20 km (30 min)</dt><dd>${x.n}</dd><dt>Rayo más cercano</dt><dd>${x.d < 200 ? x.d.toFixed(1).replace(".", ",") + " km" : "ninguno a menos de 80 km"}</dd></dl>
-   ${x.lvl ? `<div style="display:flex;gap:8px;margin-top:12px"><a class="btn pri" href="#alertas" data-alert="${esc(s.id)}">Preparar aviso</a></div>` : ""}`;
-  el.querySelector(".xbtn").onclick = () => { el.classList.remove("open"); V.sel = null; };
+   <p class="expl">${x.lvl === 2 ? "Rojo: es probable que caiga un rayo a menos de 15 km de esta subestación en los próximos 30 minutos (no necesariamente sobre ella)." : x.lvl === 1 ? "Amarillo: hay una tormenta cerca; conviene prepararse." : "Normal: no se espera un rayo a menos de 15 km en los próximos 30 minutos."}</p>
+   <div class="acts2"><button class="btn" data-wx>Clima ahora</button>${verLinks(s)}${x.lvl ? `<a class="btn pri" href="#alertas" data-alert="${esc(s.id)}">Preparar aviso</a>` : ""}</div><div class="wxbox" data-wxo></div>`;
+  el.querySelector(".xbtn").onclick = () => { el.classList.remove("open"); V.sel = null; if (vM && vM.selMk) { vM.map.removeLayer(vM.selMk); vM.selMk = null; } };
+  el.querySelector("[data-wx]").onclick = () => climaAhora(s, x, el.querySelector("[data-wxo]"));
   const b = el.querySelector("[data-alert]"); if (b) b.onclick = () => { pendAlert = { id: s.id, lvl: x.lvl === 2 ? "rojo" : "amarillo", p: x.p, n: x.n }; };
   if (!keep) $$("#vList li").forEach(li => li.setAttribute("aria-selected", li.dataset.id === s.id));
+  if (vM) { // marca bien cuál es la subestación elegida
+    if (!vM.selMk) vM.selMk = L_.marker([s.lat, s.lon], { icon: L_.divIcon({ className: "selpin", html: "<i></i>", iconSize: [38, 38] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(vM.map);
+    vM.selMk.setLatLng([s.lat, s.lon]); vM.selMk.unbindTooltip(); vM.selMk.bindTooltip(esc(s.name), { permanent: true, direction: "top", offset: [0, -18], className: "seltip" }).openTooltip();
+  }
 }
 let pendAlert = null;
 function histChart(svg, rows) {
@@ -438,6 +444,7 @@ async function initEntrenamiento() {
 
 // ---------------- MODELO ----------------
 async function initModelo() {
+  pruebaCard();
   await ready; const M = D.met, mm = M.modelos;
   $("#mPer").textContent = `Validación cruzada por bloques de tiempo: los 99 días (1 de septiembre al 8 de diciembre de 2026) en 6 bloques; cada bloque lo predijo un modelo entrenado con los otros cinco. ${nf(M.filas.total)} momentos de ${nf(D.res.n_subs)} subestaciones, ${nf(M.filas.positivas)} con rayo cerca en la media hora siguiente.`;
   const am = { ...mm.centinela.amarillo, inicio: mm.centinela.inicio_amarillo };
@@ -502,7 +509,7 @@ async function initSim() {
 // ---------------- Claude ----------------
 let sampleP = null;
 const getSample = () => sampleP || (sampleP = (async () => { try { if (!window.claude?.use) await new Promise(r => setTimeout(r, 1500)); if (!window.claude?.use) return null; return await window.claude.use("sample"); } catch { return null; } })());
-const NOAI = "El asistente funciona cuando abres esta página dentro de Claude con tu cuenta. El resto del panel funciona igual.";
+const NOAI = "Texto hecho con la plantilla. Dentro de Claude, Claude lo puede reescribir.";
 function snap(ev, t) { const i = Math.max(0, Math.min(ev.n - 1, Math.floor(t / ev.step))), W = win(ev, t);
   return ev.st.map(id => { const s = D.byId[id], d = W.map(x => km(x[1], x[2], s.lat, s.lon)); return { subestacion: s.name, departamento: s.depto, tension: s.kv, riesgo_30min: +ev.riesgo[id][i].toFixed(3), semaforo: nivel(ev.riesgo[id][i]).t, rayos_menos_15km_30min: d.filter(x => x < 15).length, rayo_mas_cercano_km: d.length ? +Math.min(...d).toFixed(1) : null }; }).sort((a, b) => b.riesgo_30min - a.riesgo_30min).slice(0, 6); }
 const SIS = () => `Eres el asistente de operación de Centinela, un prototipo académico (Universidad de Pamplona) que usa el satélite GOES-19 y un modelo de aprendizaje automático para estimar el riesgo de que caiga un rayo a menos de 15 km de ${D.res.n_subs} subestaciones de alta tensión de Colombia en los próximos 30 minutos. No es un sistema oficial de ningún operador de red. Semáforo: rojo si la probabilidad es mayor o igual a ${D.met.umbral_rojo}, amarillo si es mayor o igual a ${D.met.umbral_amarillo}. Caso real: el 23 de noviembre de 2026 hacia las 3:53 p. m. una descarga atmosférica dañó un equipo de protección del transformador principal de la subestación Belén (Cúcuta); CENS recuperó cerca de la mitad del servicio a las 4:29 p. m. y todo a las 11:10 p. m. Para lo que está pasando ahora usa estado_en_vivo y di a qué hora se calculó. Usa las herramientas para consultar datos antes de dar cifras; no inventes números. Responde en español sencillo, en párrafos cortos, sin títulos, asteriscos ni tablas; para pasos usa guiones al inicio de línea. Si das acciones de operación, aclara que son sugerencias y que las maniobras las decide personal autorizado del operador de red.`;
@@ -520,7 +527,7 @@ const TOOLS = () => [
   { name: "metricas_modelo", description: "Resultados de la validación del modelo y comparación con reglas simples. pod = detecta, far = falsas alarmas, csi = acierto, inicio = primeros rayos avisados.", inputSchema: { type: "object", properties: {} }, execute: () => D.met }
 ];
 async function askNow() {
-  const out = $("#aiNow"), btn = $("#askNow"), sample = await getSample(); if (!sample) { out.textContent = NOAI; return; }
+  const out = $("#aiNow"), btn = $("#askNow"), sample = await getSample(); if (!sample) { out.textContent = recomendacion(snap(T.ev, T.t)); return; }
   btn.disabled = true; out.textContent = "Pensando…"; const ev = T.ev, meta = D.evs.find(e => e.id === ev.id);
   try { const r = await sample(`${SIS()}\n\nTormenta: ${meta.titulo} (${meta.sub}). Hora de la repetición: ${hhmm(ev.t0 + T.t)}. Semáforo actual:\n${JSON.stringify(snap(ev, T.t))}\n\nDa una recomendación breve para el centro de control: qué vigilar, qué preparar y si conviene avisar a usuarios. Máximo 120 palabras.`, { onText: ({ text }) => { out.textContent = text; }, cache: false }); out.textContent = r.text; }
   catch (e) { out.textContent = e?.code === "not_granted" ? NOAI : e?.code === "rate_limited" ? "Muchas consultas seguidas. Intenta en un minuto." : "No se pudo obtener la recomendación."; }
@@ -537,7 +544,7 @@ async function initAsistente() {
 const addMsg = (c, t) => { const d = document.createElement("div"); d.className = "msg " + c; d.textContent = t; $("#msgs").append(d); d.scrollIntoView({ block: "end", behavior: RM ? "auto" : "smooth" }); return d; };
 async function send(q) {
   if (busy) return; busy = true; $("#csend").disabled = true; addMsg("u", q); const a = addMsg("a", "Consultando los datos…");
-  const sample = await getSample(); if (!sample) { a.className = "msg note"; a.textContent = NOAI; busy = false; $("#csend").disabled = false; return; }
+  const sample = await getSample(); if (!sample) { try { a.textContent = await local(q); } catch (e) { console.error(e); a.textContent = "No pude consultar los datos ahora. Intenta de nuevo."; } busy = false; $("#csend").disabled = false; return; }
   const msgs = chat.length ? [...chat, { role: "user", content: q }] : [{ role: "user", content: `${SIS()}\n\nPregunta: ${q}` }];
   try { const r = await sample(msgs, { tools: TOOLS(), onText: ({ text }) => { a.textContent = text; }, cache: false }); a.textContent = r.text || "No tengo una respuesta para eso."; chat.push(msgs[msgs.length - 1], { role: "assistant", content: r.text || "" }); if (chat.length > 12) chat.splice(1, 2); }
   catch (e) { a.className = "msg note"; a.textContent = e?.code === "not_granted" ? NOAI : e?.code === "rate_limited" ? "Muchas consultas seguidas. Intenta en un minuto." : "No se pudo responder. Intenta de nuevo."; }
@@ -550,6 +557,163 @@ async function initProyecto() {
   const sats = [["GOES-19 (GOES-Este), sensor de rayos GLM", "Destellos de rayo de día y de noche, con lugar y hora", "Cada 20 segundos", "Rayos alrededor de cada subestación, hacia dónde va la tormenta"], ["GOES-19, generador de imágenes ABI, banda 13", "Temperatura del tope de las nubes (infrarrojo)", "Cada 10 minutos (usamos una por hora en todo el país)", "Nubes de tormenta frías y si se están enfriando"], ["GOES-19, ABI, índices de estabilidad (DSI)", "CAPE, índice de elevación y otros índices del aire", "Cada hora", "Qué tan inestable está el aire"], ["GOES-18 (GOES-Oeste), sensor GLM", "Rayos sobre el Pacífico y el occidente de América", "Cada 20 segundos", "Lo probamos: no registró ningún rayo sobre Colombia, el país queda fuera de su vista"]];
   $("#satTab").innerHTML = sats.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
   $("#satNote").textContent = "Por eso hoy el único satélite que mide rayos de forma continua sobre Colombia es el GOES-19; Centinela combina tres de sus productos. Si se suman redes de sensores en tierra (por ejemplo la red colombiana de detección de rayos), el modelo puede recibir esa información como otra señal.";
+}
+
+// ---------------- verificar: clima, noticias y operador ----------------
+const OPER = [["norte de santander", "CENS", "https://www.cens.com.co"], ["santander", "ESSA", "https://www.essa.com.co"], ["antioquia", "EPM", "https://www.epm.com.co"],
+  ["bogota", "Enel Colombia", "https://www.enel.com.co"], ["cundinamarca", "Enel Colombia", "https://www.enel.com.co"], ["valle del cauca", "Celsia", "https://www.celsia.com"],
+  ["tolima", "Celsia", "https://www.celsia.com"], ["atlantico", "Air-e", "https://www.air-e.com"], ["magdalena", "Air-e", "https://www.air-e.com"], ["la guajira", "Air-e", "https://www.air-e.com"],
+  ["bolivar", "Afinia", "https://www.afinia.com.co"], ["cordoba", "Afinia", "https://www.afinia.com.co"], ["sucre", "Afinia", "https://www.afinia.com.co"], ["cesar", "Afinia", "https://www.afinia.com.co"],
+  ["caldas", "CHEC", "https://www.chec.com.co"], ["risaralda", "Energía de Pereira", "https://www.eep.com.co"], ["quindio", "EDEQ", "https://www.edeq.com.co"],
+  ["boyaca", "EBSA", "https://www.ebsa.com.co"], ["huila", "Electrohuila", "https://www.electrohuila.com.co"], ["narino", "Cedenar", "https://www.cedenar.com.co"], ["casanare", "Enerca", "https://www.enerca.com.co"]];
+const operDe = s => { const d = norm(s.depto); return OPER.find(o => d === o[0]) || ["", "XM (operador del sistema)", "https://www.xm.com.co"]; };
+const diaDe = t => loc(t).toISOString().slice(0, 10);
+const masDias = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+function noticias(s, t) {
+  let q = `subestación ${s.name} ${s.depto} (rayo OR apagón OR "sin luz" OR "sin energía")`;
+  if (t) { const d = diaDe(t); q += ` after:${masDias(d, -1)} before:${masDias(d, 2)}`; }
+  return `https://news.google.com/search?q=${encodeURIComponent(q)}&hl=es-419&gl=CO&ceid=CO:es-419`;
+}
+const verLinks = (s, t) => { const o = operDe(s); return `<a class="btn${t ? " mini" : ""}" href="https://www.windy.com/?${s.lat.toFixed(3)},${s.lon.toFixed(3)},10" target="_blank" rel="noopener">Radar y satélite</a><a class="btn${t ? " mini" : ""}" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a><a class="btn${t ? " mini" : ""}" href="${o[2]}" target="_blank" rel="noopener" title="Sitio oficial del operador de red">${esc(o[1])}</a>`; };
+const WMO = { 0: "Despejado", 1: "Mayormente despejado", 2: "Parcialmente nublado", 3: "Nublado", 45: "Niebla", 48: "Niebla", 51: "Llovizna ligera", 53: "Llovizna", 55: "Llovizna fuerte", 61: "Lluvia ligera", 63: "Lluvia moderada", 65: "Lluvia fuerte", 80: "Chubascos ligeros", 81: "Chubascos moderados", 82: "Chubascos fuertes", 95: "Tormenta eléctrica", 96: "Tormenta eléctrica con granizo", 99: "Tormenta eléctrica con granizo" };
+const wmo = c => WMO[c] ?? (c == null ? "sin dato" : "código " + c);
+const mm = v => v == null ? "sin dato" : String(Math.round(v * 10) / 10).replace(".", ",") + " mm";
+const FUENTE_WX = 'Estado del tiempo: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, estimado con modelos meteorológicos y observaciones para ese punto (no es una estación dentro de la subestación). Rayos: observación directa del satélite GOES-19 (NOAA). Pronóstico oficial: <a href="https://www.ideam.gov.co" target="_blank" rel="noopener">IDEAM</a>.';
+async function climaAhora(s, x, out) {
+  out.innerHTML = "Consultando el clima…";
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${s.lat}&longitude=${s.lon}&current=temperature_2m,precipitation,weather_code,cloud_cover,is_day&timezone=America%2FBogota`).then(r => { if (!r.ok) throw 0; return r.json(); });
+    const c = r.current;
+    out.innerHTML = `<b>${esc(wmo(c.weather_code))}</b> · ${String(c.temperature_2m).replace(".", ",")} °C · lluvia ${mm(c.precipitation)} · nubes ${c.cloud_cover} % <span class="t3">(${esc(c.time.slice(11, 16))})</span><br>
+      Satélite: ${x.n ? `${x.n} rayos a menos de 20 km en los últimos 30 min; el más cercano a ${x.d.toFixed(1).replace(".", ",")} km.` : x.d < 200 ? `ningún rayo a menos de 20 km en 30 min; el más cercano a ${x.d.toFixed(1).replace(".", ",")} km.` : "ningún rayo a menos de 80 km en los últimos 30 min."}
+      <div class="src">${FUENTE_WX}</div>`;
+  } catch { out.innerHTML = `No se pudo consultar el clima ahora. <a href="https://www.windy.com/?${s.lat},${s.lon},10" target="_blank" rel="noopener">Ver en Windy</a>`; }
+}
+async function climaHora(s, row) {
+  const [t, , , , , res, dk] = row, d = diaDe(t), h = loc(t).getUTCHours(), pop = $("#wxPop");
+  pop.classList.add("open");
+  pop.innerHTML = `<button class="xbtn" aria-label="Cerrar">×</button><h4 style="margin:0 36px 4px 0">${esc(s.name)}, ${esc(fecha(t))} ${esc(hhmm(t))}</h4><div class="t2" style="font-size:13.5px">${esc(s.depto)}</div><div class="wxbox" id="wxPopO">Consultando el clima de esa hora…</div>`;
+  pop.querySelector(".xbtn").onclick = () => pop.classList.remove("open");
+  const sat = res === -1 ? "Todavía no han pasado los 30 minutos; el sistema lo revisa solo." : res === 1 ? `Sí: el satélite registró un rayo a ${String(dk).replace(".", ",")} km en los 30 minutos siguientes.` : dk != null ? `No a menos de 15 km: el rayo más cercano en esos 30 minutos cayó a ${String(dk).replace(".", ",")} km.` : "No: el satélite no registró rayos a menos de 80 km en esos 30 minutos.";
+  const q = `latitude=${s.lat}&longitude=${s.lon}&hourly=precipitation,weather_code&timezone=America%2FBogota`;
+  let H = null;
+  for (const u of [`https://historical-forecast-api.open-meteo.com/v1/forecast?${q}&start_date=${d}&end_date=${d}`, `https://api.open-meteo.com/v1/forecast?${q}&past_days=5&forecast_days=1`]) {
+    try { const r = await fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); }); const k = r.hourly.time.indexOf(`${d}T${String(h).padStart(2, "0")}:00`); if (k >= 0 && r.hourly.weather_code[k] != null) { H = { r, k }; break; } } catch { }
+  }
+  const o = $("#wxPopO");
+  const lin = H ? [0, 1].filter(j => H.r.hourly.time[H.k + j]).map(j => `${H.r.hourly.time[H.k + j].slice(11, 16)}: <b>${esc(wmo(H.r.hourly.weather_code[H.k + j]))}</b>, lluvia ${mm(H.r.hourly.precipitation[H.k + j])}`).join("<br>") : "No hay dato del clima para esa hora todavía.";
+  o.innerHTML = `<b>¿Cayó el rayo a menos de 15 km?</b> ${sat}<br><br><b>Clima en esa zona</b><br>${lin}<div class="acts2">${verLinks(s, t)}</div><div class="src">${FUENTE_WX}</div>`;
+}
+
+// ---------------- historial de predicciones ----------------
+const REG = { dias: [], rows: [], n: 150, ini: false };
+async function regInit() {
+  if (REG.ini) return; REG.ini = true;
+  const vivo = await fetch(`${LIVE_RAW}registro/dias.json`, { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const pr = await once("prueba", () => getJ("data/prueba/resumen.json")).catch(() => null);
+  REG.dias = [...Object.keys(vivo).sort().reverse().map(d => ({ d, f: "vivo" })), ...(pr ? pr.por_dia.map(x => x.fecha).filter(d => !vivo[d]).sort().reverse().map(d => ({ d, f: "prueba" })) : [])];
+  $("#rDia").innerHTML = REG.dias.map((x, i) => `<option value="${i}">${esc(fecha(Date.parse(x.d + "T17:00:00Z") / 1000))} ${x.d.slice(0, 4)} · ${x.f === "vivo" ? "en vivo" : "prueba"}</option>`).join("") || "<option>Sin días todavía</option>";
+  $("#regCount").textContent = `${REG.dias.length} días`;
+  const go = () => { REG.n = 150; regLoad(); };
+  $("#rDia").onchange = go; ["#rLvl", "#rRes"].forEach(id => $(id).onchange = () => { REG.n = 150; regDraw(); }); $("#rQ").oninput = () => { REG.n = 150; regDraw(); };
+  $("#rMas").onclick = () => { REG.n += 150; regDraw(); };
+  $("#rTab").onclick = e => { const b = e.target.closest("[data-wxr]"); if (b) { const r = REG.vis[+b.dataset.wxr]; climaHora(D.subs[r[1]], r); } };
+  regLoad(); setInterval(() => { if (REG.dias[+$("#rDia").value]?.f === "vivo" && $("#rDia").value === "0") regLoad(true); }, 120000);
+}
+async function regLoad(quiet) {
+  const x = REG.dias[+$("#rDia").value]; if (!x) { $("#rTab tbody").innerHTML = '<tr><td colspan="7" class="t2">Todavía no hay predicciones guardadas.</td></tr>'; return; }
+  if (!quiet) $("#rTab tbody").innerHTML = '<tr><td colspan="7" class="t2">Cargando…</td></tr>';
+  try {
+    if (x.f === "vivo") REG.rows = await fetch(`${LIVE_RAW}registro/${x.d}.json`, { cache: "no-store" }).then(r => r.json());
+    else { const m = await once("pm" + x.d.slice(0, 7), () => getJ(`data/prueba/${x.d.slice(0, 7)}.json`)); REG.rows = (m[x.d] || []).map(([t, si, l, p, y, dk]) => [t, si, l, p, null, y, dk]); }
+  } catch { REG.rows = []; }
+  regDraw();
+}
+function regDraw() {
+  const l = $("#rLvl").value, rs = $("#rRes").value, q = norm($("#rQ").value.trim());
+  const R = REG.rows.filter(r => (l === "" ? r[2] > 0 : r[2] === +l) && (rs === "" || r[5] === +rs) && (!q || norm(D.subs[r[1]].name).includes(q))).sort((a, b) => b[0] - a[0] || b[3] - a[3]);
+  const al = REG.rows.filter(r => r[2] === 2), si = al.filter(r => r[5] === 1).length, no = al.filter(r => r[5] === 0).length, pe = al.filter(r => r[5] === -1).length, fa = REG.rows.filter(r => r[2] === 0).length;
+  $("#rSum").innerHTML = al.length ? `Alertas rojas del día: <b>${nf(al.length)}</b>. Cayó el rayo en <b style="color:var(--g)">${nf(si)}</b>${si + no ? ` (${pct(si / (si + no))})` : ""}, no cayó en <b>${nf(no)}</b>${pe ? `, faltan por revisar ${nf(pe)}` : ""}. Rayos sin alerta (fallas): ${nf(fa)}.` : "Sin alertas rojas este día.";
+  REG.vis = R.slice(0, REG.n);
+  $("#rTab tbody").innerHTML = REG.vis.map((r, k) => { const [t, si_, lv, p, , res, dk] = r, s = D.subs[si_];
+    const tag = lv === 2 ? lvlTag(1) : lv === 1 ? lvlTag(2) : '<span class="lvl" style="color:var(--t2)">Sin alerta</span>';
+    const out = res === 1 ? `<span class="rz si">✓ Sí, a ${String(dk).replace(".", ",")} km</span>` : res === 0 ? `<span class="rz no">✗ No${dk != null ? ` (el más cerca a ${String(dk).replace(".", ",")} km)` : ""}</span>` : `<span class="rz pd">Pendiente (${esc(hhmm(t + 1800))})</span>`;
+    return `<tr><td>${esc(hhmm(t))}</td><td>${tag}</td><td>${esc(s.name)}</td><td>${esc(s.depto)}</td><td class="r">${pct(p / 1000)}</td><td>${out}</td><td style="display:flex;gap:4px"><button class="btn mini" data-wxr="${k}">Clima</button><a class="btn mini" href="${noticias(s, t)}" target="_blank" rel="noopener">Noticias</a></td></tr>`; }).join("") || '<tr><td colspan="7" class="t2">Nada con estos filtros.</td></tr>';
+  $("#rMas").hidden = R.length <= REG.n;
+}
+
+// ---------------- prueba de 5 meses ----------------
+const csi3 = c => c[0] / Math.max(1, c[0] + c[1] + c[2]);
+async function pruebaCard() {
+  const box = $("#pruebaBox"); if (!box || box.dataset.ok) return;
+  let r; try { r = await once("prueba", () => getJ("data/prueba/resumen.json")); } catch { box.innerHTML = '<div class="card pn" style="margin-bottom:14px"><h4>Prueba día a día de 5 meses</h4><p class="t2" style="margin:0">Se está calculando en GitHub con los datos del satélite de junio a diciembre de 2026. Cuando termine, los resultados aparecen aquí solos.</p></div>'; return; }
+  box.dataset.ok = 1;
+  const f2 = x => x.toFixed(2).replace(".", ","), R = r.rojo, G = r.regla, P = r.por_dia;
+  const roll = (k, i) => { const w = P.slice(Math.max(0, i - 6), i + 1), c = [0, 1, 2].map(j => w.reduce((a, x) => a + x[k][j], 0)); return csi3(c); };
+  const W = 1000, Hh = 200, n = P.length, X = i => i / Math.max(1, n - 1) * W, Y = v => Hh - v * Hh;
+  const line = k => P.map((x, i) => `${X(i).toFixed(1)},${Y(roll(k, i)).toFixed(1)}`).join(" ");
+  const meses = [...new Set(P.map(x => x.fecha.slice(0, 7)))].map(m => ({ m, i: P.findIndex(x => x.fecha.startsWith(m)) }));
+  const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  box.innerHTML = `<div class="card pn" style="margin-bottom:14px"><h4>Prueba día a día: ${esc(fecha(Date.parse(r.desde + "T17:00:00Z") / 1000))} a ${esc(fecha(Date.parse(r.hasta + "T17:00:00Z") / 1000))} de 2026 <span class="pill">${r.dias} días</span></h4>
+   <p class="t2" style="font-size:14px;margin:0 0 12px">Cada semana se entrenó un modelo nuevo solo con los días anteriores y se le pidió predecir, cada 10 minutos, los 7 días siguientes, sin saber lo que iba a pasar. Después se comparó cada predicción con lo que vio el satélite: si cayó o no un rayo a menos de 15 km en los 30 minutos siguientes.</p>
+   <div class="kpis" style="margin-bottom:10px"><div class="card kpi"><div class="l">Acierto (CSI) de la IA</div><div class="v">${f2(csi3(R))}</div><div class="d">Regla de 20 km: ${f2(csi3(G))}</div></div>
+    <div class="card kpi"><div class="l">Detecta</div><div class="v">${pct(R[0] / Math.max(1, R[0] + R[2]))}</div><div class="d">de los casos con rayo tenían alerta roja</div></div>
+    <div class="card kpi"><div class="l">Falsas alarmas</div><div class="v">${pct(R[1] / Math.max(1, R[0] + R[1]))}</div><div class="d">Regla de 20 km: ${pct(G[1] / Math.max(1, G[0] + G[1]))}</div></div>
+    <div class="card kpi"><div class="l">Casos con rayo</div><div class="v">${nf(R[0] + R[2])}</div><div class="d">subestación y momento con rayo a &lt;15 km</div></div></div>
+   <div style="position:relative;height:200px"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible" role="img" aria-label="Acierto semanal de la IA y de la regla de 20 km">
+    ${[.25, .5, .75].map(v => `<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.08)"/>`).join("")}
+    <polyline points="${line("regla")}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" vector-effect="non-scaling-stroke"/><polyline points="${line("rojo")}" fill="none" stroke="#3ecf8e" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
+   <div style="position:relative;height:18px;font-size:12px;color:var(--t3)">${meses.map(x => `<span style="position:absolute;left:${(X(x.i) / W * 100).toFixed(1)}%">${MES[+x.m.slice(5) - 1]}</span>`).join("")}</div>
+   <div class="legend"><span><i style="background:var(--g)"></i>IA (promedio de 7 días)</span><span><i style="background:rgba(255,255,255,.55)"></i>Regla de 20 km</span><span class="t3">Arriba es mejor. 0,50 = de cada 2 aciertos hay 1 error (falla o falsa alarma).</span></div>
+   <p class="t3" style="font-size:13px;margin:8px 0 0">Las predicciones de cada día de la prueba están en "En vivo", Historial de predicciones, con los días marcados "prueba". Con estos ${r.dias + 30} días de historial se entrenó el modelo que ahora está en uso.</p></div>`;
+}
+
+// ---------------- asistente sin Claude ----------------
+function recomendacion(rows) {
+  const r = rows.filter(x => x.semaforo === "Rojo"), y = rows.filter(x => x.semaforo === "Amarillo");
+  if (!r.length && !y.length) return "Sin subestaciones en alerta en este momento de la tormenta. Mantener la vigilancia normal y revisar de nuevo en 10 minutos.";
+  const L = [];
+  if (r.length) L.push(`Rojo en ${r.map(x => `${x.subestacion} (${x.departamento}, riesgo ${pct(x.riesgo_30min)}, ${x.rayos_menos_15km_30min} rayos a <15 km)`).join("; ")}. Prealistar maniobras de transferencia de carga, suspender trabajos a la intemperie a 15 km a la redonda y confirmar que el operador de turno recibió la alerta.`);
+  if (y.length) L.push(`Amarillo en ${y.map(x => x.subestacion).join(", ")}: avisar a las cuadrillas cercanas y revisar en 10 minutos.`);
+  if (r.length >= 2) L.push("Con varias subestaciones en rojo, conviene avisar a los usuarios de la zona de una posible interrupción.");
+  return L.join("\n\n") + "\n\n(Recomendación hecha con reglas a partir del semáforo; dentro de Claude la redacta Claude.)";
+}
+async function local(q) {
+  const n = norm(q), has = (...w) => w.some(x => n.includes(x));
+  try { await live(); } catch { }
+  const enVivo = () => { if (!V.a) return null; return D.subs.map((s, i) => ({ s, ...liveSub(i) })).filter(x => x.lvl > 0).sort((a, b) => b.p - a.p); };
+  const hora = V.a ? `${fecha(V.a.t)} a las ${hhmm(V.a.t)}` : "";
+  const s = D.subs.filter(x => norm(x.name).length > 3 && n.includes(norm(x.name))).sort((a, b) => b.name.length - a.name.length)[0];
+  if (has("redact", "aviso", "mensaje")) {
+    const L = enVivo() || [], dep = D.subs.map(x => x.depto).find(d => n.includes(norm(d)));
+    const t = s || (L.find(x => x.lvl === 2 && (!dep || x.s.depto === dep)) || {}).s || D.subs.find(x => !dep || x.depto === dep);
+    return `Aviso para usuarios (${t.depto}):\n\nPor tormenta eléctrica cerca de la subestación ${t.name}, podrían presentarse interrupciones del servicio de energía en las próximas horas. Desconecte equipos sensibles, evite estar a la intemperie durante la tormenta y reporte daños a su empresa de energía. Le informaremos cuando pase el riesgo.\n\n(Plantilla de Centinela; revísela con el operador antes de publicarla.)`;
+  }
+  if (s) {
+    const i = D.subs.indexOf(s), x = V.a ? liveSub(i) : null;
+    let t = `${s.name} (${s.depto}, ${s.kv}).`;
+    if (x) t += `\n\nAhora (${hora}): ${LV[x.lvl].t.toLowerCase()}, riesgo de rayo a menos de 15 km en 30 min de ${pct(x.p)}. ${x.n ? `${x.n} rayos a menos de 20 km en los últimos 30 min.` : x.d < 200 ? `El rayo más cercano en 30 min cayó a ${x.d.toFixed(1).replace(".", ",")} km.` : "Sin rayos a menos de 80 km en 30 min."}`;
+    t += `\n\nEntre el 1 de septiembre y el 8 de diciembre tuvo rayos a menos de 15 km en ${s.dias} días (${nf(s.rayos)} rayos) y ${nf(s.rojas)} alertas rojas; la hora con más rayos fue ${s.hora}.`;
+    if (norm(s.name).startsWith("belen")) t += "\n\nEl 23 de noviembre de 2026, hacia las 3:53 p. m., una descarga dañó un equipo de protección del transformador principal de Belén (Cúcuta). El satélite vio los primeros rayos a unos 7 km entre las 3:22 y las 3:25 p. m. Puedes repetir esa tormenta en la sección Tormentas.";
+    return t;
+  }
+  if (has("departament")) return "Departamentos con más alertas rojas entre el 1 de septiembre y el 8 de diciembre:\n" + D.res.por_depto.slice(0, 8).map(([d, c], k) => `${k + 1}. ${d}: ${nf(c)}`).join("\n");
+  if (has("confiab", "acierto", "regla", "precis", "funciona", "modelo", "prueba", "bien")) {
+    const m = D.met.modelos, f2 = v => v.toFixed(2).replace(".", ",");
+    let t = `Validación del entrenamiento (99 días, bloques de tiempo): acierto (CSI) ${f2(m.centinela.csi)} contra ${f2(m.regla_20km.csi)} de la regla de 20 km; detecta ${pct(m.centinela.pod)} de los casos con rayo y ${pct(m.centinela.far)} de las alertas rojas son falsas alarmas.`;
+    const pr = await once("prueba", () => getJ("data/prueba/resumen.json")).catch(() => null);
+    if (pr) t += `\n\nPrueba día a día sin ver el futuro (${pr.dias} días, ${pr.desde} a ${pr.hasta}): CSI ${f2(csi3(pr.rojo))} contra ${f2(csi3(pr.regla))} de la regla de 20 km.`;
+    const dd = Object.keys(V.ver || {}).sort();
+    if (dd.length) { const c = [0, 1, 2].map(j => dd.reduce((a, d) => a + V.ver[d].rojo[j], 0)); t += `\n\nEn vivo desde el ${dd[0]}: CSI ${f2(csi3(c))}; cayó el rayo en ${nf(c[0])} de ${nf(c[0] + c[1])} alertas rojas.`; }
+    return t + "\n\nCSI = aciertos / (aciertos + fallas + falsas alarmas). 1 sería perfecto.";
+  }
+  if (has("ahora", "riesgo", "alerta", "vivo", "peligro", "hoy", "rojo")) {
+    const L = enVivo(); if (!L) return "No pude cargar el semáforo en vivo ahora.";
+    const r = L.filter(x => x.lvl === 2), y = L.filter(x => x.lvl === 1);
+    if (!L.length) return `A las ${hora} ninguna subestación está en alerta.`;
+    return `Semáforo del ${hora}: ${r.length} en rojo y ${y.length} en amarillo.\n\n` + r.slice(0, 10).map(x => `• ${x.s.name} (${x.s.depto}): ${pct(x.p)}, ${x.n} rayos a menos de 20 km`).join("\n") + (r.length > 10 ? `\n… y ${r.length - 10} más.` : "") + "\n\nRojo = es probable un rayo a menos de 15 km en los próximos 30 minutos.";
+  }
+  return "Puedo responder con los datos del panel: el riesgo de ahora (\"¿qué subestaciones están en riesgo?\"), una subestación por su nombre (\"¿cómo está Belén?\"), los departamentos con más alertas, qué tan confiable es el modelo o redactar un aviso para usuarios.";
 }
 
 // ---------------- rutas ----------------

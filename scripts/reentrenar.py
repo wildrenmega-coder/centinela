@@ -23,7 +23,7 @@ import modelo  # noqa: E402
 ROJO = 0.34
 COL = timezone(timedelta(hours=-5))
 ARBOLES_NUEVOS = 10
-MAX_ARBOLES = 450
+MAX_ARBOLES = 700
 
 
 def leer(ruta, defecto):

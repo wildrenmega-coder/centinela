@@ -165,3 +165,16 @@ def resumen_rayos(S, t, R):
             if (dd < 80).any():
                 d[i] = dd.min()
     return n, d
+
+
+def respuesta(S, t, R):
+    """Distancia (km) del rayo más cercano en los 30 minutos siguientes a t (inf si ninguno a menos de 80 km)."""
+    R = R[(R[:, 0] >= t) & (R[:, 0] < t + 1800)]
+    d = np.full(len(S.x), np.inf)
+    if len(R):
+        rx, ry = xy(R[:, 1], R[:, 2])
+        for i in range(len(S.x)):
+            dd = np.hypot(rx - S.x[i], ry - S.y[i])
+            if (dd < 80).any():
+                d[i] = dd.min()
+    return d
