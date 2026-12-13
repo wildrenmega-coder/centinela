@@ -20,7 +20,7 @@
     "precision_top50": 0.015,
     "ataques": 260
    },
-   "persistencia (repetir lo de la ultima semana)": {
+   "persistencia (repetir lo de la última semana)": {
     "auc": 0.908,
     "precision_media": 0.062,
     "captura_top10": 0.477,
@@ -31,7 +31,7 @@
     "precision_top50": 0.014,
     "ataques": 260
    },
-   "historial del ultimo año": {
+   "historial del último año": {
     "auc": 0.906,
     "precision_media": 0.038,
     "captura_top10": 0.346,

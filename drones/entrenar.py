@@ -169,8 +169,8 @@ def main():
     V = {v: i for i, v in enumerate(n.VARIABLES)}
     candidatos = {
         "modelo": p_oof[te],
-        "persistencia (repetir lo de la ultima semana)": Xt[:, V["dron_7d"]] + 0.1 * Xt[:, V["dron_365d"]] + 0.02 * Xt[:, V["vecinos40_30d"]],
-        "historial del ultimo año": Xt[:, V["dron_365d"]] + 0.01 * Xt[:, V["conflicto_365d"]],
+        "persistencia (repetir lo de la última semana)": Xt[:, V["dron_7d"]] + 0.1 * Xt[:, V["dron_365d"]] + 0.02 * Xt[:, V["vecinos40_30d"]],
+        "historial del último año": Xt[:, V["dron_365d"]] + 0.01 * Xt[:, V["conflicto_365d"]],
     }
     comparacion = {}
     for nombre, s in candidatos.items():
