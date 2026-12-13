@@ -4,7 +4,7 @@ name: Centinela Drones en vivo
 # el resultado en la rama "estado-drones", de donde lo lee la pagina (/centinela/drones/).
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"   # cada 15 minutos
+    - cron: "4 * * * *"            # respaldo cada hora (el reloj la lanza cada 15 min)
     - cron: "37 8 * * 1"           # lunes 3:37 a. m. de Colombia: reentrenar con los datos nuevos
   workflow_dispatch:
     inputs:

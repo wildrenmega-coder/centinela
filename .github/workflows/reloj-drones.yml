@@ -1,0 +1,42 @@
+name: Reloj de Centinela Drones (cada 15 minutos)
+
+# El programador de GitHub ("schedule") a veces se atrasa. Este reloj lanza "Centinela Drones en vivo"
+# cada 15 minutos (a los :05, :20, :35 y :50) y, antes del limite de 6 horas, deja lanzado al siguiente reloj.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/reloj-drones.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */3 * * *"   # por si el reloj se detuvo: lo vuelve a arrancar
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: reloj-drones
+  cancel-in-progress: false
+
+jobs:
+  reloj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Lanzar la corrida de drones cada 15 minutos
+        run: |
+          fin=$(( $(date +%s) + 5*3600 + 30*60 ))
+          while [ "$(date +%s)" -lt "$fin" ]; do
+            ahora=$(date +%s)
+            sig=$(( ahora / 900 * 900 + 300 )); [ "$sig" -le "$ahora" ] && sig=$(( sig + 900 ))
+            sleep $(( sig - ahora ))
+            gh workflow run drones.yml --ref main || true
+            echo "$(date -u +%H:%M:%S) corrida de drones lanzada"
+          done
+
+      - name: Dejar lanzado el siguiente reloj
+        if: success() || failure()
+        run: gh workflow run reloj-drones.yml --ref main
