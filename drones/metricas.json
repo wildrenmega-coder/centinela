@@ -1,0 +1,346 @@
+{
+ "entrenado": "2026-12-13",
+ "datos_hasta": "2026-12-13",
+ "filas": 731544,
+ "ataques_en_datos": 386,
+ "arboles": 388,
+ "prueba": {
+  "desde": "2026-04",
+  "dias": 257,
+  "ataques": 260,
+  "comparacion": {
+   "modelo": {
+    "auc": 0.944,
+    "precision_media": 0.115,
+    "captura_top10": 0.492,
+    "precision_top10": 0.05,
+    "captura_top20": 0.581,
+    "precision_top20": 0.029,
+    "captura_top50": 0.719,
+    "precision_top50": 0.015,
+    "ataques": 260
+   },
+   "persistencia (repetir lo de la ultima semana)": {
+    "auc": 0.908,
+    "precision_media": 0.062,
+    "captura_top10": 0.477,
+    "precision_top10": 0.048,
+    "captura_top20": 0.585,
+    "precision_top20": 0.03,
+    "captura_top50": 0.692,
+    "precision_top50": 0.014,
+    "ataques": 260
+   },
+   "historial del ultimo año": {
+    "auc": 0.906,
+    "precision_media": 0.038,
+    "captura_top10": 0.346,
+    "precision_top10": 0.035,
+    "captura_top20": 0.458,
+    "precision_top20": 0.023,
+    "captura_top50": 0.631,
+    "precision_top50": 0.013,
+    "ataques": 260
+   }
+  },
+  "por_mes": [
+   {
+    "mes": "2026-04",
+    "ataques": 22,
+    "captura_top20": 0.636,
+    "auc": 0.97,
+    "arboles": 403
+   },
+   {
+    "mes": "2026-05",
+    "ataques": 22,
+    "captura_top20": 0.636,
+    "auc": 0.952,
+    "arboles": 471
+   },
+   {
+    "mes": "2026-06",
+    "ataques": 12,
+    "captura_top20": 0.667,
+    "auc": 0.912,
+    "arboles": 372
+   },
+   {
+    "mes": "2026-07",
+    "ataques": 17,
+    "captura_top20": 0.588,
+    "auc": 0.917,
+    "arboles": 403
+   },
+   {
+    "mes": "2026-08",
+    "ataques": 42,
+    "captura_top20": 0.571,
+    "auc": 0.933,
+    "arboles": 265
+   },
+   {
+    "mes": "2026-09",
+    "ataques": 35,
+    "captura_top20": 0.571,
+    "auc": 0.923,
+    "arboles": 472
+   },
+   {
+    "mes": "2026-10",
+    "ataques": 37,
+    "captura_top20": 0.541,
+    "auc": 0.96,
+    "arboles": 466
+   },
+   {
+    "mes": "2026-11",
+    "ataques": 51,
+    "captura_top20": 0.51,
+    "auc": 0.93,
+    "arboles": 364
+   },
+   {
+    "mes": "2026-12",
+    "ataques": 22,
+    "captura_top20": 0.682,
+    "auc": 0.97,
+    "arboles": 378
+   }
+  ],
+  "niveles": {
+   "ALTO": {
+    "predicciones": 2571,
+    "con_ataque": 124,
+    "porcentaje": 4.82,
+    "parte_de_los_ataques": 47.7
+   },
+   "MEDIO": {
+    "predicciones": 7718,
+    "con_ataque": 57,
+    "porcentaje": 0.74,
+    "parte_de_los_ataques": 21.9
+   },
+   "BAJO": {
+    "predicciones": 20484,
+    "con_ataque": 37,
+    "porcentaje": 0.18,
+    "parte_de_los_ataques": 14.2
+   },
+   "MINIMO": {
+    "predicciones": 257581,
+    "con_ataque": 42,
+    "porcentaje": 0.02,
+    "parte_de_los_ataques": 16.2
+   }
+  }
+ },
+ "umbrales": {
+  "alto": 0.01618,
+  "medio": 0.00425,
+  "bajo": 0.00087
+ },
+ "importancia": [
+  {
+   "variable": "log_dias_desde_ultimo",
+   "nombre": "Días desde el último ataque",
+   "peso": 45.8
+  },
+  {
+   "variable": "dron_365d",
+   "nombre": "Días con ataque con dron (1 año)",
+   "peso": 12.7
+  },
+  {
+   "variable": "conflicto_365d",
+   "nombre": "Noticias de conflicto en el último año",
+   "peso": 12.3
+  },
+  {
+   "variable": "dron_90d",
+   "nombre": "Días con ataque con dron (90 días)",
+   "peso": 6.6
+  },
+  {
+   "variable": "dron_decay7",
+   "nombre": "Ataques recientes (memoria de una semana)",
+   "peso": 4.3
+  },
+  {
+   "variable": "depto_365d",
+   "nombre": "Ataques en el departamento (1 año)",
+   "peso": 3.7
+  },
+  {
+   "variable": "dron_decay2",
+   "nombre": "Ataques recientes (pesa más lo de hoy y ayer)",
+   "peso": 2.7
+  },
+  {
+   "variable": "vecinos100_30d",
+   "nombre": "Ataques a 40-100 km (30 días)",
+   "peso": 2.4
+  },
+  {
+   "variable": "vecinos40_decay3",
+   "nombre": "Ataques recientes a menos de 40 km",
+   "peso": 1.9
+  },
+  {
+   "variable": "vecinos40_30d",
+   "nombre": "Ataques a menos de 40 km (30 días)",
+   "peso": 1.3
+  },
+  {
+   "variable": "dron_hoy",
+   "nombre": "Ataque con dron hoy en el municipio",
+   "peso": 1.1
+  },
+  {
+   "variable": "ataques_armados_30d",
+   "nombre": "Otros ataques a la fuerza pública (30 días)",
+   "peso": 0.9
+  },
+  {
+   "variable": "gdelt_365d",
+   "nombre": "Eventos de conflicto en GDELT (1 año)",
+   "peso": 0.8
+  },
+  {
+   "variable": "luna",
+   "nombre": "Fase de la luna",
+   "peso": 0.7
+  },
+  {
+   "variable": "nacional_7d",
+   "nombre": "Ataques en todo el país (7 días)",
+   "peso": 0.6
+  },
+  {
+   "variable": "dron_7d",
+   "nombre": "Días con ataque con dron (7 días)",
+   "peso": 0.2
+  },
+  {
+   "variable": "vecinos100_7d",
+   "nombre": "Ataques a 40-100 km (7 días)",
+   "peso": 0.2
+  },
+  {
+   "variable": "depto_30d",
+   "nombre": "Ataques en el departamento (30 días)",
+   "peso": 0.2
+  },
+  {
+   "variable": "amenazas_30d",
+   "nombre": "Amenazas, paro armado o desplazamiento (30 días)",
+   "peso": 0.2
+  },
+  {
+   "variable": "dia_sem_sin",
+   "nombre": "Día de la semana",
+   "peso": 0.2
+  },
+  {
+   "variable": "nacional_hoy",
+   "nombre": "Ataques en todo el país hoy",
+   "peso": 0.2
+  },
+  {
+   "variable": "dron_30d",
+   "nombre": "Días con ataque con dron (30 días)",
+   "peso": 0.1
+  },
+  {
+   "variable": "vecinos40_7d",
+   "nombre": "Ataques a menos de 40 km (7 días)",
+   "peso": 0.1
+  },
+  {
+   "variable": "vecinos_operativos_7d",
+   "nombre": "Operativos a menos de 40 km (7 días)",
+   "peso": 0.1
+  },
+  {
+   "variable": "ataques_armados_7d",
+   "nombre": "Otros ataques a la fuerza pública (7 días)",
+   "peso": 0.1
+  },
+  {
+   "variable": "vecinos_conflicto_7d",
+   "nombre": "Conflicto a menos de 40 km (7 días)",
+   "peso": 0.1
+  },
+  {
+   "variable": "vecinos_gdelt_7d",
+   "nombre": "Eventos GDELT a menos de 40 km (7 días)",
+   "peso": 0.1
+  },
+  {
+   "variable": "depto_3d",
+   "nombre": "Ataques en el departamento (3 días)",
+   "peso": 0.1
+  },
+  {
+   "variable": "dron_3d",
+   "nombre": "Días con ataque con dron (3 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "vecinos40_3d",
+   "nombre": "Ataques en municipios a menos de 40 km (3 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "depto_7d",
+   "nombre": "Ataques en el departamento (7 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "operativos_3d",
+   "nombre": "Operativos militares (3 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "operativos_7d",
+   "nombre": "Operativos militares (7 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "combates_7d",
+   "nombre": "Combates (7 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "amenazas_7d",
+   "nombre": "Amenazas, paro armado o desplazamiento (7 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "gdelt_7d",
+   "nombre": "Eventos de conflicto en GDELT (7 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "gdelt_30d",
+   "nombre": "Eventos de conflicto en GDELT (30 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "dia_sem_cos",
+   "nombre": "Día de la semana",
+   "peso": 0.0
+  },
+  {
+   "variable": "dron_14d",
+   "nombre": "Días con ataque con dron (14 días)",
+   "peso": 0.0
+  },
+  {
+   "variable": "vecinos40_hoy",
+   "nombre": "Ataques hoy a menos de 40 km",
+   "peso": 0.0
+  }
+ ],
+ "captura_alto_medio": 0.696
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centinela Drones · Pronóstico de ataques con drones en Colombia</title>
+<meta name="description" content="Pronóstico experimental, municipio por municipio, de ataques con drones en Colombia para las próximas 24 horas, hecho con datos públicos y actualizado cada 15 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#121212;--s1:#1a1a1a;--s2:#222;--b1:#2e2e2e;--t1:#ededed;--t2:#a1a1a1;--t3:#777;
+      --alto:#f76b6b;--medio:#f5a524;--bajo:#e6d35a;--min:#5b6472;--g:#3ecf8e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:Figtree,system-ui,sans-serif;font-size:14px}
+a{color:var(--t1)}
+.mono{font-family:"JetBrains Mono",monospace}
+header{padding:14px 18px;border-bottom:1px solid var(--b1);display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+header h1{font-size:20px;margin:0;font-weight:700}
+header .sub{color:var(--t2);font-size:13px}
+header .vivo{margin-left:auto;font-size:12px;color:var(--t2)}
+.punto{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:6px;animation:lat 2s infinite}
+@keyframes lat{50%{opacity:.3}}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--b1)}
+.kpi{padding:12px 18px;border-right:1px solid var(--b1)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-size:24px;font-weight:600;font-family:"JetBrains Mono",monospace}
+.kpi span{color:var(--t2);font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;height:calc(100vh - 140px);min-height:560px}
+#mapa{height:100%;background:#0d0d0d}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.3)}
+aside{overflow-y:auto;border-left:1px solid var(--b1);background:var(--s1)}
+section{padding:14px 16px;border-bottom:1px solid var(--b1)}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--t2);margin:0 0 10px;font-weight:600}
+.fila{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #262626;cursor:pointer}
+.fila:last-child{border-bottom:0}
+.fila .nom{flex:1;min-width:0}
+.fila .nom div{color:var(--t2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;color:#111}
+.pct{font-family:"JetBrains Mono",monospace;font-size:13px;min-width:48px;text-align:right}
+.inc{padding:8px 0;border-bottom:1px solid #262626}
+.inc:last-child{border-bottom:0}
+.inc a{text-decoration:none}.inc a:hover{text-decoration:underline}
+.meta{color:var(--t2);font-size:12px;margin-top:2px}
+.big{font-size:15px;line-height:1.5}
+.big b{color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{padding:5px 4px;border-bottom:1px solid #262626;text-align:left}
+th{color:var(--t2);font-weight:600}
+td.n,th.n{text-align:right;font-family:"JetBrains Mono",monospace}
+.barra{height:8px;background:#2a2a2a;border-radius:4px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--g)}
+.horas{display:flex;gap:1px;align-items:flex-end;height:28px;margin-top:4px}
+.horas i{flex:1;background:#3ecf8e;border-radius:1px}
+.ley{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--t2)}
+.pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.aviso{font-size:12px;color:var(--t2);line-height:1.55}
+.ok{color:var(--g)}.err{color:var(--alto)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#1e1e1e;color:var(--t1)}
+.leaflet-popup-content{font-size:13px;line-height:1.5;margin:12px 14px}
+.leaflet-container a.leaflet-popup-close-button{color:#aaa}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr;height:auto}
+  #mapa{height:60vh}
+  aside{border-left:0}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{border-bottom:1px solid var(--b1)}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Centinela Drones</h1>
+  <span class="sub">Pronóstico de ataques con drones por municipio · próximas 24 h · Colombia</span>
+  <span class="vivo"><span class="punto"></span>en vivo, cada 15 min · cálculo de las <b id="gen" class="mono">—</b></span>
+</header>
+<div class="kpis">
+  <div class="kpi"><b id="k-alto" style="color:var(--alto)">—</b><span>municipios en alerta ALTA</span></div>
+  <div class="kpi"><b id="k-medio" style="color:var(--medio)">—</b><span>en alerta MEDIA</span></div>
+  <div class="kpi"><b id="k-24">—</b><span>municipios con ataque reportado (24 h)</span></div>
+  <div class="kpi"><b id="k-7">—</b><span>ataques reportados (7 días)</span></div>
+  <div class="kpi"><b id="k-cap" style="color:var(--g)">—</b><span id="k-cap-t">de los ataques fueron anticipados (prueba)</span></div>
+</div>
+<div class="grid">
+  <div id="mapa"></div>
+  <aside>
+    <section>
+      <div class="ley" id="ley"></div>
+    </section>
+    <section><h2>Mayor riesgo en las próximas 24 h</h2><div id="top"></div></section>
+    <section><h2>Ataques con drones reportados por la prensa</h2><div id="inc"></div></section>
+    <section><h2>¿Qué tan bien predice?</h2><div id="prueba"></div></section>
+    <section><h2>Verificación en vivo</h2><div id="ver" class="meta"></div></section>
+    <section><h2>Variables que más pesan en el modelo</h2><div id="imp"></div></section>
+    <section><h2>Fuentes (última corrida)</h2><div id="fuentes"></div></section>
+    <section class="aviso">
+      <b>Qué es:</b> un prototipo académico (Ingeniería Eléctrica, Universidad de Pamplona) que estima, con datos públicos, la probabilidad de que se reporte un ataque con dron
+      en cada uno de los 1.122 municipios en las próximas 24 horas. <b>No detecta drones en vivo y no es una alerta oficial.</b> En una emergencia llame al <b>123</b>.<br><br>
+      <b>Cómo:</b> cada 15 minutos lee las noticias de 23 medios (sitemaps y RSS), los eventos de conflicto de GDELT y el clima de Open-Meteo; calcula 40 variables por municipio
+      (ataques recientes en el municipio y a su alrededor, operativos, combates, amenazas, tendencia del departamento y del país, luna, día de la semana) y aplica un modelo
+      de árboles potenciados (LightGBM) entrenado con los ataques reportados desde enero de 2025 y probado mes a mes sin ver el futuro.<br><br>
+      Datos: Blu Radio, Noticias RCN, El Tiempo, Caracol Radio, Vanguardia, W Radio, La Opinión, El Colombiano, Pulzo, Proclama del Cauca y otros medios; GDELT; Open-Meteo (CC BY 4.0); DIVIPOLA (DANE); © OpenStreetMap.
+      · <a href="../">Centinela del rayo</a>
+    </section>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const RAW = "https://raw.githubusercontent.com/wildrenmega-coder/centinela/estado-drones/";
+const COL = {ALTO:"#f76b6b", MEDIO:"#f5a524", BAJO:"#e6d35a", MINIMO:"#5b6472"};
+const NOMBRE = {ALTO:"Alto", MEDIO:"Medio", BAJO:"Bajo", MINIMO:"Mínimo"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (v, d=1) => v == null ? "—" : (100*v).toFixed(v < 0.01 ? 2 : d).replace(".", ",") + " %";
+const $ = id => document.getElementById(id);
+
+const mapa = L.map("mapa", {zoomControl:true, preferCanvas:true}).setView([5.3,-74.5], 6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:12}).addTo(mapa);
+const capa = L.layerGroup().addTo(mapa);
+const marcas = {};
+
+async function traer(nombre) {
+  for (const base of [RAW, "data/"]) {
+    try { const r = await fetch(base + nombre + "?t=" + Date.now()); if (r.ok) return await r.json(); } catch (e) {}
+  }
+  return null;
+}
+
+function horasHTML(c) {
+  if (!c) return "";
+  const barras = c.horas.map(v => `<i style="height:${Math.max(8, v*100)}%;opacity:${.35+.65*v}"></i>`).join("");
+  return `<div style="margin-top:6px">Ventana de vuelo 24 h: <b>${pct(c.ventana,0)}</b> · ráfaga máx ${c.rafaga_max} m/s · lluvia ${c.lluvia} mm
+          <div class="horas">${barras}</div><div class="meta">desde las ${c.desde}:00 · barra alta = clima apto para volar un dron</div></div>`;
+}
+
+function popup(m) {
+  const raz = m.razones.length ? "<ul style='margin:6px 0 0;padding-left:18px'>" + m.razones.map(r => `<li>${esc(r)}</li>`).join("") + "</ul>" : "";
+  return `<b style="font-size:15px">${esc(m.n)}</b> · ${esc(m.d)}<br>
+    Probabilidad de ataque (24 h): <b>${pct(m.p)}</b> <span class="chip" style="background:${COL[m.nivel]}">${NOMBRE[m.nivel]}</span><br>
+    Días con ataque: ${m.d7} en 7 días · ${m.d30} en 30 · a menos de 40 km esta semana: ${m.v7}${raz}${horasHTML(m.clima)}`;
+}
+
+function pintar(V, M) {
+  $("gen").textContent = V.generado.slice(11) + " del " + V.generado.slice(8,10) + "/" + V.generado.slice(5,7);
+  $("k-alto").textContent = V.resumen.alto; $("k-medio").textContent = V.resumen.medio;
+  $("k-24").textContent = V.resumen.municipios_con_ataque_24h; $("k-7").textContent = V.resumen.ataques_7d;
+
+  capa.clearLayers();
+  const visibles = V.municipios.filter(m => m.nivel !== "MINIMO" || m.hoy);
+  [...visibles].reverse().forEach(m => {
+    const c = L.circleMarker([m.lat, m.lon], {radius: 4 + Math.min(16, 60*Math.sqrt(m.p)), color: m.hoy ? "#fff" : COL[m.nivel],
+      weight: m.hoy ? 2.5 : 1, fillColor: COL[m.nivel], fillOpacity: m.nivel === "MINIMO" ? .3 : .6}).bindPopup(popup(m));
+    c.addTo(capa); marcas[m.cod] = c;
+  });
+  $("ley").innerHTML = ["ALTO","MEDIO","BAJO"].map(n => `<span><span class="pt" style="background:${COL[n]}"></span>${NOMBRE[n]}</span>`).join("") +
+    `<span><span class="pt" style="background:transparent;border:2px solid #fff"></span>ataque reportado hoy</span>`;
+
+  $("top").innerHTML = V.municipios.slice(0, 15).map(m => `
+    <div class="fila" data-c="${m.cod}"><div class="nom">${esc(m.n)}<div>${esc(m.d)}${m.razones.length ? " · " + esc(m.razones[0]) : ""}</div></div>
+    <span class="chip" style="background:${COL[m.nivel]}">${NOMBRE[m.nivel]}</span><span class="pct">${pct(m.p)}</span></div>`).join("");
+  document.querySelectorAll(".fila").forEach(f => f.onclick = () => { const c = marcas[f.dataset.c]; if (c) { mapa.setView(c.getLatLng(), 9); c.openPopup(); } });
+
+  $("inc").innerHTML = V.recientes.length ? V.recientes.slice(0, 20).map(i => `
+    <div class="inc"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titulo)}</a>
+    <div class="meta">${esc(i.fecha.replace("T"," "))} · ${esc(i.municipios.map(m => m.nombre).join(", ") || "sin municipio identificado")} · ${esc(i.medio)}</div></div>`).join("")
+    : '<div class="meta">Sin ataques nuevos en los últimos días.</div>';
+
+  const v = V.verificacion;
+  $("ver").innerHTML = v.dias ? `En ${v.dias} día(s) verificados hubo <b>${v.ataques}</b> municipio(s) con ataque reportado; ` +
+    `<b>${v.captura ?? "—"} %</b> estaban en alerta ALTA o MEDIA el día anterior` +
+    (v.precision_alto != null ? ` y ${v.precision_alto} % de las alertas ALTAS tuvieron ataque.` : ".") +
+    (v.detalle.length ? "<table style='margin-top:8px'><tr><th>Día</th><th>Municipios con ataque (* = estaba en alerta)</th></tr>" +
+     v.detalle.slice(-10).reverse().filter(d => d.ataques).map(d => `<tr><td class="mono">${d.dia.slice(5)}</td><td>${esc(d.municipios.join(", "))}</td></tr>`).join("") + "</table>" : "")
+    : "Se llena solo: cada predicción se compara con lo que pasó al día siguiente.";
+
+  $("fuentes").innerHTML = V.fuentes.map(f => `<div class="meta" style="display:flex;justify-content:space-between"><span>${esc(f.fuente)}</span>
+    <span class="${f.ok ? "ok" : "err"}">${f.ok ? "OK" : "sin datos"}${f.items != null ? " · " + f.items : ""}${f.nuevas ? " · " + f.nuevas + " nuevas" : ""}</span></div>`).join("");
+
+  if (M) {
+    const P = M.prueba, cmp = P.comparacion, mo = cmp["modelo"], N = P.niveles;
+    const cap = (N.ALTO.con_ataque + N.MEDIO.con_ataque) / P.ataques;
+    $("k-cap").textContent = Math.round(100*cap) + " %";
+    const veces = (N.ALTO.porcentaje / (100 * P.ataques / (P.dias * 1122))).toFixed(0);
+    const nombres = Object.keys(cmp);
+    $("prueba").innerHTML = `<div class="big">Prueba sin ver el futuro, ${P.desde} a ${M.datos_hasta.slice(0,7)}: de <b>${P.ataques}</b> municipios con ataque,
+      <b>${Math.round(100*cap)} %</b> estaba en alerta ALTA o MEDIA el día anterior (unos 40 de 1.122 municipios por día).
+      Una alerta ALTA acertó ${N.ALTO.porcentaje.toString().replace(".",",")} % de las veces: <b>${veces} veces</b> más que al azar.</div>
+      <table style="margin-top:10px"><tr><th>Método</th><th class="n">AUC</th><th class="n">Top 10</th><th class="n">Top 20</th><th class="n">Top 50</th></tr>
+      ${nombres.map(k => `<tr><td>${k === "modelo" ? "<b>Modelo (LightGBM)</b>" : esc(k)}</td><td class="n">${cmp[k].auc}</td>
+        <td class="n">${Math.round(100*cmp[k].captura_top10)}%</td><td class="n">${Math.round(100*cmp[k].captura_top20)}%</td><td class="n">${Math.round(100*cmp[k].captura_top50)}%</td></tr>`).join("")}
+      </table><div class="meta">Top K = qué parte de los ataques ocurrió en los K municipios con más riesgo del día anterior. AUC 1 = perfecto, 0,5 = azar.</div>
+      <table style="margin-top:10px"><tr><th>Mes</th><th class="n">Ataques</th><th class="n">Capturados en top 20</th></tr>
+      ${P.por_mes.map(r => `<tr><td>${r.mes}</td><td class="n">${r.ataques}</td><td class="n">${Math.round(100*r.captura_top20)}%</td></tr>`).join("")}</table>`;
+    const imp = M.importancia.filter(x => !x.variable.startsWith("dia_sem")).slice(0, 12), mx = imp[0].peso;
+    $("imp").innerHTML = imp.map(x => `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${esc(x.nombre)}</span><span class="mono">${x.peso}%</span></div>
+      <div class="barra"><i style="width:${100*x.peso/mx}%"></i></div></div>`).join("");
+  }
+}
+
+let METRICAS = null;
+async function ciclo() {
+  const [V, M] = await Promise.all([traer("vivo.json"), METRICAS ? Promise.resolve(METRICAS) : traer("metricas.json")]);
+  METRICAS = M;
+  if (V) pintar(V, M);
+}
+ciclo();
+setInterval(ciclo, 5 * 60 * 1000);
+</script>
+</body>
+</html>

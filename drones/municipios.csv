@@ -1,0 +1,1123 @@
+cod,nombre,departamento,lat,lon,alias,regla,zona_caliente
+05001,Medellín,Antioquia,6.2466,-75.5818,medellin,depto_o_en,0
+05002,Abejorral,Antioquia,5.7893,-75.4287,abejorral,depto_o_en,0
+05004,Abriaquí,Antioquia,6.6323,-76.0643,abriaqui,depto_o_en,0
+05021,Alejandría,Antioquia,6.3761,-75.1413,alejandria,depto_o_en,0
+05030,Amagá,Antioquia,6.0387,-75.7022,amaga,depto_o_en,0
+05031,Amalfi,Antioquia,6.9097,-75.0775,amalfi,depto_o_en,1
+05034,Andes,Antioquia,5.6572,-75.8788,andes,depto_o_en,0
+05036,Angelópolis,Antioquia,6.1097,-75.7114,angelopolis,depto_o_en,0
+05038,Angostura,Antioquia,6.8852,-75.3351,angostura,depto_o_en,0
+05040,Anorí,Antioquia,7.0747,-75.1484,anori,sola,1
+05042,Santa Fé de Antioquia,Antioquia,6.5565,-75.8266,santa fe de antioquia,depto_o_en,0
+05044,Anzá,Antioquia,6.3026,-75.8544,anza,solo_depto,0
+05045,Apartadó,Antioquia,7.883,-76.6253,apartado,depto_o_en,0
+05051,Arboletes,Antioquia,8.8493,-76.4267,arboletes,depto_o_en,0
+05055,Argelia,Antioquia,5.7315,-75.1411,argelia,solo_depto,0
+05059,Armenia,Antioquia,6.1557,-75.7866,armenia,solo_depto,0
+05079,Barbosa,Antioquia,6.4392,-75.3316,barbosa,solo_depto,0
+05086,Belmira,Antioquia,6.6063,-75.6678,belmira,depto_o_en,0
+05088,Bello,Antioquia,6.3336,-75.5552,bello,depto_o_en,0
+05091,Betania,Antioquia,5.7462,-75.9768,betania,solo_depto,0
+05093,Betulia,Antioquia,6.1152,-75.9845,betulia,solo_depto,0
+05101,Ciudad Bolívar,Antioquia,5.8503,-76.0215,ciudad bolivar,depto_o_en,0
+05107,Briceño,Antioquia,7.1128,-75.5504,briceno,depto_o_en,1
+05113,Buriticá,Antioquia,6.7208,-75.907,buritica,depto_o_en,0
+05120,Cáceres,Antioquia,7.5784,-75.3521,caceres,depto_o_en,1
+05125,Caicedo,Antioquia,6.4056,-75.9829,caicedo,depto_o_en,0
+05129,Caldas,Antioquia,6.0911,-75.6337,caldas,solo_depto,0
+05134,Campamento,Antioquia,6.9798,-75.2981,campamento,depto_o_en,0
+05138,Cañasgordas,Antioquia,6.7539,-76.0282,canasgordas,depto_o_en,0
+05142,Caracolí,Antioquia,6.4098,-74.7574,caracoli,depto_o_en,0
+05145,Caramanta,Antioquia,5.5485,-75.6439,caramanta,depto_o_en,0
+05147,Carepa,Antioquia,7.7551,-76.6527,carepa,depto_o_en,0
+05148,El Carmen de Viboral,Antioquia,6.0829,-75.3339,el carmen de viboral,depto_o_en,0
+05150,Carolina,Antioquia,6.726,-75.2832,carolina,depto_o_en,0
+05154,Caucasia,Antioquia,7.9773,-75.198,caucasia,sola,1
+05172,Chigorodó,Antioquia,7.6661,-76.6815,chigorodo,depto_o_en,0
+05190,Cisneros,Antioquia,6.5378,-75.087,cisneros,depto_o_en,0
+05197,Cocorná,Antioquia,6.0583,-75.1855,cocorna,depto_o_en,0
+05206,Concepción,Antioquia,6.3943,-75.2576,concepcion,solo_depto,0
+05209,Concordia,Antioquia,6.0457,-75.9084,concordia,solo_depto,0
+05212,Copacabana,Antioquia,6.3486,-75.5094,copacabana,depto_o_en,0
+05234,Dabeiba,Antioquia,6.9981,-76.2616,dabeiba,depto_o_en,0
+05237,Donmatías,Antioquia,6.4856,-75.3926,donmatias,depto_o_en,0
+05240,Ebéjico,Antioquia,6.3256,-75.7664,ebejico,depto_o_en,0
+05250,El Bagre,Antioquia,7.5975,-74.7991,el bagre,sola,1
+05264,Entrerríos,Antioquia,6.5663,-75.5177,entrerrios,depto_o_en,0
+05266,Envigado,Antioquia,6.1667,-75.5822,envigado,depto_o_en,0
+05282,Fredonia,Antioquia,5.928,-75.6751,fredonia,depto_o_en,0
+05284,Frontino,Antioquia,6.7761,-76.1308,frontino,depto_o_en,0
+05306,Giraldo,Antioquia,6.6808,-75.9522,giraldo,depto_o_en,0
+05308,Girardota,Antioquia,6.3795,-75.4442,girardota,depto_o_en,0
+05310,Gómez Plata,Antioquia,6.6833,-75.22,gomez plata,depto_o_en,0
+05313,Granada,Antioquia,6.1429,-75.1844,granada,solo_depto,0
+05315,Guadalupe,Antioquia,6.8151,-75.2399,guadalupe,solo_depto,0
+05318,Guarne,Antioquia,6.2779,-75.4416,guarne,depto_o_en,0
+05321,Guatapé,Antioquia,6.2325,-75.16,guatape,depto_o_en,0
+05347,Heliconia,Antioquia,6.2068,-75.7343,heliconia,solo_depto,0
+05353,Hispania,Antioquia,5.7995,-75.9066,hispania,depto_o_en,0
+05360,Itagüí,Antioquia,6.1751,-75.6121,itagui,depto_o_en,0
+05361,Ituango,Antioquia,7.1716,-75.7647,ituango,sola,1
+05364,Jardín,Antioquia,5.5975,-75.819,jardin,depto_o_en,0
+05368,Jericó,Antioquia,5.7897,-75.7855,jerico,solo_depto,0
+05376,La Ceja,Antioquia,6.0281,-75.4294,la ceja,depto_o_en,0
+05380,La Estrella,Antioquia,6.1452,-75.6377,la estrella,solo_depto,0
+05390,La Pintada,Antioquia,5.7438,-75.6078,la pintada,solo_depto,0
+05400,La Unión,Antioquia,5.9738,-75.3609,la union,solo_depto,0
+05411,Liborina,Antioquia,6.6773,-75.8128,liborina,depto_o_en,0
+05425,Maceo,Antioquia,6.5521,-74.7872,maceo,depto_o_en,0
+05440,Marinilla,Antioquia,6.174,-75.3393,marinilla,depto_o_en,0
+05467,Montebello,Antioquia,5.9463,-75.5235,montebello,depto_o_en,0
+05475,Murindó,Antioquia,6.9777,-76.8175,murindo,depto_o_en,0
+05480,Mutatá,Antioquia,7.2429,-76.4359,mutata,depto_o_en,0
+05483,Nariño,Antioquia,5.6108,-75.1763,narino,solo_depto,0
+05490,Necoclí,Antioquia,8.4345,-76.7873,necocli,depto_o_en,0
+05495,Nechí,Antioquia,8.0941,-74.7765,nechi,depto_o_en,0
+05501,Olaya,Antioquia,6.6265,-75.8118,olaya,solo_depto,0
+05541,Peñol,Antioquia,6.2193,-75.2427,penol,depto_o_en,0
+05543,Peque,Antioquia,7.021,-75.9104,peque,depto_o_en,0
+05576,Pueblorrico,Antioquia,5.7916,-75.8399,pueblorrico,depto_o_en,0
+05579,Puerto Berrío,Antioquia,6.487,-74.41,puerto berrio,depto_o_en,0
+05585,Puerto Nare,Antioquia,6.186,-74.583,puerto nare,depto_o_en,0
+05591,Puerto Triunfo,Antioquia,5.8713,-74.6412,puerto triunfo,depto_o_en,0
+05604,Remedios,Antioquia,7.0294,-74.6981,remedios,depto_o_en,1
+05607,Retiro,Antioquia,6.0625,-75.5013,retiro,depto_o_en,0
+05615,Rionegro,Antioquia,6.1471,-75.3773,rionegro,solo_depto,0
+05628,Sabanalarga,Antioquia,6.85,-75.8166,sabanalarga,solo_depto,0
+05631,Sabaneta,Antioquia,6.1499,-75.6155,sabaneta,depto_o_en,0
+05642,Salgar,Antioquia,5.9642,-75.9768,salgar,depto_o_en,0
+05647,San Andrés de Cuerquía,Antioquia,6.9167,-75.6746,san andres de cuerquia,depto_o_en,0
+05649,San Carlos,Antioquia,6.1877,-74.9881,san carlos,solo_depto,0
+05652,San Francisco,Antioquia,5.9635,-75.1016,san francisco,solo_depto,0
+05656,San Jerónimo,Antioquia,6.4481,-75.727,san jeronimo,depto_o_en,0
+05658,San José de la Montaña,Antioquia,6.8501,-75.6834,san jose de la montana,depto_o_en,0
+05659,San Juan de Urabá,Antioquia,8.759,-76.5286,san juan de uraba,depto_o_en,0
+05660,San Luis,Antioquia,6.043,-74.9936,san luis,solo_depto,0
+05664,San Pedro de los Milagros,Antioquia,6.4601,-75.5567,san pedro de los milagros,depto_o_en,0
+05665,San Pedro de Urabá,Antioquia,8.2769,-76.3806,san pedro de uraba,depto_o_en,0
+05667,San Rafael,Antioquia,6.2938,-75.0285,san rafael,depto_o_en,0
+05670,San Roque,Antioquia,6.4859,-75.0191,san roque,depto_o_en,0
+05674,San Vicente Ferrer,Antioquia,6.2822,-75.3326,san vicente ferrer,depto_o_en,0
+05679,Santa Bárbara,Antioquia,5.8755,-75.5674,santa barbara,solo_depto,0
+05686,Santa Rosa de Osos,Antioquia,6.6434,-75.4607,santa rosa de osos,depto_o_en,0
+05690,Santo Domingo,Antioquia,6.473,-75.1649,santo domingo,depto_o_en,0
+05697,El Santuario,Antioquia,6.1369,-75.2655,el santuario,depto_o_en,0
+05736,Segovia,Antioquia,7.0796,-74.7016,segovia,depto_o_en,1
+05756,Sonsón,Antioquia,5.7149,-75.3096,sonson,depto_o_en,0
+05761,Sopetrán,Antioquia,6.5007,-75.7474,sopetran,depto_o_en,0
+05789,Támesis,Antioquia,5.6646,-75.7144,tamesis,depto_o_en,0
+05790,Tarazá,Antioquia,7.5801,-75.4014,taraza,sola,1
+05792,Tarso,Antioquia,5.8645,-75.823,tarso,depto_o_en,0
+05809,Titiribí,Antioquia,6.0624,-75.7919,titiribi,depto_o_en,0
+05819,Toledo,Antioquia,7.0103,-75.6923,toledo,solo_depto,0
+05837,Turbo,Antioquia,8.0899,-76.7289,turbo,depto_o_en,0
+05842,Uramita,Antioquia,6.8984,-76.1733,uramita,depto_o_en,0
+05847,Urrao,Antioquia,6.3173,-76.134,urrao,depto_o_en,0
+05854,Valdivia,Antioquia,7.1652,-75.4393,valdivia,depto_o_en,1
+05856,Valparaíso,Antioquia,5.6146,-75.6245,valparaiso,solo_depto,0
+05858,Vegachí,Antioquia,6.7735,-74.7987,vegachi,depto_o_en,0
+05861,Venecia,Antioquia,5.9647,-75.7355,venecia,solo_depto,0
+05873,Vigía del Fuerte,Antioquia,6.5882,-76.896,vigia del fuerte,depto_o_en,0
+05885,Yalí,Antioquia,6.6766,-74.8401,yali,solo_depto,0
+05887,Yarumal,Antioquia,6.9638,-75.4188,yarumal,sola,1
+05890,Yolombó,Antioquia,6.5945,-75.0134,yolombo,depto_o_en,0
+05893,Yondó,Antioquia,7.004,-73.9124,yondo,depto_o_en,0
+05895,Zaragoza,Antioquia,7.4886,-74.8671,zaragoza,depto_o_en,1
+08001,Barranquilla,Atlántico,10.978,-74.8155,barranquilla,depto_o_en,0
+08078,Baranoa,Atlántico,10.7944,-74.9161,baranoa,depto_o_en,0
+08137,Campo de la Cruz,Atlántico,10.3783,-74.8808,campo de la cruz,depto_o_en,0
+08141,Candelaria,Atlántico,10.4619,-74.8797,candelaria,solo_depto,0
+08296,Galapa,Atlántico,10.919,-74.8704,galapa,depto_o_en,0
+08372,Juan de Acosta,Atlántico,10.8325,-75.041,juan de acosta,depto_o_en,0
+08421,Luruaco,Atlántico,10.6105,-75.142,luruaco,depto_o_en,0
+08433,Malambo,Atlántico,10.8571,-74.7769,malambo,depto_o_en,0
+08436,Manatí,Atlántico,10.4491,-74.9569,manati,depto_o_en,0
+08520,Palmar de Varela,Atlántico,10.7386,-74.7548,palmar de varela,depto_o_en,0
+08549,Piojó,Atlántico,10.7492,-75.1076,piojo,depto_o_en,0
+08558,Polonuevo,Atlántico,10.7774,-74.853,polonuevo,depto_o_en,0
+08560,Ponedera,Atlántico,10.6418,-74.7539,ponedera,depto_o_en,0
+08573,Puerto Colombia,Atlántico,11.0153,-74.8886,puerto colombia,solo_depto,0
+08606,Repelón,Atlántico,10.4934,-75.1255,repelon,depto_o_en,0
+08634,Sabanagrande,Atlántico,10.7925,-74.7595,sabanagrande,depto_o_en,0
+08638,Sabanalarga,Atlántico,10.6321,-74.9213,sabanalarga,solo_depto,0
+08675,Santa Lucía,Atlántico,10.3243,-74.9592,santa lucia,depto_o_en,0
+08685,Santo Tomás,Atlántico,10.7587,-74.7579,santo tomas,depto_o_en,0
+08758,Soledad,Atlántico,10.9099,-74.7861,soledad,depto_o_en,0
+08770,Suan,Atlántico,10.3354,-74.8817,suan,solo_depto,0
+08832,Tubará,Atlántico,10.8736,-74.9787,tubara,depto_o_en,0
+08849,Usiacurí,Atlántico,10.743,-74.977,usiacuri,depto_o_en,0
+11001,Bogotá,Bogotá D.C.,4.6493,-74.107,bogota d c|bogota,sola,1
+13001,Cartagena,Bolívar,10.3851,-75.4963,cartagena de indias|cartagena,depto_o_en,0
+13006,Achí,Bolívar,8.5701,-74.5577,achi,solo_depto,0
+13030,Altos del Rosario,Bolívar,8.7919,-74.1649,altos del rosario,depto_o_en,0
+13042,Arenal,Bolívar,8.4589,-73.9411,arenal,depto_o_en,1
+13052,Arjona,Bolívar,10.2567,-75.3443,arjona,depto_o_en,0
+13062,Arroyohondo,Bolívar,10.2501,-75.0192,arroyohondo,depto_o_en,0
+13074,Barranco de Loba,Bolívar,8.9478,-74.1044,barranco de loba,depto_o_en,0
+13140,Calamar,Bolívar,10.2504,-74.9161,calamar,solo_depto,0
+13160,Cantagallo,Bolívar,7.3787,-73.9146,cantagallo,sola,1
+13188,Cicuco,Bolívar,9.2743,-74.646,cicuco,depto_o_en,0
+13212,Córdoba,Bolívar,9.5869,-74.8274,cordoba,solo_depto,0
+13222,Clemencia,Bolívar,10.5675,-75.3285,clemencia,depto_o_en,0
+13244,El Carmen de Bolívar,Bolívar,9.7187,-75.1212,el carmen de bolivar,depto_o_en,0
+13248,El Guamo,Bolívar,10.031,-74.9761,el guamo,depto_o_en,0
+13268,El Peñón,Bolívar,8.9883,-73.9493,el penon,solo_depto,0
+13300,Hatillo de Loba,Bolívar,8.956,-74.0779,hatillo de loba,depto_o_en,0
+13430,Magangué,Bolívar,9.2638,-74.7667,magangue,depto_o_en,0
+13433,Mahates,Bolívar,10.2333,-75.1916,mahates,depto_o_en,0
+13440,Margarita,Bolívar,9.1578,-74.2851,margarita,depto_o_en,0
+13442,María la Baja,Bolívar,9.9824,-75.3005,maria la baja,depto_o_en,0
+13458,Montecristo,Bolívar,8.2972,-74.4712,montecristo,depto_o_en,1
+13468,Santa Cruz de Mompox,Bolívar,9.2442,-74.4282,santa cruz de mompox,depto_o_en,0
+13473,Morales,Bolívar,8.2766,-73.8682,morales,solo_depto,0
+13490,Norosí,Bolívar,8.5263,-74.038,norosi,sola,1
+13549,Pinillos,Bolívar,8.9149,-74.4623,pinillos,depto_o_en,0
+13580,Regidor,Bolívar,8.6663,-73.8216,regidor,solo_depto,0
+13600,Río Viejo,Bolívar,8.5879,-73.8405,rio viejo,depto_o_en,0
+13620,San Cristóbal,Bolívar,10.3928,-75.0651,san cristobal,depto_o_en,0
+13647,San Estanislao,Bolívar,10.3986,-75.1531,san estanislao,depto_o_en,0
+13650,San Fernando,Bolívar,9.2142,-74.3238,san fernando,depto_o_en,0
+13654,San Jacinto,Bolívar,9.8303,-75.121,san jacinto,depto_o_en,0
+13655,San Jacinto del Cauca,Bolívar,8.2516,-74.7212,san jacinto del cauca,depto_o_en,0
+13657,San Juan Nepomuceno,Bolívar,9.9538,-75.0818,san juan nepomuceno,depto_o_en,0
+13667,San Martín de Loba,Bolívar,8.9375,-74.0391,san martin de loba,depto_o_en,0
+13670,San Pablo,Bolívar,7.4767,-73.9246,san pablo,depto_o_en,1
+13673,Santa Catalina,Bolívar,10.6053,-75.2879,santa catalina,depto_o_en,0
+13683,Santa Rosa,Bolívar,10.4444,-75.3698,santa rosa,solo_depto,0
+13688,Santa Rosa del Sur,Bolívar,7.9639,-74.0522,santa rosa del sur,sola,1
+13744,Simití,Bolívar,7.9539,-73.9473,simiti,sola,1
+13760,Soplaviento,Bolívar,10.3884,-75.1364,soplaviento,depto_o_en,0
+13780,Talaigua Nuevo,Bolívar,9.304,-74.5675,talaigua nuevo,depto_o_en,0
+13810,Tiquisio,Bolívar,8.5587,-74.2629,tiquisio,depto_o_en,0
+13836,Turbaco,Bolívar,10.3483,-75.4272,turbaco,depto_o_en,0
+13838,Turbaná,Bolívar,10.2746,-75.4427,turbana,depto_o_en,0
+13873,Villanueva,Bolívar,10.4441,-75.2756,villanueva,solo_depto,0
+13894,Zambrano,Bolívar,9.7463,-74.8179,zambrano,depto_o_en,0
+15001,Tunja,Boyacá,5.5399,-73.3555,tunja,depto_o_en,0
+15022,Almeida,Boyacá,4.9709,-73.3789,almeida,depto_o_en,0
+15047,Aquitania,Boyacá,5.5186,-72.884,aquitania,depto_o_en,0
+15051,Arcabuco,Boyacá,5.7557,-73.4375,arcabuco,depto_o_en,0
+15087,Belén,Boyacá,5.9892,-72.9116,belen,solo_depto,0
+15090,Berbeo,Boyacá,5.2275,-73.1272,berbeo,depto_o_en,0
+15092,Betéitiva,Boyacá,5.91,-72.809,beteitiva,depto_o_en,0
+15097,Boavita,Boyacá,6.3307,-72.5849,boavita,depto_o_en,0
+15104,Boyacá,Boyacá,5.4546,-73.3619,boyaca,depto_o_en,0
+15106,Briceño,Boyacá,5.6909,-73.9233,briceno,solo_depto,0
+15109,Buenavista,Boyacá,5.5126,-73.9422,buenavista,solo_depto,0
+15114,Busbanzá,Boyacá,5.8314,-72.8842,busbanza,depto_o_en,0
+15131,Caldas,Boyacá,5.5546,-73.8656,caldas,solo_depto,0
+15135,Campohermoso,Boyacá,5.0317,-73.1042,campohermoso,depto_o_en,0
+15162,Cerinza,Boyacá,5.9559,-72.9479,cerinza,depto_o_en,0
+15172,Chinavita,Boyacá,5.1675,-73.3685,chinavita,depto_o_en,0
+15176,Chiquinquirá,Boyacá,5.6138,-73.8187,chiquinquira,depto_o_en,0
+15180,Chiscas,Boyacá,6.5531,-72.501,chiscas,depto_o_en,0
+15183,Chita,Boyacá,6.1871,-72.4719,chita,depto_o_en,0
+15185,Chitaraque,Boyacá,6.0274,-73.4471,chitaraque,depto_o_en,0
+15187,Chivatá,Boyacá,5.5589,-73.2825,chivata,depto_o_en,0
+15189,Ciénega,Boyacá,5.4087,-73.296,cienega,depto_o_en,0
+15204,Cómbita,Boyacá,5.6345,-73.324,combita,depto_o_en,0
+15212,Coper,Boyacá,5.4751,-74.0456,coper,depto_o_en,0
+15215,Corrales,Boyacá,5.8281,-72.8448,corrales,depto_o_en,0
+15218,Covarachía,Boyacá,6.5002,-72.739,covarachia,depto_o_en,0
+15223,Cubará,Boyacá,6.9973,-72.1079,cubara,depto_o_en,0
+15224,Cucaita,Boyacá,5.5445,-73.4543,cucaita,depto_o_en,0
+15226,Cuítiva,Boyacá,5.5804,-72.9659,cuitiva,depto_o_en,0
+15232,Chíquiza,Boyacá,5.6398,-73.4495,chiquiza,depto_o_en,0
+15236,Chivor,Boyacá,4.8882,-73.3684,chivor,depto_o_en,0
+15238,Duitama,Boyacá,5.823,-73.0306,duitama,depto_o_en,0
+15244,El Cocuy,Boyacá,6.4077,-72.4445,el cocuy,depto_o_en,0
+15248,El Espino,Boyacá,6.483,-72.497,el espino,depto_o_en,0
+15272,Firavitoba,Boyacá,5.6689,-72.9934,firavitoba,depto_o_en,0
+15276,Floresta,Boyacá,5.8595,-72.9181,floresta,depto_o_en,0
+15293,Gachantivá,Boyacá,5.7519,-73.5491,gachantiva,depto_o_en,0
+15296,Gámeza,Boyacá,5.8023,-72.8055,gameza,depto_o_en,0
+15299,Garagoa,Boyacá,5.0832,-73.3644,garagoa,depto_o_en,0
+15317,Guacamayas,Boyacá,6.4597,-72.5008,guacamayas,depto_o_en,0
+15322,Guateque,Boyacá,5.0073,-73.4712,guateque,depto_o_en,0
+15325,Guayatá,Boyacá,4.9671,-73.4897,guayata,depto_o_en,0
+15332,Güicán de la Sierra,Boyacá,6.4629,-72.4118,guican de la sierra,depto_o_en,0
+15362,Iza,Boyacá,5.6116,-72.9796,iza,solo_depto,0
+15367,Jenesano,Boyacá,5.3858,-73.3637,jenesano,depto_o_en,0
+15368,Jericó,Boyacá,6.1457,-72.5711,jerico,solo_depto,0
+15377,Labranzagrande,Boyacá,5.5627,-72.5778,labranzagrande,depto_o_en,0
+15380,La Capilla,Boyacá,5.0957,-73.4443,la capilla,depto_o_en,0
+15401,La Victoria,Boyacá,5.5238,-74.2344,la victoria,solo_depto,0
+15403,La Uvita,Boyacá,6.3162,-72.56,la uvita,depto_o_en,0
+15407,Villa de Leyva,Boyacá,5.6325,-73.5249,villa de leyva,depto_o_en,0
+15425,Macanal,Boyacá,4.9725,-73.3196,macanal,depto_o_en,0
+15442,Maripí,Boyacá,5.5501,-74.0041,maripi,depto_o_en,0
+15455,Miraflores,Boyacá,5.1965,-73.1456,miraflores,solo_depto,0
+15464,Mongua,Boyacá,5.7542,-72.7981,mongua,depto_o_en,0
+15466,Monguí,Boyacá,5.7235,-72.8493,mongui,depto_o_en,0
+15469,Moniquirá,Boyacá,5.8763,-73.5734,moniquira,depto_o_en,0
+15476,Motavita,Boyacá,5.5777,-73.3678,motavita,depto_o_en,0
+15480,Muzo,Boyacá,5.5328,-74.1027,muzo,solo_depto,0
+15491,Nobsa,Boyacá,5.768,-72.937,nobsa,depto_o_en,0
+15494,Nuevo Colón,Boyacá,5.3553,-73.4568,nuevo colon,depto_o_en,0
+15500,Oicatá,Boyacá,5.5952,-73.3084,oicata,depto_o_en,0
+15507,Otanche,Boyacá,5.6575,-74.181,otanche,depto_o_en,0
+15511,Pachavita,Boyacá,5.1401,-73.397,pachavita,depto_o_en,0
+15514,Páez,Boyacá,5.0973,-73.0527,paez,solo_depto,0
+15516,Paipa,Boyacá,5.7799,-73.1178,paipa,depto_o_en,0
+15518,Pajarito,Boyacá,5.2938,-72.7032,pajarito,depto_o_en,0
+15522,Panqueba,Boyacá,6.4434,-72.4594,panqueba,depto_o_en,0
+15531,Pauna,Boyacá,5.6563,-73.9784,pauna,depto_o_en,0
+15533,Paya,Boyacá,5.6257,-72.4238,paya,solo_depto,0
+15537,Paz de Río,Boyacá,5.9876,-72.7491,paz de rio,depto_o_en,0
+15542,Pesca,Boyacá,5.5588,-73.0509,pesca,depto_o_en,0
+15550,Pisba,Boyacá,5.7214,-72.486,pisba,depto_o_en,0
+15572,Puerto Boyacá,Boyacá,5.9766,-74.5878,puerto boyaca,depto_o_en,0
+15580,Quípama,Boyacá,5.5206,-74.18,quipama,depto_o_en,0
+15599,Ramiriquí,Boyacá,5.4003,-73.3348,ramiriqui,depto_o_en,0
+15600,Ráquira,Boyacá,5.5391,-73.6325,raquira,depto_o_en,0
+15621,Rondón,Boyacá,5.3574,-73.2085,rondon,depto_o_en,0
+15632,Saboyá,Boyacá,5.6978,-73.7645,saboya,depto_o_en,0
+15638,Sáchica,Boyacá,5.5843,-73.5425,sachica,depto_o_en,0
+15646,Samacá,Boyacá,5.4922,-73.4856,samaca,depto_o_en,0
+15660,San Eduardo,Boyacá,5.224,-73.0777,san eduardo,depto_o_en,0
+15664,San José de Pare,Boyacá,6.0189,-73.5454,san jose de pare,depto_o_en,0
+15667,San Luis de Gaceno,Boyacá,4.8198,-73.1681,san luis de gaceno,depto_o_en,0
+15673,San Mateo,Boyacá,6.4017,-72.5553,san mateo,depto_o_en,0
+15676,San Miguel de Sema,Boyacá,5.5181,-73.722,san miguel de sema,depto_o_en,0
+15681,San Pablo de Borbur,Boyacá,5.6507,-74.07,san pablo de borbur,depto_o_en,0
+15686,Santana,Boyacá,6.0569,-73.4816,santana,depto_o_en,0
+15690,Santa María,Boyacá,4.8572,-73.2635,santa maria,solo_depto,0
+15693,Santa Rosa de Viterbo,Boyacá,5.8745,-72.9825,santa rosa de viterbo,depto_o_en,0
+15696,Santa Sofía,Boyacá,5.7133,-73.6027,santa sofia,depto_o_en,0
+15720,Sativanorte,Boyacá,6.1311,-72.7085,sativanorte,depto_o_en,0
+15723,Sativasur,Boyacá,6.0932,-72.7124,sativasur,depto_o_en,0
+15740,Siachoque,Boyacá,5.5118,-73.2447,siachoque,depto_o_en,0
+15753,Soatá,Boyacá,6.3319,-72.6841,soata,depto_o_en,0
+15755,Socotá,Boyacá,6.0412,-72.6367,socota,depto_o_en,0
+15757,Socha,Boyacá,5.9967,-72.692,socha,depto_o_en,0
+15759,Sogamoso,Boyacá,5.724,-72.9244,sogamoso,depto_o_en,0
+15761,Somondoco,Boyacá,4.9857,-73.4334,somondoco,depto_o_en,0
+15762,Sora,Boyacá,5.5668,-73.4502,sora,solo_depto,0
+15763,Sotaquirá,Boyacá,5.765,-73.2466,sotaquira,depto_o_en,0
+15764,Soracá,Boyacá,5.5009,-73.3328,soraca,depto_o_en,0
+15774,Susacón,Boyacá,6.2303,-72.6903,susacon,depto_o_en,0
+15776,Sutamarchán,Boyacá,5.6198,-73.6205,sutamarchan,depto_o_en,0
+15778,Sutatenza,Boyacá,5.023,-73.4523,sutatenza,depto_o_en,0
+15790,Tasco,Boyacá,5.9098,-72.781,tasco,depto_o_en,0
+15798,Tenza,Boyacá,5.0768,-73.4212,tenza,depto_o_en,0
+15804,Tibaná,Boyacá,5.3173,-73.3965,tibana,depto_o_en,0
+15806,Tibasosa,Boyacá,5.7472,-72.9994,tibasosa,depto_o_en,0
+15808,Tinjacá,Boyacá,5.5797,-73.6468,tinjaca,depto_o_en,0
+15810,Tipacoque,Boyacá,6.4192,-72.6917,tipacoque,depto_o_en,0
+15814,Toca,Boyacá,5.5665,-73.1848,toca,solo_depto,0
+15816,Togüí,Boyacá,5.9374,-73.5137,togui,depto_o_en,0
+15820,Tópaga,Boyacá,5.7682,-72.8322,topaga,depto_o_en,0
+15822,Tota,Boyacá,5.5605,-72.9859,tota,solo_depto,0
+15832,Tununguá,Boyacá,5.7306,-73.9332,tunungua,depto_o_en,0
+15835,Turmequé,Boyacá,5.3233,-73.4918,turmeque,depto_o_en,0
+15837,Tuta,Boyacá,5.6891,-73.2303,tuta,solo_depto,0
+15839,Tutazá,Boyacá,6.0326,-72.856,tutaza,depto_o_en,0
+15842,Úmbita,Boyacá,5.2212,-73.4569,umbita,depto_o_en,0
+15861,Ventaquemada,Boyacá,5.3687,-73.5224,ventaquemada,depto_o_en,0
+15879,Viracachá,Boyacá,5.4368,-73.2969,viracacha,depto_o_en,0
+15897,Zetaquira,Boyacá,5.2834,-73.171,zetaquira,depto_o_en,0
+17001,Manizales,Caldas,5.0577,-75.491,manizales,depto_o_en,0
+17013,Aguadas,Caldas,5.6102,-75.4549,aguadas,depto_o_en,0
+17042,Anserma,Caldas,5.2365,-75.7843,anserma,depto_o_en,0
+17050,Aranzazu,Caldas,5.2712,-75.4913,aranzazu,depto_o_en,0
+17088,Belalcázar,Caldas,4.9938,-75.8119,belalcazar,depto_o_en,0
+17174,Chinchiná,Caldas,4.9852,-75.6075,chinchina,depto_o_en,0
+17272,Filadelfia,Caldas,5.2971,-75.5625,filadelfia,depto_o_en,0
+17380,La Dorada,Caldas,5.4608,-74.6688,la dorada,depto_o_en,0
+17388,La Merced,Caldas,5.3965,-75.5465,la merced,solo_depto,0
+17433,Manzanares,Caldas,5.2557,-75.1528,manzanares,solo_depto,0
+17442,Marmato,Caldas,5.4742,-75.6,marmato,depto_o_en,0
+17444,Marquetalia,Caldas,5.2975,-75.0531,marquetalia,depto_o_en,0
+17446,Marulanda,Caldas,5.2843,-75.2597,marulanda,depto_o_en,0
+17486,Neira,Caldas,5.1669,-75.52,neira,depto_o_en,0
+17495,Norcasia,Caldas,5.5748,-74.8895,norcasia,depto_o_en,0
+17513,Pácora,Caldas,5.5272,-75.4596,pacora,depto_o_en,0
+17524,Palestina,Caldas,5.0179,-75.6246,palestina,solo_depto,0
+17541,Pensilvania,Caldas,5.3833,-75.1603,pensilvania,depto_o_en,0
+17614,Riosucio,Caldas,5.4237,-75.7021,riosucio,solo_depto,0
+17616,Risaralda,Caldas,5.1645,-75.7672,risaralda,depto_o_en,0
+17653,Salamina,Caldas,5.403,-75.4872,salamina,solo_depto,0
+17662,Samaná,Caldas,5.4131,-74.9923,samana,depto_o_en,0
+17665,San José,Caldas,5.0823,-75.7921,san jose,depto_o_en,0
+17777,Supía,Caldas,5.4468,-75.6497,supia,depto_o_en,0
+17867,Victoria,Caldas,5.3174,-74.9112,victoria,solo_depto,0
+17873,Villamaría,Caldas,5.0389,-75.5025,villamaria,depto_o_en,0
+17877,Viterbo,Caldas,5.0627,-75.8706,viterbo,depto_o_en,0
+18001,Florencia,Caquetá,1.6182,-75.6098,florencia,solo_depto,0
+18029,Albania,Caquetá,1.3285,-75.8784,albania,solo_depto,0
+18094,Belén de los Andaquíes,Caquetá,1.4158,-75.8724,belen de los andaquies,depto_o_en,0
+18150,Cartagena del Chairá,Caquetá,1.3324,-74.8479,cartagena del chaira,sola,1
+18205,Curillo,Caquetá,1.0335,-75.9192,curillo,depto_o_en,0
+18247,El Doncello,Caquetá,1.68,-75.2836,el doncello,depto_o_en,0
+18256,El Paujíl,Caquetá,1.5702,-75.3261,el paujil,depto_o_en,0
+18410,La Montañita,Caquetá,1.4792,-75.4364,la montanita,solo_depto,0
+18460,Milán,Caquetá,1.2902,-75.5069,milan,depto_o_en,0
+18479,Morelia,Caquetá,1.4866,-75.7241,morelia,depto_o_en,0
+18592,Puerto Rico,Caquetá,1.9091,-75.1576,puerto rico,solo_depto,0
+18610,San José del Fragua,Caquetá,1.3303,-75.9738,san jose del fragua,depto_o_en,0
+18753,San Vicente del Caguán,Caquetá,2.1194,-74.7679,san vicente del caguan,sola,1
+18756,Solano,Caquetá,0.6991,-75.2537,solano,depto_o_en,0
+18785,Solita,Caquetá,0.8765,-75.6199,solita,depto_o_en,0
+18860,Valparaíso,Caquetá,1.1946,-75.7067,valparaiso,solo_depto,0
+19001,Popayán,Cauca,2.4596,-76.5994,popayan,sola,1
+19022,Almaguer,Cauca,1.9134,-76.8561,almaguer,depto_o_en,0
+19050,Argelia,Cauca,2.2574,-77.249,argelia,depto_o_en,1
+19075,Balboa,Cauca,2.041,-77.2158,balboa,depto_o_en,1
+19100,Bolívar,Cauca,1.8375,-76.9662,bolivar,solo_depto,0
+19110,Buenos Aires,Cauca,3.0154,-76.6422,buenos aires,depto_o_en,1
+19130,Cajibío,Cauca,2.6234,-76.5707,cajibio,sola,1
+19137,Caldono,Cauca,2.7981,-76.4843,caldono,sola,1
+19142,Caloto,Cauca,3.0345,-76.4089,caloto,sola,1
+19212,Corinto,Cauca,3.1739,-76.2619,corinto,depto_o_en,1
+19256,El Tambo,Cauca,2.4514,-76.8109,el tambo,depto_o_en,1
+19290,Florencia,Cauca,1.6825,-77.0725,florencia,solo_depto,0
+19300,Guachené,Cauca,3.1342,-76.3922,guachene,sola,1
+19318,Guapi,Cauca,2.5713,-77.888,guapi,sola,1
+19355,Inzá,Cauca,2.5492,-76.0635,inza,sola,1
+19364,Jambaló,Cauca,2.7778,-76.3239,jambalo,sola,1
+19392,La Sierra,Cauca,2.1794,-76.7633,la sierra,depto_o_en,0
+19397,La Vega,Cauca,2.0018,-76.7788,la vega,solo_depto,0
+19418,López de Micay,Cauca,2.8468,-77.2478,lopez de micay,sola,1
+19450,Mercaderes,Cauca,1.7892,-77.1643,mercaderes,depto_o_en,1
+19455,Miranda,Cauca,3.2547,-76.2287,miranda,depto_o_en,1
+19473,Morales,Cauca,2.7547,-76.6291,morales,depto_o_en,1
+19513,Padilla,Cauca,3.221,-76.3133,padilla,solo_depto,0
+19517,Páez,Cauca,2.6457,-75.9707,paez,depto_o_en,1
+19532,Patía,Cauca,2.1159,-76.9811,patia,sola,1
+19533,Piamonte,Cauca,1.1175,-76.3276,piamonte,depto_o_en,0
+19548,Piendamó,Cauca,2.6423,-76.5286,piendamo tunia|piendamo,sola,1
+19573,Puerto Tejada,Cauca,3.2333,-76.4177,puerto tejada,sola,1
+19585,Puracé,Cauca,2.3415,-76.4967,purace,depto_o_en,0
+19622,Rosas,Cauca,2.2609,-76.7403,rosas,depto_o_en,0
+19693,San Sebastián,Cauca,1.8385,-76.7695,san sebastian,depto_o_en,0
+19698,Santander de Quilichao,Cauca,3.015,-76.4851,santander de quilichao,sola,1
+19701,Santa Rosa,Cauca,1.7009,-76.5733,santa rosa,solo_depto,0
+19743,Silvia,Cauca,2.6119,-76.3798,silvia,depto_o_en,1
+19760,Sotará - Paispamba,Cauca,2.2532,-76.6134,sotara paispamba,depto_o_en,0
+19780,Suárez,Cauca,2.9598,-76.6936,suarez,depto_o_en,1
+19785,Sucre,Cauca,2.0382,-76.9263,sucre,solo_depto,0
+19807,Timbío,Cauca,2.3497,-76.6845,timbio,sola,1
+19809,Timbiquí,Cauca,2.7773,-77.6675,timbiqui,sola,1
+19821,Toribío,Cauca,2.953,-76.2703,toribio,sola,1
+19824,Totoró,Cauca,2.5103,-76.4036,totoro,sola,1
+19845,Villa Rica,Cauca,3.1776,-76.458,villa rica,depto_o_en,1
+20001,Valledupar,Cesar,10.4605,-73.2594,valledupar,depto_o_en,0
+20011,Aguachica,Cesar,8.3068,-73.614,aguachica,sola,1
+20013,Agustín Codazzi,Cesar,10.0405,-73.2384,agustin codazzi,depto_o_en,0
+20032,Astrea,Cesar,9.4981,-73.9758,astrea,depto_o_en,0
+20045,Becerril,Cesar,9.7044,-73.2787,becerril,depto_o_en,0
+20060,Bosconia,Cesar,9.9751,-73.8888,bosconia,depto_o_en,0
+20175,Chimichagua,Cesar,9.2587,-73.8133,chimichagua,depto_o_en,0
+20178,Chiriguaná,Cesar,9.3611,-73.5999,chiriguana,depto_o_en,0
+20228,Curumaní,Cesar,9.2017,-73.5408,curumani,sola,1
+20238,El Copey,Cesar,10.1499,-73.9627,el copey,depto_o_en,0
+20250,El Paso,Cesar,9.6685,-73.742,el paso,solo_depto,0
+20295,Gamarra,Cesar,8.3248,-73.7376,gamarra,depto_o_en,1
+20310,González,Cesar,8.3896,-73.38,gonzalez,depto_o_en,0
+20383,La Gloria,Cesar,8.6193,-73.8032,la gloria,depto_o_en,1
+20400,La Jagua de Ibirico,Cesar,9.5638,-73.3341,la jagua de ibirico,depto_o_en,0
+20443,Manaure Balcón del Cesar,Cesar,10.3908,-73.0295,manaure balcon del cesar,depto_o_en,0
+20517,Pailitas,Cesar,8.9594,-73.6258,pailitas,sola,1
+20550,Pelaya,Cesar,8.6895,-73.6667,pelaya,sola,1
+20570,Pueblo Bello,Cesar,10.4173,-73.5862,pueblo bello,depto_o_en,0
+20614,Río de Oro,Cesar,8.2923,-73.3864,rio de oro,depto_o_en,0
+20621,La Paz,Cesar,10.3876,-73.1714,la paz,solo_depto,0
+20710,San Alberto,Cesar,7.7611,-73.3939,san alberto,depto_o_en,1
+20750,San Diego,Cesar,10.333,-73.1812,san diego,depto_o_en,0
+20770,San Martín,Cesar,7.9999,-73.5109,san martin,solo_depto,0
+20787,Tamalameque,Cesar,8.8617,-73.8122,tamalameque,depto_o_en,0
+23001,Montería,Córdoba,8.7598,-75.8731,monteria,depto_o_en,0
+23068,Ayapel,Córdoba,8.3138,-75.146,ayapel,depto_o_en,0
+23079,Buenavista,Córdoba,8.2212,-75.4809,buenavista,solo_depto,0
+23090,Canalete,Córdoba,8.7869,-76.2415,canalete,depto_o_en,0
+23162,Cereté,Córdoba,8.8885,-75.7961,cerete,depto_o_en,0
+23168,Chimá,Córdoba,9.1497,-75.6269,chima,solo_depto,0
+23182,Chinú,Córdoba,9.1055,-75.3996,chinu,depto_o_en,0
+23189,Ciénaga de Oro,Córdoba,8.8758,-75.6208,cienaga de oro,depto_o_en,0
+23300,Cotorra,Córdoba,9.0372,-75.7992,cotorra,depto_o_en,0
+23350,La Apartada,Córdoba,8.0501,-75.336,la apartada,depto_o_en,0
+23417,Lorica,Córdoba,9.2408,-75.8161,lorica,depto_o_en,0
+23419,Los Córdobas,Córdoba,8.8921,-76.3552,los cordobas,depto_o_en,0
+23464,Momil,Córdoba,9.2407,-75.678,momil,depto_o_en,0
+23466,Montelíbano,Córdoba,7.9738,-75.4168,montelibano,sola,1
+23500,Moñitos,Córdoba,9.2452,-76.1291,monitos,depto_o_en,0
+23555,Planeta Rica,Córdoba,8.4082,-75.5832,planeta rica,depto_o_en,0
+23570,Pueblo Nuevo,Córdoba,8.5041,-75.508,pueblo nuevo,depto_o_en,0
+23574,Puerto Escondido,Córdoba,9.0054,-76.2604,puerto escondido,depto_o_en,0
+23580,Puerto Libertador,Córdoba,7.8889,-75.6718,puerto libertador,sola,1
+23586,Purísima de la Concepción,Córdoba,9.2393,-75.725,purisima de la concepcion,depto_o_en,0
+23660,Sahagún,Córdoba,8.943,-75.4458,sahagun,depto_o_en,0
+23670,San Andrés de Sotavento,Córdoba,9.1454,-75.5088,san andres de sotavento,depto_o_en,0
+23672,San Antero,Córdoba,9.3764,-75.7611,san antero,depto_o_en,0
+23675,San Bernardo del Viento,Córdoba,9.3525,-75.9551,san bernardo del viento,depto_o_en,0
+23678,San Carlos,Córdoba,8.7993,-75.6988,san carlos,solo_depto,0
+23682,San José de Uré,Córdoba,7.7873,-75.5335,san jose de ure,depto_o_en,0
+23686,San Pelayo,Córdoba,8.9584,-75.8356,san pelayo,depto_o_en,0
+23807,Tierralta,Córdoba,8.1706,-76.0598,tierralta,sola,1
+23815,Tuchín,Córdoba,9.1866,-75.554,tuchin,depto_o_en,0
+23855,Valencia,Córdoba,8.255,-76.1508,valencia,depto_o_en,0
+25001,Agua de Dios,Cundinamarca,4.3753,-74.6692,agua de dios,depto_o_en,0
+25019,Albán,Cundinamarca,4.878,-74.4383,alban,solo_depto,0
+25035,Anapoima,Cundinamarca,4.5627,-74.5287,anapoima,depto_o_en,0
+25040,Anolaima,Cundinamarca,4.7617,-74.4638,anolaima,depto_o_en,0
+25053,Arbeláez,Cundinamarca,4.2725,-74.4149,arbelaez,depto_o_en,0
+25086,Beltrán,Cundinamarca,4.8028,-74.7417,beltran,depto_o_en,0
+25095,Bituima,Cundinamarca,4.8722,-74.5396,bituima,depto_o_en,0
+25099,Bojacá,Cundinamarca,4.7372,-74.3446,bojaca,depto_o_en,0
+25120,Cabrera,Cundinamarca,3.9852,-74.4845,cabrera,solo_depto,0
+25123,Cachipay,Cundinamarca,4.731,-74.4357,cachipay,depto_o_en,0
+25126,Cajicá,Cundinamarca,4.92,-74.023,cajica,depto_o_en,0
+25148,Caparrapí,Cundinamarca,5.3476,-74.491,caparrapi,depto_o_en,0
+25151,Cáqueza,Cundinamarca,4.4041,-73.9465,caqueza,depto_o_en,0
+25154,Carmen de Carupa,Cundinamarca,5.3491,-73.9014,carmen de carupa,depto_o_en,0
+25168,Chaguaní,Cundinamarca,4.9489,-74.5935,chaguani,depto_o_en,0
+25175,Chía,Cundinamarca,4.8665,-74.05,chia,solo_depto,0
+25178,Chipaque,Cundinamarca,4.4427,-74.0449,chipaque,depto_o_en,0
+25181,Choachí,Cundinamarca,4.527,-73.9229,choachi,depto_o_en,0
+25183,Chocontá,Cundinamarca,5.1452,-73.6835,choconta,depto_o_en,0
+25200,Cogua,Cundinamarca,5.0618,-73.9785,cogua,depto_o_en,0
+25214,Cota,Cundinamarca,4.8126,-74.1026,cota,solo_depto,0
+25224,Cucunubá,Cundinamarca,5.2498,-73.7661,cucunuba,depto_o_en,0
+25245,El Colegio,Cundinamarca,4.578,-74.4423,el colegio,depto_o_en,0
+25258,El Peñón,Cundinamarca,5.2487,-74.2902,el penon,solo_depto,0
+25260,El Rosal,Cundinamarca,4.8506,-74.2631,el rosal,depto_o_en,0
+25269,Facatativá,Cundinamarca,4.8134,-74.3501,facatativa,depto_o_en,0
+25279,Fómeque,Cundinamarca,4.4855,-73.8925,fomeque,depto_o_en,0
+25281,Fosca,Cundinamarca,4.3391,-73.939,fosca,depto_o_en,0
+25286,Funza,Cundinamarca,4.7104,-74.2015,funza,depto_o_en,0
+25288,Fúquene,Cundinamarca,5.404,-73.7959,fuquene,depto_o_en,0
+25290,Fusagasugá,Cundinamarca,4.3367,-74.3754,fusagasuga,depto_o_en,0
+25293,Gachalá,Cundinamarca,4.6936,-73.5202,gachala,depto_o_en,0
+25295,Gachancipá,Cundinamarca,4.9909,-73.8735,gachancipa,depto_o_en,0
+25297,Gachetá,Cundinamarca,4.8164,-73.6364,gacheta,depto_o_en,0
+25299,Gama,Cundinamarca,4.7633,-73.611,gama,solo_depto,0
+25307,Girardot,Cundinamarca,4.3131,-74.7982,girardot,depto_o_en,0
+25312,Granada,Cundinamarca,4.5198,-74.3508,granada,solo_depto,0
+25317,Guachetá,Cundinamarca,5.3834,-73.687,guacheta,depto_o_en,0
+25320,Guaduas,Cundinamarca,5.0721,-74.6034,guaduas,depto_o_en,0
+25322,Guasca,Cundinamarca,4.8667,-73.8771,guasca,depto_o_en,0
+25324,Guataquí,Cundinamarca,4.5175,-74.7901,guataqui,depto_o_en,0
+25326,Guatavita,Cundinamarca,4.9352,-73.8329,guatavita,depto_o_en,0
+25328,Guayabal de Síquima,Cundinamarca,4.878,-74.4674,guayabal de siquima,depto_o_en,0
+25335,Guayabetal,Cundinamarca,4.2153,-73.8151,guayabetal,depto_o_en,0
+25339,Gutiérrez,Cundinamarca,4.2547,-74.003,gutierrez,depto_o_en,0
+25368,Jerusalén,Cundinamarca,4.5623,-74.6955,jerusalen,depto_o_en,0
+25372,Junín,Cundinamarca,4.7906,-73.663,junin,depto_o_en,0
+25377,La Calera,Cundinamarca,4.7211,-73.9682,la calera,depto_o_en,0
+25386,La Mesa,Cundinamarca,4.631,-74.4616,la mesa,depto_o_en,0
+25394,La Palma,Cundinamarca,5.3588,-74.391,la palma,depto_o_en,0
+25398,La Peña,Cundinamarca,5.1989,-74.3941,la pena,depto_o_en,0
+25402,La Vega,Cundinamarca,4.9978,-74.3369,la vega,solo_depto,0
+25407,Lenguazaque,Cundinamarca,5.3061,-73.7115,lenguazaque,depto_o_en,0
+25426,Machetá,Cundinamarca,5.0801,-73.6082,macheta,depto_o_en,0
+25430,Madrid,Cundinamarca,4.7328,-74.2659,madrid,depto_o_en,0
+25436,Manta,Cundinamarca,5.009,-73.5404,manta,depto_o_en,0
+25438,Medina,Cundinamarca,4.5063,-73.3484,medina,depto_o_en,0
+25473,Mosquera,Cundinamarca,4.7065,-74.2212,mosquera,solo_depto,0
+25483,Nariño,Cundinamarca,4.3998,-74.8247,narino,solo_depto,0
+25486,Nemocón,Cundinamarca,5.0687,-73.8779,nemocon,depto_o_en,0
+25488,Nilo,Cundinamarca,4.3058,-74.62,nilo,solo_depto,0
+25489,Nimaima,Cundinamarca,5.126,-74.386,nimaima,depto_o_en,0
+25491,Nocaima,Cundinamarca,5.0695,-74.3791,nocaima,depto_o_en,0
+25506,Venecia,Cundinamarca,4.0891,-74.4783,venecia,solo_depto,0
+25513,Pacho,Cundinamarca,5.1369,-74.1561,pacho,depto_o_en,0
+25518,Paime,Cundinamarca,5.3705,-74.1522,paime,depto_o_en,0
+25524,Pandi,Cundinamarca,4.1904,-74.4866,pandi,depto_o_en,0
+25530,Paratebueno,Cundinamarca,4.3748,-73.2128,paratebueno,depto_o_en,0
+25535,Pasca,Cundinamarca,4.309,-74.3023,pasca,depto_o_en,0
+25572,Puerto Salgar,Cundinamarca,5.4654,-74.6537,puerto salgar,depto_o_en,0
+25580,Pulí,Cundinamarca,4.682,-74.7144,puli,solo_depto,0
+25592,Quebradanegra,Cundinamarca,5.1181,-74.4801,quebradanegra,depto_o_en,0
+25594,Quetame,Cundinamarca,4.3299,-73.8632,quetame,depto_o_en,0
+25596,Quipile,Cundinamarca,4.7448,-74.5337,quipile,depto_o_en,0
+25599,Apulo,Cundinamarca,4.5203,-74.5939,apulo,depto_o_en,0
+25612,Ricaurte,Cundinamarca,4.2821,-74.7729,ricaurte,solo_depto,0
+25645,San Antonio del Tequendama,Cundinamarca,4.6161,-74.3514,san antonio del tequendama,depto_o_en,0
+25649,San Bernardo,Cundinamarca,4.1794,-74.423,san bernardo,solo_depto,0
+25653,San Cayetano,Cundinamarca,5.3329,-74.0248,san cayetano,solo_depto,0
+25658,San Francisco,Cundinamarca,4.9729,-74.2897,san francisco,solo_depto,0
+25662,San Juan de Rioseco,Cundinamarca,4.8476,-74.6219,san juan de rioseco,depto_o_en,0
+25718,Sasaima,Cundinamarca,4.9622,-74.4326,sasaima,depto_o_en,0
+25736,Sesquilé,Cundinamarca,5.0448,-73.7961,sesquile,depto_o_en,0
+25740,Sibaté,Cundinamarca,4.4926,-74.2579,sibate,depto_o_en,0
+25743,Silvania,Cundinamarca,4.382,-74.4055,silvania,depto_o_en,0
+25745,Simijaca,Cundinamarca,5.5052,-73.8507,simijaca,depto_o_en,0
+25754,Soacha,Cundinamarca,4.5793,-74.2155,soacha,depto_o_en,0
+25758,Sopó,Cundinamarca,4.9154,-73.9433,sopo,solo_depto,0
+25769,Subachoque,Cundinamarca,4.9291,-74.1728,subachoque,depto_o_en,0
+25772,Suesca,Cundinamarca,5.1035,-73.7982,suesca,depto_o_en,0
+25777,Supatá,Cundinamarca,5.0616,-74.2354,supata,depto_o_en,0
+25779,Susa,Cundinamarca,5.4553,-73.8139,susa,solo_depto,0
+25781,Sutatausa,Cundinamarca,5.2475,-73.8532,sutatausa,depto_o_en,0
+25785,Tabio,Cundinamarca,4.9168,-74.0965,tabio,depto_o_en,0
+25793,Tausa,Cundinamarca,5.1963,-73.8878,tausa,depto_o_en,0
+25797,Tena,Cundinamarca,4.6553,-74.3892,tena,solo_depto,0
+25799,Tenjo,Cundinamarca,4.872,-74.1437,tenjo,depto_o_en,0
+25805,Tibacuy,Cundinamarca,4.3486,-74.4527,tibacuy,depto_o_en,0
+25807,Tibirita,Cundinamarca,5.0523,-73.5045,tibirita,depto_o_en,0
+25815,Tocaima,Cundinamarca,4.4593,-74.6363,tocaima,depto_o_en,0
+25817,Tocancipá,Cundinamarca,4.9646,-73.9121,tocancipa,depto_o_en,0
+25823,Topaipí,Cundinamarca,5.3362,-74.3006,topaipi,depto_o_en,0
+25839,Ubalá,Cundinamarca,4.7476,-73.5315,ubala,depto_o_en,0
+25841,Ubaque,Cundinamarca,4.4838,-73.9335,ubaque,depto_o_en,0
+25843,Villa de San Diego de Ubaté,Cundinamarca,5.3075,-73.8144,villa de san diego de ubate|ubate,depto_o_en,0
+25845,Une,Cundinamarca,4.4024,-74.0252,une,solo_depto,0
+25851,Útica,Cundinamarca,5.1905,-74.4832,utica,depto_o_en,0
+25862,Vergara,Cundinamarca,5.1173,-74.3462,vergara,depto_o_en,0
+25867,Vianí,Cundinamarca,4.8752,-74.5613,viani,depto_o_en,0
+25871,Villagómez,Cundinamarca,5.273,-74.1951,villagomez,depto_o_en,0
+25873,Villapinzón,Cundinamarca,5.2164,-73.5957,villapinzon,depto_o_en,0
+25875,Villeta,Cundinamarca,5.0128,-74.4697,villeta,depto_o_en,0
+25878,Viotá,Cundinamarca,4.4394,-74.5231,viota,depto_o_en,0
+25885,Yacopí,Cundinamarca,5.4593,-74.3381,yacopi,depto_o_en,0
+25898,Zipacón,Cundinamarca,4.7599,-74.3796,zipacon,depto_o_en,0
+25899,Zipaquirá,Cundinamarca,5.0255,-73.9944,zipaquira,depto_o_en,0
+27001,Quibdó,Chocó,5.6822,-76.6381,quibdo,sola,1
+27006,Acandí,Chocó,8.5122,-77.28,acandi,depto_o_en,0
+27025,Alto Baudó,Chocó,5.5162,-76.9744,alto baudo,sola,1
+27050,Atrato,Chocó,5.5314,-76.6357,atrato,depto_o_en,0
+27073,Bagadó,Chocó,5.4097,-76.4161,bagado,depto_o_en,0
+27075,Bahía Solano,Chocó,6.2228,-77.4014,bahia solano,depto_o_en,0
+27077,Bajo Baudó,Chocó,4.9546,-77.3657,bajo baudo,sola,1
+27099,Bojayá,Chocó,6.5597,-76.8868,bojaya,sola,1
+27135,El Cantón del San Pablo,Chocó,5.3353,-76.7268,el canton del san pablo,depto_o_en,0
+27150,Carmen del Darién,Chocó,7.1583,-76.9708,carmen del darien,sola,1
+27160,Cértegui,Chocó,5.3714,-76.6076,certegui,depto_o_en,0
+27205,Condoto,Chocó,5.091,-76.6507,condoto,depto_o_en,0
+27245,El Carmen de Atrato,Chocó,5.8998,-76.1421,el carmen de atrato,depto_o_en,0
+27250,Litoral del San Juan,Chocó,4.2596,-77.3637,el litoral del san juan|litoral del san juan|litoral de san juan,sola,1
+27361,Istmina,Chocó,5.1539,-76.6852,istmina,sola,1
+27372,Juradó,Chocó,7.1036,-77.7628,jurado,depto_o_en,0
+27413,Lloró,Chocó,5.4979,-76.5451,lloro,depto_o_en,0
+27425,Medio Atrato,Chocó,5.9949,-76.783,medio atrato,depto_o_en,0
+27430,Medio Baudó,Chocó,5.1925,-76.9509,medio baudo,sola,1
+27450,Medio San Juan,Chocó,5.0983,-76.6944,medio san juan,sola,1
+27491,Nóvita,Chocó,4.9561,-76.6095,novita,sola,1
+27493,Nuevo Belén de Bajirá,Chocó,7.3719,-76.7173,nuevo belen de bajira,depto_o_en,0
+27495,Nuquí,Chocó,5.7098,-77.2655,nuqui,depto_o_en,0
+27580,Río Iró,Chocó,5.1863,-76.4729,rio iro,depto_o_en,0
+27600,Río Quito,Chocó,5.4837,-76.7407,rio quito,depto_o_en,0
+27615,Riosucio,Chocó,7.4367,-77.1132,riosucio,depto_o_en,1
+27660,San José del Palmar,Chocó,4.897,-76.2342,san jose del palmar,depto_o_en,0
+27745,Sipí,Chocó,4.6526,-76.6435,sipi,sola,1
+27787,Tadó,Chocó,5.2649,-76.5586,tado,sola,1
+27800,Unguía,Chocó,8.0441,-77.0925,unguia,depto_o_en,0
+27810,Unión Panamericana,Chocó,5.2811,-76.6301,union panamericana,depto_o_en,0
+41001,Neiva,Huila,2.9354,-75.2773,neiva,depto_o_en,0
+41006,Acevedo,Huila,1.8052,-75.8887,acevedo,depto_o_en,0
+41013,Agrado,Huila,2.2599,-75.772,agrado,depto_o_en,0
+41016,Aipe,Huila,3.224,-75.239,aipe,solo_depto,0
+41020,Algeciras,Huila,2.5217,-75.3154,algeciras,depto_o_en,1
+41026,Altamira,Huila,2.0638,-75.7885,altamira,depto_o_en,0
+41078,Baraya,Huila,3.1522,-75.0548,baraya,depto_o_en,0
+41132,Campoalegre,Huila,2.6868,-75.3257,campoalegre,depto_o_en,0
+41206,Colombia,Huila,3.3767,-74.8028,colombia,solo_depto,0
+41244,Elías,Huila,2.0129,-75.9383,elias,depto_o_en,0
+41298,Garzón,Huila,2.1965,-75.6271,garzon,depto_o_en,0
+41306,Gigante,Huila,2.384,-75.5477,gigante,depto_o_en,0
+41319,Guadalupe,Huila,2.0243,-75.7572,guadalupe,solo_depto,0
+41349,Hobo,Huila,2.5808,-75.4477,hobo,solo_depto,0
+41357,Íquira,Huila,2.6494,-75.6345,iquira,depto_o_en,0
+41359,Isnos,Huila,1.9295,-76.2176,isnos,depto_o_en,0
+41378,La Argentina,Huila,2.1985,-75.9798,la argentina,depto_o_en,0
+41396,La Plata,Huila,2.3893,-75.8913,la plata,solo_depto,0
+41483,Nátaga,Huila,2.5451,-75.8088,nataga,depto_o_en,0
+41503,Oporapa,Huila,2.0251,-75.9952,oporapa,depto_o_en,0
+41518,Paicol,Huila,2.4497,-75.7732,paicol,depto_o_en,0
+41524,Palermo,Huila,2.8896,-75.4353,palermo,depto_o_en,0
+41530,Palestina,Huila,1.7237,-76.1333,palestina,solo_depto,0
+41548,Pital,Huila,2.2666,-75.8045,pital,depto_o_en,0
+41551,Pitalito,Huila,1.8526,-76.0494,pitalito,depto_o_en,0
+41615,Rivera,Huila,2.7776,-75.2588,rivera,depto_o_en,0
+41660,Saladoblanco,Huila,1.9934,-76.0447,saladoblanco,depto_o_en,0
+41668,San Agustín,Huila,1.8811,-76.2704,san agustin,depto_o_en,0
+41676,Santa María,Huila,2.9396,-75.5862,santa maria,solo_depto,0
+41770,Suaza,Huila,1.9761,-75.7952,suaza,depto_o_en,0
+41791,Tarqui,Huila,2.1113,-75.824,tarqui,depto_o_en,0
+41797,Tesalia,Huila,2.4864,-75.7303,tesalia,depto_o_en,0
+41799,Tello,Huila,3.0675,-75.1388,tello,depto_o_en,0
+41801,Teruel,Huila,2.741,-75.567,teruel,depto_o_en,0
+41807,Timaná,Huila,1.9745,-75.9322,timana,depto_o_en,0
+41872,Villavieja,Huila,3.2188,-75.2172,villavieja,depto_o_en,0
+41885,Yaguará,Huila,2.6647,-75.518,yaguara,depto_o_en,0
+44001,Riohacha,La Guajira,11.5286,-72.9118,riohacha,depto_o_en,0
+44035,Albania,La Guajira,11.1516,-72.6123,albania,solo_depto,0
+44078,Barrancas,La Guajira,10.9587,-72.7936,barrancas,depto_o_en,0
+44090,Dibulla,La Guajira,11.2715,-73.3076,dibulla,depto_o_en,0
+44098,Distracción,La Guajira,10.8984,-72.8874,distraccion,depto_o_en,0
+44110,El Molino,La Guajira,10.6535,-72.9267,el molino,depto_o_en,0
+44279,Fonseca,La Guajira,10.8867,-72.8463,fonseca,depto_o_en,0
+44378,Hatonuevo,La Guajira,11.0689,-72.759,hatonuevo,depto_o_en,0
+44420,La Jagua del Pilar,La Guajira,10.5119,-73.0726,la jagua del pilar,depto_o_en,0
+44430,Maicao,La Guajira,11.3785,-72.2427,maicao,depto_o_en,0
+44560,Manaure,La Guajira,11.7738,-72.4387,manaure,depto_o_en,0
+44650,San Juan del Cesar,La Guajira,10.7695,-73.0006,san juan del cesar,depto_o_en,0
+44847,Uribia,La Guajira,11.7119,-72.2659,uribia,depto_o_en,0
+44855,Urumita,La Guajira,10.5602,-73.0125,urumita,depto_o_en,0
+44874,Villanueva,La Guajira,10.6088,-72.9776,villanueva,solo_depto,0
+47001,Santa Marta,Magdalena,11.2047,-74.1998,santa marta,depto_o_en,0
+47030,Algarrobo,Magdalena,10.1881,-74.0611,algarrobo,depto_o_en,0
+47053,Aracataca,Magdalena,10.5898,-74.1867,aracataca,depto_o_en,0
+47058,Ariguaní,Magdalena,9.847,-74.2365,ariguani,depto_o_en,0
+47161,Cerro de San Antonio,Magdalena,10.3255,-74.8685,cerro de san antonio,depto_o_en,0
+47170,Chivolo,Magdalena,10.0266,-74.6222,chivolo,depto_o_en,0
+47189,Ciénaga,Magdalena,11.0067,-74.2413,cienaga,depto_o_en,0
+47205,Concordia,Magdalena,10.2573,-74.833,concordia,solo_depto,0
+47245,El Banco,Magdalena,9.0085,-73.9744,el banco,depto_o_en,0
+47258,El Piñón,Magdalena,10.4028,-74.8231,el pinon,depto_o_en,0
+47268,El Retén,Magdalena,10.6105,-74.2684,el reten,depto_o_en,0
+47288,Fundación,Magdalena,10.5141,-74.1915,fundacion,depto_o_en,0
+47318,Guamal,Magdalena,9.1444,-74.2237,guamal,solo_depto,0
+47460,Nueva Granada,Magdalena,9.8019,-74.3918,nueva granada,solo_depto,0
+47541,Pedraza,Magdalena,10.1883,-74.9154,pedraza,depto_o_en,0
+47545,Pijiño del Carmen,Magdalena,9.3319,-74.459,pijino del carmen,depto_o_en,0
+47551,Pivijay,Magdalena,10.4607,-74.6133,pivijay,depto_o_en,0
+47555,Plato,Magdalena,9.7967,-74.7845,plato,depto_o_en,0
+47570,Puebloviejo,Magdalena,10.9948,-74.2825,puebloviejo,depto_o_en,0
+47605,Remolino,Magdalena,10.702,-74.7162,remolino,depto_o_en,0
+47660,Sabanas de San Ángel,Magdalena,10.0325,-74.2139,sabanas de san angel,depto_o_en,0
+47675,Salamina,Magdalena,10.4912,-74.7942,salamina,solo_depto,0
+47692,San Sebastián de Buenavista,Magdalena,9.2417,-74.3515,san sebastian de buenavista,depto_o_en,0
+47703,San Zenón,Magdalena,9.2451,-74.499,san zenon,depto_o_en,0
+47707,Santa Ana,Magdalena,9.3243,-74.5668,santa ana,solo_depto,0
+47720,Santa Bárbara de Pinto,Magdalena,9.4323,-74.7047,santa barbara de pinto,depto_o_en,0
+47745,Sitionuevo,Magdalena,10.7753,-74.72,sitionuevo,depto_o_en,0
+47798,Tenerife,Magdalena,9.8983,-74.8598,tenerife,depto_o_en,0
+47960,Zapayán,Magdalena,10.1683,-74.7169,zapayan,depto_o_en,0
+47980,Zona Bananera,Magdalena,10.763,-74.1401,zona bananera,depto_o_en,0
+50001,Villavicencio,Meta,4.1264,-73.6226,villavicencio,depto_o_en,0
+50006,Acacías,Meta,3.9904,-73.766,acacias,depto_o_en,0
+50110,Barranca de Upía,Meta,4.5662,-72.9611,barranca de upia,depto_o_en,0
+50124,Cabuyaro,Meta,4.2867,-72.7918,cabuyaro,depto_o_en,0
+50150,Castilla la Nueva,Meta,3.83,-73.6873,castilla la nueva,depto_o_en,0
+50223,Cubarral,Meta,3.7937,-73.838,cubarral,depto_o_en,0
+50226,Cumaral,Meta,4.27,-73.4871,cumaral,depto_o_en,0
+50245,El Calvario,Meta,4.3527,-73.7133,el calvario,depto_o_en,0
+50251,El Castillo,Meta,3.5639,-73.7942,el castillo,depto_o_en,0
+50270,El Dorado,Meta,3.74,-73.8353,el dorado,solo_depto,0
+50287,Fuente de Oro,Meta,3.4629,-73.6181,fuente de oro,depto_o_en,0
+50313,Granada,Meta,3.5471,-73.7058,granada,solo_depto,0
+50318,Guamal,Meta,3.8797,-73.7688,guamal,solo_depto,0
+50325,Mapiripán,Meta,2.8966,-72.1355,mapiripan,depto_o_en,0
+50330,Mesetas,Meta,3.3827,-74.0443,mesetas,depto_o_en,1
+50350,La Macarena,Meta,2.1771,-73.7866,la macarena,sola,1
+50370,Uribe,Meta,3.2396,-74.3515,uribe,depto_o_en,1
+50400,Lejanías,Meta,3.5251,-74.0235,lejanias,depto_o_en,0
+50450,Puerto Concordia,Meta,2.624,-72.7602,puerto concordia,depto_o_en,0
+50568,Puerto Gaitán,Meta,4.3149,-72.0876,puerto gaitan,depto_o_en,0
+50573,Puerto López,Meta,4.0935,-72.9573,puerto lopez,depto_o_en,0
+50577,Puerto Lleras,Meta,3.2721,-73.3739,puerto lleras,depto_o_en,0
+50590,Puerto Rico,Meta,2.9396,-73.2063,puerto rico,depto_o_en,1
+50606,Restrepo,Meta,4.2596,-73.5654,restrepo,solo_depto,0
+50680,San Carlos de Guaroa,Meta,3.7106,-73.2423,san carlos de guaroa,depto_o_en,0
+50683,San Juan de Arama,Meta,3.3737,-73.8758,san juan de arama,depto_o_en,0
+50686,San Juanito,Meta,4.4582,-73.6767,san juanito,depto_o_en,0
+50689,San Martín,Meta,3.7019,-73.6958,san martin,solo_depto,0
+50711,Vistahermosa,Meta,3.1256,-73.751,vistahermosa|vista hermosa,depto_o_en,1
+52001,Pasto,Nariño,1.2124,-77.2788,pasto,solo_depto,0
+52019,Albán,Nariño,1.475,-77.0807,alban,solo_depto,0
+52022,Aldana,Nariño,0.8824,-77.7006,aldana,depto_o_en,0
+52036,Ancuya,Nariño,1.2633,-77.5145,ancuya,depto_o_en,0
+52051,Arboleda,Nariño,1.5034,-77.1355,arboleda,depto_o_en,0
+52079,Barbacoas,Nariño,1.6717,-78.1376,barbacoas,sola,1
+52083,Belén,Nariño,1.5957,-77.0156,belen,solo_depto,0
+52110,Buesaco,Nariño,1.3815,-77.1565,buesaco,depto_o_en,0
+52203,Colón,Nariño,1.6439,-77.0198,colon,solo_depto,0
+52207,Consacá,Nariño,1.2079,-77.4661,consaca,depto_o_en,0
+52210,Contadero,Nariño,0.9105,-77.5494,contadero,depto_o_en,0
+52215,Córdoba,Nariño,0.8546,-77.5179,cordoba,solo_depto,0
+52224,Cuaspud Carlosama,Nariño,0.863,-77.7289,cuaspud carlosama,depto_o_en,0
+52227,Cumbal,Nariño,0.9064,-77.7925,cumbal,depto_o_en,0
+52233,Cumbitara,Nariño,1.6472,-77.5786,cumbitara,sola,1
+52240,Chachagüí,Nariño,1.3605,-77.2819,chachagui,depto_o_en,0
+52250,El Charco,Nariño,2.4797,-78.1102,el charco,depto_o_en,0
+52254,El Peñol,Nariño,1.4536,-77.4385,el penol,depto_o_en,1
+52256,El Rosario,Nariño,1.7453,-77.3342,el rosario,depto_o_en,1
+52258,El Tablón de Gómez,Nariño,1.4273,-77.0971,el tablon de gomez,depto_o_en,0
+52260,El Tambo,Nariño,1.4079,-77.3908,el tambo,solo_depto,0
+52287,Funes,Nariño,1.0012,-77.4489,funes,depto_o_en,0
+52317,Guachucal,Nariño,0.9597,-77.7316,guachucal,depto_o_en,0
+52320,Guaitarilla,Nariño,1.1296,-77.5498,guaitarilla,depto_o_en,0
+52323,Gualmatán,Nariño,0.9197,-77.5687,gualmatan,depto_o_en,0
+52352,Iles,Nariño,0.9695,-77.5212,iles,solo_depto,0
+52354,Imués,Nariño,1.0551,-77.4963,imues,depto_o_en,0
+52356,Ipiales,Nariño,0.8277,-77.6464,ipiales,depto_o_en,0
+52378,La Cruz,Nariño,1.6013,-76.9705,la cruz,solo_depto,0
+52381,La Florida,Nariño,1.2975,-77.4029,la florida,depto_o_en,0
+52385,La Llanada,Nariño,1.4729,-77.5809,la llanada,depto_o_en,0
+52390,La Tola,Nariño,2.399,-78.1897,la tola,depto_o_en,0
+52399,La Unión,Nariño,1.6002,-77.1313,la union,solo_depto,0
+52405,Leiva,Nariño,1.9345,-77.3061,leiva,depto_o_en,1
+52411,Linares,Nariño,1.3508,-77.524,linares,depto_o_en,0
+52418,Los Andes,Nariño,1.4946,-77.5213,los andes,depto_o_en,1
+52427,Magüí,Nariño,1.7656,-78.1829,magui|magui payan,sola,1
+52435,Mallama,Nariño,1.141,-77.8645,mallama,depto_o_en,0
+52473,Mosquera,Nariño,2.5071,-78.453,mosquera,solo_depto,0
+52480,Nariño,Nariño,1.289,-77.358,narino,solo_depto,0
+52490,Olaya Herrera,Nariño,2.3475,-78.3258,olaya herrera,depto_o_en,0
+52506,Ospina,Nariño,1.0584,-77.5661,ospina,depto_o_en,0
+52520,Francisco Pizarro,Nariño,2.0406,-78.6584,francisco pizarro,depto_o_en,0
+52540,Policarpa,Nariño,1.6272,-77.4587,policarpa,sola,1
+52560,Potosí,Nariño,0.8066,-77.573,potosi,depto_o_en,0
+52565,Providencia,Nariño,1.2378,-77.5968,providencia,solo_depto,0
+52573,Puerres,Nariño,0.8851,-77.5042,puerres,depto_o_en,0
+52585,Pupiales,Nariño,0.8704,-77.636,pupiales,depto_o_en,0
+52612,Ricaurte,Nariño,1.2125,-77.9952,ricaurte,depto_o_en,1
+52621,Roberto Payán,Nariño,1.6975,-78.2457,roberto payan,sola,1
+52678,Samaniego,Nariño,1.3354,-77.5943,samaniego,depto_o_en,1
+52683,Sandoná,Nariño,1.2834,-77.4731,sandona,depto_o_en,0
+52685,San Bernardo,Nariño,1.5138,-77.0475,san bernardo,solo_depto,0
+52687,San Lorenzo,Nariño,1.5034,-77.2154,san lorenzo,depto_o_en,0
+52693,San Pablo,Nariño,1.6694,-77.014,san pablo,solo_depto,0
+52694,San Pedro de Cartago,Nariño,1.5516,-77.1194,san pedro de cartago,depto_o_en,0
+52696,Santa Bárbara,Nariño,2.4497,-77.9799,santa barbara,solo_depto,0
+52699,Santacruz,Nariño,1.2226,-77.677,santacruz,depto_o_en,0
+52720,Sapuyes,Nariño,1.0375,-77.6203,sapuyes,depto_o_en,0
+52786,Taminango,Nariño,1.5704,-77.2808,taminango,depto_o_en,0
+52788,Tangua,Nariño,1.0948,-77.3937,tangua,depto_o_en,0
+52835,Tumaco,Nariño,1.8074,-78.7641,san andres de tumaco|tumaco,sola,1
+52838,Túquerres,Nariño,1.085,-77.6167,tuquerres,depto_o_en,0
+52885,Yacuanquer,Nariño,1.1159,-77.4002,yacuanquer,depto_o_en,0
+54001,Cúcuta,Norte de Santander,7.9057,-72.5082,san jose de cucuta|cucuta,sola,1
+54003,Ábrego,Norte de Santander,8.0816,-73.2217,abrego,depto_o_en,1
+54051,Arboledas,Norte de Santander,7.643,-72.799,arboledas,depto_o_en,0
+54099,Bochalema,Norte de Santander,7.6122,-72.647,bochalema,depto_o_en,0
+54109,Bucarasica,Norte de Santander,8.0413,-72.8682,bucarasica,depto_o_en,0
+54125,Cácota,Norte de Santander,7.2687,-72.6421,cacota,depto_o_en,0
+54128,Cáchira,Norte de Santander,7.7412,-73.049,cachira,depto_o_en,0
+54172,Chinácota,Norte de Santander,7.6031,-72.6012,chinacota,depto_o_en,0
+54174,Chitagá,Norte de Santander,7.1382,-72.6655,chitaga,depto_o_en,0
+54206,Convención,Norte de Santander,8.4704,-73.3372,convencion,depto_o_en,1
+54223,Cucutilla,Norte de Santander,7.5396,-72.7728,cucutilla,depto_o_en,0
+54239,Durania,Norte de Santander,7.7148,-72.6585,durania,depto_o_en,0
+54245,El Carmen,Norte de Santander,8.5106,-73.4467,el carmen,depto_o_en,1
+54250,El Tarra,Norte de Santander,8.5743,-73.0961,el tarra,sola,1
+54261,El Zulia,Norte de Santander,7.9386,-72.6047,el zulia,depto_o_en,0
+54313,Gramalote,Norte de Santander,7.9169,-72.7872,gramalote,depto_o_en,0
+54344,Hacarí,Norte de Santander,8.3215,-73.146,hacari,sola,1
+54347,Herrán,Norte de Santander,7.5065,-72.4835,herran,depto_o_en,0
+54377,Labateca,Norte de Santander,7.2984,-72.496,labateca,depto_o_en,0
+54385,La Esperanza,Norte de Santander,7.6398,-73.3281,la esperanza,solo_depto,0
+54398,La Playa,Norte de Santander,8.2112,-73.24,la playa,depto_o_en,1
+54405,Los Patios,Norte de Santander,7.8332,-72.5056,los patios,depto_o_en,0
+54418,Lourdes,Norte de Santander,7.9456,-72.8324,lourdes,depto_o_en,0
+54480,Mutiscua,Norte de Santander,7.3005,-72.7472,mutiscua,depto_o_en,0
+54498,Ocaña,Norte de Santander,8.2486,-73.3561,ocana,sola,1
+54518,Pamplona,Norte de Santander,7.3728,-72.6477,pamplona,depto_o_en,0
+54520,Pamplonita,Norte de Santander,7.4367,-72.6391,pamplonita,depto_o_en,0
+54553,Puerto Santander,Norte de Santander,8.36,-72.4114,puerto santander,depto_o_en,1
+54599,Ragonvalia,Norte de Santander,7.5779,-72.4767,ragonvalia,depto_o_en,0
+54660,Salazar,Norte de Santander,7.7737,-72.8131,salazar,depto_o_en,0
+54670,San Calixto,Norte de Santander,8.4021,-73.2086,san calixto,sola,1
+54673,San Cayetano,Norte de Santander,7.8757,-72.6255,san cayetano,solo_depto,0
+54680,Santiago,Norte de Santander,7.8659,-72.7162,santiago,solo_depto,0
+54720,Sardinata,Norte de Santander,8.0821,-72.8006,sardinata,sola,1
+54743,Silos,Norte de Santander,7.2047,-72.7571,silos,depto_o_en,0
+54800,Teorama,Norte de Santander,8.4381,-73.2871,teorama,sola,1
+54810,Tibú,Norte de Santander,8.6399,-72.7345,tibu,sola,1
+54820,Toledo,Norte de Santander,7.3077,-72.4819,toledo,depto_o_en,1
+54871,Villa Caro,Norte de Santander,7.9142,-72.9736,villa caro,depto_o_en,0
+54874,Villa del Rosario,Norte de Santander,7.8477,-72.4698,villa del rosario,depto_o_en,0
+63001,Armenia,Quindío,4.536,-75.6808,armenia,solo_depto,0
+63111,Buenavista,Quindío,4.36,-75.7396,buenavista,solo_depto,0
+63130,Calarcá,Quindío,4.521,-75.6461,calarca,depto_o_en,0
+63190,Circasia,Quindío,4.6178,-75.6365,circasia,depto_o_en,0
+63212,Córdoba,Quindío,4.3925,-75.6879,cordoba,solo_depto,0
+63272,Filandia,Quindío,4.6743,-75.6584,filandia,depto_o_en,0
+63302,Génova,Quindío,4.2066,-75.7904,genova,depto_o_en,0
+63401,La Tebaida,Quindío,4.4538,-75.7869,la tebaida,depto_o_en,0
+63470,Montenegro,Quindío,4.5651,-75.7498,montenegro,depto_o_en,0
+63548,Pijao,Quindío,4.335,-75.7033,pijao,depto_o_en,0
+63594,Quimbaya,Quindío,4.6244,-75.7651,quimbaya,depto_o_en,0
+63690,Salento,Quindío,4.6372,-75.5708,salento,depto_o_en,0
+66001,Pereira,Risaralda,4.805,-75.7197,pereira,depto_o_en,0
+66045,Apía,Risaralda,5.1065,-75.9424,apia,solo_depto,0
+66075,Balboa,Risaralda,4.9491,-75.9587,balboa,solo_depto,0
+66088,Belén de Umbría,Risaralda,5.2008,-75.8683,belen de umbria,depto_o_en,0
+66170,Dosquebradas,Risaralda,4.8331,-75.6754,dosquebradas,depto_o_en,0
+66318,Guática,Risaralda,5.3154,-75.799,guatica,depto_o_en,0
+66383,La Celia,Risaralda,5.0028,-76.0032,la celia,solo_depto,0
+66400,La Virginia,Risaralda,4.8966,-75.8804,la virginia,solo_depto,0
+66440,Marsella,Risaralda,4.9358,-75.7388,marsella,solo_depto,0
+66456,Mistrató,Risaralda,5.297,-75.8829,mistrato,depto_o_en,0
+66572,Pueblo Rico,Risaralda,5.222,-76.0308,pueblo rico,depto_o_en,0
+66594,Quinchía,Risaralda,5.3405,-75.7304,quinchia,depto_o_en,0
+66682,Santa Rosa de Cabal,Risaralda,4.8763,-75.6233,santa rosa de cabal,depto_o_en,0
+66687,Santuario,Risaralda,5.0749,-75.9646,santuario,depto_o_en,0
+68001,Bucaramanga,Santander,7.1165,-73.1326,bucaramanga,depto_o_en,0
+68013,Aguada,Santander,6.1624,-73.5231,aguada,depto_o_en,0
+68020,Albania,Santander,5.7592,-73.9134,albania,solo_depto,0
+68051,Aratoca,Santander,6.6944,-73.0179,aratoca,depto_o_en,0
+68077,Barbosa,Santander,5.9325,-73.616,barbosa,solo_depto,0
+68079,Barichara,Santander,6.6341,-73.223,barichara,depto_o_en,0
+68081,Barrancabermeja,Santander,7.0649,-73.8492,barrancabermeja,depto_o_en,0
+68092,Betulia,Santander,6.8995,-73.2837,betulia,solo_depto,0
+68101,Bolívar,Santander,5.989,-73.7713,bolivar,solo_depto,0
+68121,Cabrera,Santander,6.5921,-73.2465,cabrera,solo_depto,0
+68132,California,Santander,7.348,-72.9465,california,depto_o_en,0
+68147,Capitanejo,Santander,6.5274,-72.6954,capitanejo,depto_o_en,0
+68152,Carcasí,Santander,6.629,-72.6271,carcasi,depto_o_en,0
+68160,Cepitá,Santander,6.7535,-72.9735,cepita,depto_o_en,0
+68162,Cerrito,Santander,6.8404,-72.6949,cerrito,depto_o_en,0
+68167,Charalá,Santander,6.2843,-73.1469,charala,depto_o_en,0
+68169,Charta,Santander,7.2808,-72.9688,charta,depto_o_en,0
+68176,Chima,Santander,6.3443,-73.3737,chima,solo_depto,0
+68179,Chipatá,Santander,6.0625,-73.6371,chipata,depto_o_en,0
+68190,Cimitarra,Santander,6.3209,-73.953,cimitarra,depto_o_en,0
+68207,Concepción,Santander,6.7689,-72.6946,concepcion,solo_depto,0
+68209,Confines,Santander,6.3573,-73.2406,confines,depto_o_en,0
+68211,Contratación,Santander,6.2906,-73.4744,contratacion,depto_o_en,0
+68217,Coromoro,Santander,6.295,-73.0408,coromoro,depto_o_en,0
+68229,Curití,Santander,6.6051,-73.0694,curiti,depto_o_en,0
+68235,El Carmen de Chucurí,Santander,6.7,-73.5107,el carmen de chucuri,depto_o_en,0
+68245,El Guacamayo,Santander,6.2451,-73.4969,el guacamayo,depto_o_en,0
+68250,El Peñón,Santander,6.0554,-73.8155,el penon,solo_depto,0
+68255,El Playón,Santander,7.4707,-73.2029,el playon,depto_o_en,0
+68264,Encino,Santander,6.1374,-73.0987,encino,depto_o_en,0
+68266,Enciso,Santander,6.668,-72.6996,enciso,depto_o_en,0
+68271,Florián,Santander,5.8047,-73.9714,florian,depto_o_en,0
+68276,Floridablanca,Santander,7.0723,-73.0991,floridablanca,depto_o_en,0
+68296,Galán,Santander,6.6384,-73.2878,galan,depto_o_en,0
+68298,Gámbita,Santander,5.946,-73.3442,gambita,depto_o_en,0
+68307,Girón,Santander,7.0704,-73.1668,giron,depto_o_en,0
+68318,Guaca,Santander,6.8766,-72.8563,guaca,depto_o_en,0
+68320,Guadalupe,Santander,6.2458,-73.4193,guadalupe,solo_depto,0
+68322,Guapotá,Santander,6.3086,-73.3207,guapota,depto_o_en,0
+68324,Guavatá,Santander,5.9543,-73.7009,guavata,depto_o_en,0
+68327,Güepsa,Santander,6.025,-73.5751,guepsa,depto_o_en,0
+68344,Hato,Santander,6.544,-73.3084,hato,solo_depto,0
+68368,Jesús María,Santander,5.8765,-73.7834,jesus maria,depto_o_en,0
+68370,Jordán,Santander,6.7327,-73.0961,jordan,depto_o_en,0
+68377,La Belleza,Santander,5.8593,-73.9655,la belleza,depto_o_en,0
+68385,Landázuri,Santander,6.2188,-73.8114,landazuri,depto_o_en,0
+68397,La Paz,Santander,6.1785,-73.5896,la paz,solo_depto,0
+68406,Lebrija,Santander,7.1134,-73.2195,lebrija,depto_o_en,0
+68418,Los Santos,Santander,6.7552,-73.1027,los santos,depto_o_en,0
+68425,Macaravita,Santander,6.5066,-72.5931,macaravita,depto_o_en,0
+68432,Málaga,Santander,6.7031,-72.7321,malaga,depto_o_en,0
+68444,Matanza,Santander,7.3232,-73.0156,matanza,depto_o_en,0
+68464,Mogotes,Santander,6.4752,-72.9698,mogotes,depto_o_en,0
+68468,Molagavita,Santander,6.6743,-72.8092,molagavita,depto_o_en,0
+68498,Ocamonte,Santander,6.34,-73.1226,ocamonte,depto_o_en,0
+68500,Oiba,Santander,6.2652,-73.2998,oiba,solo_depto,0
+68502,Onzaga,Santander,6.3441,-72.8168,onzaga,depto_o_en,0
+68522,Palmar,Santander,6.5378,-73.2911,palmar,depto_o_en,0
+68524,Palmas del Socorro,Santander,6.4061,-73.2878,palmas del socorro,depto_o_en,0
+68533,Páramo,Santander,6.4168,-73.1702,paramo,depto_o_en,0
+68547,Piedecuesta,Santander,6.9972,-73.0548,piedecuesta,depto_o_en,0
+68549,Pinchote,Santander,6.5316,-73.1742,pinchote,depto_o_en,0
+68572,Puente Nacional,Santander,5.8784,-73.6776,puente nacional,depto_o_en,0
+68573,Puerto Parra,Santander,6.6508,-74.0561,puerto parra,depto_o_en,0
+68575,Puerto Wilches,Santander,7.3441,-73.8999,puerto wilches,depto_o_en,0
+68615,Rionegro,Santander,7.265,-73.1502,rionegro,solo_depto,0
+68655,Sabana de Torres,Santander,7.3919,-73.4991,sabana de torres,depto_o_en,0
+68669,San Andrés,Santander,6.8115,-72.8489,san andres,solo_depto,0
+68673,San Benito,Santander,6.1267,-73.5091,san benito,depto_o_en,0
+68679,San Gil,Santander,6.552,-73.1348,san gil,depto_o_en,0
+68682,San Joaquín,Santander,6.4275,-72.8676,san joaquin,depto_o_en,0
+68684,San José de Miranda,Santander,6.659,-72.7336,san jose de miranda,depto_o_en,0
+68686,San Miguel,Santander,6.5753,-72.6441,san miguel,solo_depto,0
+68689,San Vicente de Chucurí,Santander,6.8804,-73.411,san vicente de chucuri,depto_o_en,0
+68705,Santa Bárbara,Santander,6.991,-72.9074,santa barbara,solo_depto,0
+68720,Santa Helena del Opón,Santander,6.3396,-73.6167,santa helena del opon,depto_o_en,0
+68745,Simacota,Santander,6.4435,-73.3374,simacota,depto_o_en,0
+68755,Socorro,Santander,6.4639,-73.2612,socorro,depto_o_en,0
+68770,Suaita,Santander,6.1013,-73.4416,suaita,depto_o_en,0
+68773,Sucre,Santander,5.9187,-73.791,sucre,solo_depto,0
+68780,Suratá,Santander,7.3666,-72.9842,surata,depto_o_en,0
+68820,Tona,Santander,7.2014,-72.967,tona,solo_depto,0
+68855,Valle de San José,Santander,6.448,-73.1435,valle de san jose,depto_o_en,0
+68861,Vélez,Santander,6.0093,-73.6724,velez,depto_o_en,0
+68867,Vetas,Santander,7.3098,-72.871,vetas,depto_o_en,0
+68872,Villanueva,Santander,6.6701,-73.1743,villanueva,solo_depto,0
+68895,Zapatoca,Santander,6.8144,-73.268,zapatoca,depto_o_en,0
+70001,Sincelejo,Sucre,9.3023,-75.3954,sincelejo,depto_o_en,0
+70110,Buenavista,Sucre,9.3198,-74.9728,buenavista,solo_depto,0
+70124,Caimito,Sucre,8.7893,-75.1171,caimito,depto_o_en,0
+70204,Colosó,Sucre,9.4942,-75.3533,coloso,depto_o_en,0
+70215,Corozal,Sucre,9.3187,-75.293,corozal,depto_o_en,0
+70221,Coveñas,Sucre,9.4028,-75.6802,covenas,depto_o_en,0
+70230,Chalán,Sucre,9.5454,-75.3127,chalan,depto_o_en,0
+70233,El Roble,Sucre,9.1006,-75.1984,el roble,depto_o_en,0
+70235,Galeras,Sucre,9.1604,-75.0496,galeras,depto_o_en,0
+70265,Guaranda,Sucre,8.4686,-74.5377,guaranda,depto_o_en,0
+70400,La Unión,Sucre,8.854,-75.2761,la union,solo_depto,0
+70418,Los Palmitos,Sucre,9.3803,-75.2687,los palmitos,depto_o_en,0
+70429,Majagual,Sucre,8.5412,-74.6281,majagual,depto_o_en,0
+70473,Morroa,Sucre,9.3314,-75.3059,morroa,depto_o_en,0
+70508,Ovejas,Sucre,9.5272,-75.229,ovejas,depto_o_en,0
+70523,Palmito,Sucre,9.3332,-75.5413,palmito,depto_o_en,0
+70670,Sampués,Sucre,9.1832,-75.3802,sampues,depto_o_en,0
+70678,San Benito Abad,Sucre,8.9301,-75.0311,san benito abad,depto_o_en,0
+70702,San Juan de Betulia,Sucre,9.2731,-75.2436,san juan de betulia,depto_o_en,0
+70708,San Marcos,Sucre,8.6618,-75.1338,san marcos,depto_o_en,0
+70713,San Onofre,Sucre,9.737,-75.5224,san onofre,depto_o_en,0
+70717,San Pedro,Sucre,9.3963,-75.0636,san pedro,solo_depto,0
+70742,San Luis de Sincé,Sucre,9.2443,-75.146,san luis de since,depto_o_en,0
+70771,Sucre,Sucre,8.8117,-74.7232,sucre,solo_depto,0
+70820,Santiago de Tolú,Sucre,9.5254,-75.5811,santiago de tolu,depto_o_en,0
+70823,San José de Toluviejo,Sucre,9.4518,-75.4408,san jose de toluviejo,depto_o_en,0
+73001,Ibagué,Tolima,4.4322,-75.1942,ibague,depto_o_en,0
+73024,Alpujarra,Tolima,3.3915,-74.9329,alpujarra,depto_o_en,0
+73026,Alvarado,Tolima,4.5674,-74.9534,alvarado,depto_o_en,0
+73030,Ambalema,Tolima,4.7827,-74.7644,ambalema,depto_o_en,0
+73043,Anzoátegui,Tolima,4.6318,-75.0938,anzoategui,depto_o_en,0
+73055,Armero,Tolima,5.0307,-74.8844,armero,depto_o_en,0
+73067,Ataco,Tolima,3.5906,-75.3825,ataco,depto_o_en,1
+73124,Cajamarca,Tolima,4.4388,-75.432,cajamarca,depto_o_en,0
+73148,Carmen de Apicalá,Tolima,4.1523,-74.7176,carmen de apicala,depto_o_en,0
+73152,Casabianca,Tolima,5.0785,-75.121,casabianca,depto_o_en,0
+73168,Chaparral,Tolima,3.7229,-75.4808,chaparral,depto_o_en,1
+73200,Coello,Tolima,4.2873,-74.8985,coello,depto_o_en,0
+73217,Coyaima,Tolima,3.798,-75.1939,coyaima,depto_o_en,0
+73226,Cunday,Tolima,4.0593,-74.6922,cunday,depto_o_en,0
+73236,Dolores,Tolima,3.5391,-74.8968,dolores,depto_o_en,0
+73268,Espinal,Tolima,4.1513,-74.8854,espinal,depto_o_en,0
+73270,Falan,Tolima,5.1231,-74.953,falan,depto_o_en,0
+73275,Flandes,Tolima,4.2764,-74.8188,flandes,depto_o_en,0
+73283,Fresno,Tolima,5.1536,-75.0357,fresno,depto_o_en,0
+73319,Guamo,Tolima,4.031,-74.9681,guamo,depto_o_en,0
+73347,Herveo,Tolima,5.0802,-75.1772,herveo,depto_o_en,0
+73349,Honda,Tolima,5.2118,-74.757,honda,depto_o_en,0
+73352,Icononzo,Tolima,4.1765,-74.532,icononzo,depto_o_en,0
+73408,Lérida,Tolima,4.862,-74.9107,lerida,depto_o_en,0
+73411,Líbano,Tolima,4.9204,-75.062,libano,solo_depto,0
+73443,San Sebastián de Mariquita,Tolima,5.1997,-74.8893,san sebastian de mariquita|mariquita,depto_o_en,0
+73449,Melgar,Tolima,4.2037,-74.6413,melgar,depto_o_en,0
+73461,Murillo,Tolima,4.8743,-75.171,murillo,depto_o_en,0
+73483,Natagaima,Tolima,3.6243,-75.0932,natagaima,depto_o_en,0
+73504,Ortega,Tolima,3.9349,-75.2226,ortega,depto_o_en,0
+73520,Palocabildo,Tolima,5.1209,-75.0222,palocabildo,depto_o_en,0
+73547,Piedras,Tolima,4.544,-74.8781,piedras,depto_o_en,0
+73555,Planadas,Tolima,3.1979,-75.6442,planadas,sola,1
+73563,Prado,Tolima,3.7509,-74.9274,prado,depto_o_en,0
+73585,Purificación,Tolima,3.8572,-74.9356,purificacion,depto_o_en,0
+73616,Rioblanco,Tolima,3.5299,-75.6441,rioblanco,sola,1
+73622,Roncesvalles,Tolima,4.0116,-75.606,roncesvalles,depto_o_en,0
+73624,Rovira,Tolima,4.239,-75.2406,rovira,depto_o_en,0
+73671,Saldaña,Tolima,3.9298,-75.0169,saldana,depto_o_en,0
+73675,San Antonio,Tolima,3.9141,-75.4801,san antonio,depto_o_en,0
+73678,San Luis,Tolima,4.1337,-75.0958,san luis,solo_depto,0
+73686,Santa Isabel,Tolima,4.7136,-75.0979,santa isabel,depto_o_en,0
+73770,Suárez,Tolima,4.0489,-74.8319,suarez,solo_depto,0
+73854,Valle de San Juan,Tolima,4.1975,-75.1157,valle de san juan,depto_o_en,0
+73861,Venadillo,Tolima,4.7179,-74.9293,venadillo,depto_o_en,0
+73870,Villahermosa,Tolima,5.0305,-75.1177,villahermosa,depto_o_en,0
+73873,Villarrica,Tolima,3.9369,-74.6003,villarrica,depto_o_en,0
+76001,Cali,Valle del Cauca,3.4137,-76.5213,santiago de cali|cali,sola,1
+76020,Alcalá,Valle del Cauca,4.675,-75.7798,alcala,depto_o_en,0
+76036,Andalucía,Valle del Cauca,4.1717,-76.1679,andalucia,depto_o_en,0
+76041,Ansermanuevo,Valle del Cauca,4.795,-75.992,ansermanuevo,depto_o_en,0
+76054,Argelia,Valle del Cauca,4.7269,-76.1199,argelia,solo_depto,0
+76100,Bolívar,Valle del Cauca,4.3378,-76.1836,bolivar,solo_depto,0
+76109,Buenaventura,Valle del Cauca,3.8757,-77.0107,buenaventura,sola,1
+76111,Guadalajara de Buga,Valle del Cauca,3.9007,-76.299,guadalajara de buga,depto_o_en,0
+76113,Bugalagrande,Valle del Cauca,4.2084,-76.1568,bugalagrande,depto_o_en,0
+76122,Caicedonia,Valle del Cauca,4.3348,-75.8306,caicedonia,depto_o_en,0
+76126,Calima,Valle del Cauca,3.9337,-76.4841,calima,depto_o_en,0
+76130,Candelaria,Valle del Cauca,3.4084,-76.3465,candelaria,solo_depto,0
+76147,Cartago,Valle del Cauca,4.7422,-75.9244,cartago,depto_o_en,0
+76233,Dagua,Valle del Cauca,3.6573,-76.6889,dagua,sola,1
+76243,El Águila,Valle del Cauca,4.9061,-76.0428,el aguila,depto_o_en,0
+76246,El Cairo,Valle del Cauca,4.7609,-76.2216,el cairo,depto_o_en,0
+76248,El Cerrito,Valle del Cauca,3.6842,-76.312,el cerrito,depto_o_en,0
+76250,El Dovio,Valle del Cauca,4.5105,-76.2371,el dovio,depto_o_en,0
+76275,Florida,Valle del Cauca,3.3241,-76.2342,florida,depto_o_en,1
+76306,Ginebra,Valle del Cauca,3.7242,-76.2681,ginebra,depto_o_en,0
+76318,Guacarí,Valle del Cauca,3.7618,-76.3309,guacari,depto_o_en,0
+76364,Jamundí,Valle del Cauca,3.2588,-76.5385,jamundi,sola,1
+76377,La Cumbre,Valle del Cauca,3.6493,-76.568,la cumbre,depto_o_en,0
+76400,La Unión,Valle del Cauca,4.5339,-76.0997,la union,solo_depto,0
+76403,La Victoria,Valle del Cauca,4.5236,-76.0365,la victoria,solo_depto,0
+76497,Obando,Valle del Cauca,4.5757,-75.9747,obando,depto_o_en,0
+76520,Palmira,Valle del Cauca,3.5315,-76.2988,palmira,depto_o_en,0
+76563,Pradera,Valle del Cauca,3.4198,-76.2418,pradera,depto_o_en,1
+76606,Restrepo,Valle del Cauca,3.8214,-76.5233,restrepo,solo_depto,0
+76616,Riofrío,Valle del Cauca,4.1569,-76.2883,riofrio,depto_o_en,0
+76622,Roldanillo,Valle del Cauca,4.4136,-76.1523,roldanillo,depto_o_en,0
+76670,San Pedro,Valle del Cauca,3.9951,-76.2287,san pedro,solo_depto,0
+76736,Sevilla,Valle del Cauca,4.2707,-75.9316,sevilla,depto_o_en,0
+76823,Toro,Valle del Cauca,4.6081,-76.0769,toro,solo_depto,0
+76828,Trujillo,Valle del Cauca,4.212,-76.3188,trujillo,depto_o_en,0
+76834,Tuluá,Valle del Cauca,4.0854,-76.1977,tulua,sola,1
+76845,Ulloa,Valle del Cauca,4.7036,-75.7378,ulloa,depto_o_en,0
+76863,Versalles,Valle del Cauca,4.575,-76.1992,versalles,depto_o_en,0
+76869,Vijes,Valle del Cauca,3.6987,-76.4418,vijes,depto_o_en,0
+76890,Yotoco,Valle del Cauca,3.8612,-76.3827,yotoco,depto_o_en,0
+76892,Yumbo,Valle del Cauca,3.5401,-76.4999,yumbo,depto_o_en,0
+76895,Zarzal,Valle del Cauca,4.3927,-76.0708,zarzal,depto_o_en,0
+81001,Arauca,Arauca,7.0727,-70.7474,arauca,sola,1
+81065,Arauquita,Arauca,7.027,-71.4267,arauquita,sola,1
+81220,Cravo Norte,Arauca,6.3039,-70.2043,cravo norte,depto_o_en,0
+81300,Fortul,Arauca,6.7967,-71.7688,fortul,sola,1
+81591,Puerto Rondón,Arauca,6.2815,-71.1034,puerto rondon,depto_o_en,0
+81736,Saravena,Arauca,6.9539,-71.8728,saravena,sola,1
+81794,Tame,Arauca,6.4533,-71.7544,tame,sola,1
+85001,Yopal,Casanare,5.3271,-72.3961,yopal,depto_o_en,0
+85010,Aguazul,Casanare,5.1726,-72.5468,aguazul,depto_o_en,0
+85015,Chámeza,Casanare,5.2145,-72.8702,chameza,depto_o_en,0
+85125,Hato Corozal,Casanare,6.1541,-71.7642,hato corozal,depto_o_en,0
+85136,La Salina,Casanare,6.1278,-72.335,la salina,depto_o_en,0
+85139,Maní,Casanare,4.8168,-72.2814,mani,solo_depto,0
+85162,Monterrey,Casanare,4.877,-72.8941,monterrey,depto_o_en,0
+85225,Nunchía,Casanare,5.6365,-72.1953,nunchia,depto_o_en,0
+85230,Orocué,Casanare,4.7903,-71.3385,orocue,depto_o_en,0
+85250,Paz de Ariporo,Casanare,5.8798,-71.8903,paz de ariporo,depto_o_en,0
+85263,Pore,Casanare,5.7277,-71.9929,pore,solo_depto,0
+85279,Recetor,Casanare,5.2292,-72.761,recetor,depto_o_en,0
+85300,Sabanalarga,Casanare,4.8548,-73.0387,sabanalarga,solo_depto,0
+85315,Sácama,Casanare,6.0967,-72.2502,sacama,depto_o_en,0
+85325,San Luis de Palenque,Casanare,5.4224,-71.7322,san luis de palenque,depto_o_en,0
+85400,Támara,Casanare,5.8295,-72.1616,tamara,depto_o_en,0
+85410,Tauramena,Casanare,5.019,-72.7466,tauramena,depto_o_en,0
+85430,Trinidad,Casanare,5.4122,-71.6628,trinidad,depto_o_en,0
+85440,Villanueva,Casanare,4.6104,-72.9278,villanueva,solo_depto,0
+86001,Mocoa,Putumayo,1.1512,-76.6542,mocoa,depto_o_en,0
+86219,Colón,Putumayo,1.1901,-76.9726,colon,solo_depto,0
+86320,Orito,Putumayo,0.6636,-76.8733,orito,sola,1
+86568,Puerto Asís,Putumayo,0.5056,-76.4969,puerto asis,sola,1
+86569,Puerto Caicedo,Putumayo,0.6878,-76.6061,puerto caicedo,depto_o_en,0
+86571,Puerto Guzmán,Putumayo,0.9629,-76.4077,puerto guzman,sola,1
+86573,Puerto Leguízamo,Putumayo,-0.1923,-74.7818,puerto leguizamo,sola,1
+86749,Sibundoy,Putumayo,1.2003,-76.9178,sibundoy,depto_o_en,0
+86755,San Francisco,Putumayo,1.1742,-76.8793,san francisco,solo_depto,0
+86757,San Miguel,Putumayo,0.3435,-76.9122,san miguel,solo_depto,0
+86760,Santiago,Putumayo,1.1471,-77.0026,santiago,solo_depto,0
+86865,Valle del Guamuez,Putumayo,0.4235,-76.9068,valle del guamuez|la hormiga,sola,1
+86885,Villagarzón,Putumayo,1.0288,-76.6172,villagarzon,depto_o_en,0
+88001,San Andrés,San Andrés y Providencia,12.5781,-81.7072,san andres,solo_depto,0
+88564,Providencia,San Andrés y Providencia,13.3732,-81.3684,providencia,solo_depto,0
+91001,Leticia,Amazonas,-4.1989,-69.9417,leticia,depto_o_en,0
+91263,El Encanto,Amazonas,-1.7481,-73.2071,el encanto,depto_o_en,0
+91405,La Chorrera,Amazonas,-1.4426,-72.7919,la chorrera,depto_o_en,0
+91407,La Pedrera,Amazonas,-1.3203,-69.5855,la pedrera,depto_o_en,0
+91430,La Victoria,Amazonas,0.0549,-71.2232,la victoria,solo_depto,0
+91460,Mirití - Paraná,Amazonas,-0.8888,-70.9889,miriti parana,depto_o_en,0
+91530,Puerto Alegría,Amazonas,-1.0057,-74.0145,puerto alegria,depto_o_en,0
+91536,Puerto Arica,Amazonas,-2.147,-71.7522,puerto arica,depto_o_en,0
+91540,Puerto Nariño,Amazonas,-3.7799,-70.3649,puerto narino,depto_o_en,0
+91669,Puerto Santander,Amazonas,-0.6212,-72.3842,puerto santander,solo_depto,0
+91798,Tarapacá,Amazonas,-2.8901,-69.7417,tarapaca,depto_o_en,0
+94001,Inírida,Guainía,3.8668,-67.9186,inirida,depto_o_en,0
+94343,Barrancominas,Guainía,3.4942,-69.8141,barrancominas,depto_o_en,0
+94883,San Felipe,Guainía,1.9125,-67.0678,san felipe,depto_o_en,0
+94884,Puerto Colombia,Guainía,2.7264,-67.5668,puerto colombia,solo_depto,0
+94885,La Guadalupe,Guainía,1.6325,-66.9637,la guadalupe,depto_o_en,0
+94886,Cacahual,Guainía,3.5262,-67.4133,cacahual,depto_o_en,0
+94887,Pana Pana,Guainía,1.8657,-69.0099,pana pana,depto_o_en,0
+94888,Morichal,Guainía,2.2651,-69.9194,morichal,depto_o_en,0
+95001,San José del Guaviare,Guaviare,2.5659,-72.6393,san jose del guaviare,sola,1
+95015,Calamar,Guaviare,1.961,-72.6552,calamar,depto_o_en,1
+95025,El Retorno,Guaviare,2.3302,-72.6273,el retorno,depto_o_en,1
+95200,Miraflores,Guaviare,1.3375,-71.9504,miraflores,depto_o_en,1
+97001,Mitú,Vaupés,1.2532,-70.2326,mitu,solo_depto,0
+97161,Carurú,Vaupés,1.0161,-71.3022,caruru,depto_o_en,0
+97511,Pacoa,Vaupés,0.0207,-71.0043,pacoa,depto_o_en,0
+97666,Taraira,Vaupés,-0.565,-69.6355,taraira,depto_o_en,0
+97777,Papunahua,Vaupés,1.9081,-70.7609,papunahua,depto_o_en,0
+97889,Yavaraté,Vaupés,0.6091,-69.2033,yavarate,depto_o_en,0
+99001,Puerto Carreño,Vichada,6.1866,-67.4871,puerto carreno,depto_o_en,0
+99524,La Primavera,Vichada,5.4863,-70.4105,la primavera,depto_o_en,0
+99624,Santa Rosalía,Vichada,5.1364,-70.8595,santa rosalia,depto_o_en,0
+99773,Cumaribo,Vichada,4.4464,-69.7955,cumaribo,depto_o_en,0
